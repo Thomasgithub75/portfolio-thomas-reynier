@@ -1,49 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { buildProfile } from './_profile.js';
 
-const THOMAS_PROFILE = `
-Thomas Reynier — Product Designer IA — Paris
-Email: reynier.design@gmail.com | Tél: 06 26 53 21 29
-LinkedIn: linkedin.com/in/thomas-reynier-product-design
-Disponibilité: À l'écoute — Freelance & CDI
-
-EXPÉRIENCES PROFESSIONNELLES:
-
-Weborama — Product Designer IA (Janvier 2025 – présent, 13 mois)
-Secteur: Adtech SaaS · Intelligence Artificielle Sémantique
-- Piloté en autonomie le design sur 4 applications B2B
-- Founding Designer IA sur un nouveau produit SaaS B2B (conçu de zéro)
-- Design System déployé sur 4 applications SaaS (réduction de 80% du nombre de composants via Atomic Design)
-- UX Research complète: benchmark, entretiens POs et équipes métier, tests utilisateurs, heatmaps
-- Documentation sur Zeroheight + intégration Storybook
-- Stack: Figma, Figma Make, Zeroheight, Storybook, Claude MCP, Notion
-
-Pepyte — Product Designer (Décembre 2022 – Janvier 2025, 2 ans)
-Secteur: HR Tech SaaS · Recrutement en startups et entreprises tech
-- Design System complet livré (Atomic Design)
-- UX Research: entretiens, ateliers, benchmark
-- Conception de la fonctionnalité de matching: 62 champs audités, 12 entretiens recruteurs menés
-- Ateliers de co-construction avec équipes produit et commerciales
-- Tests utilisateurs modérés, synthèse JTBD, prototypes testables Figma
-- Stack: Figma, Supernova, Jira
-
-Nectar — Founding Product Designer IA (Avril 2026, projet personnel)
-Secteur: SaaS B2B · Outil mobile-first d'insights terrain
-- Process design complet Discovery vers Développement MVP, IA intégrée à chaque étape
-- Stack: Figma Make, Claude Code, Supabase, Vercel, Next.js
-
-Portfolio thomas-reynier.fr (Mai–Juin 2026, projet personnel)
-- Portfolio React complet livré en 10 jours sans écrire de code, piloté entièrement via Claude Code
-- Design System token-based, déploiement continu Vercel
-
-FORMATION:
-- Formation Product Design IA (UX Design, UI Design, HTML/CSS, Web Design) — Marcorel, 2022
-- Licence Marketing — ISIFA, 2013
-
-COMPÉTENCES:
-UX Research · Entretiens utilisateurs · Tests utilisateurs · Animation d'ateliers · User Flows
-Prototypage haute fidélité · Design System · Atomic Design · Figma · Figma Make · Zeroheight
-Storybook · IA générative · Claude Code · Claude MCP · Supabase · Vercel
-`.trim();
+// Profil partagé (api/_profile.js) : la lettre est privée, elle peut citer Etam et le téléphone.
+const THOMAS_PROFILE = buildProfile({ withEtam: true, withPhone: true });
 
 const TON_INSTRUCTIONS = {
   equilibre: 'Ton équilibré, professionnel et direct. Phrases courtes. Pas de fioritures.',
@@ -145,7 +104,7 @@ MÉTHODE D'ANALYSE:
 
 STRUCTURE OBLIGATOIRE:
 1. Accroche sur l'entreprise ou l'offre précisément (ce qui retient l'attention, jamais générique)
-2. Expérience SaaS concrète (Weborama et/ou Pepyte liés à la mission)
+2. Expérience concrète (Etam, Weborama et/ou Pepyte, celle qui répond le mieux à la mission)
 3. Bloc KPI — entre les marqueurs [KPI_START] et [KPI_END]
 4. UX Research (si pertinent pour l'offre)
 5. IA comme méthode installée (pas une appétence)

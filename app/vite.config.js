@@ -7,7 +7,7 @@ Chez **Weborama**, j'ai piloté en autonomie le design de quatre applications Sa
 
 [KPI_START]**Exigence** : Designer capable de structurer un Design System et de piloter la recherche · **Ma réponse** : Design System déployé sur 4 applications (−80% de composants via Atomic Design) · UX Research complète sur chaque projet (entretiens, tests, heatmaps)[KPI_END]
 
-Avant Weborama, chez **Pepyte** pendant deux ans, j'ai conçu le Design System d'une HR Tech SaaS de A à Z, animé des ateliers de co-construction avec les équipes produit et commerciales, conduit 12 entretiens recruteurs pour auditer la fonctionnalité de matching, et livré des prototypes testables directement utilisés en tests modérés.
+Avant Weborama, chez **Pepyte** pendant deux ans, j'ai conçu le Design System d'une HR Tech SaaS de A à Z, animé des ateliers de co-construction avec les équipes produit et commerciales, conduit 10 entretiens recruteurs pour auditer la fonctionnalité de matching, et livré des prototypes testables directement utilisés en tests modérés.
 
 L'IA n'est pas une appétence dans ma pratique : c'est une méthode installée. J'utilise **Figma Make**, **Claude Code** et des MCP servers pour accélérer chaque phase du process design, de la génération de variants à la livraison de code. Mon portfolio React a été entièrement piloté via Claude Code, sans écrire une ligne de code manuellement.
 
@@ -27,6 +27,32 @@ function mockApiPlugin() {
           domaine: 'acme.com',
           matched: ['ux-research', 'design-system', 'ai-usage', 'ux-flows', 'dev-collaboration', 'zero-to-one'],
         }));
+      });
+
+      // IA de l'accueil (api/ask-thomas.js) : réponse factice en local, sans clé API
+      server.middlewares.use('/api/ask-thomas', (req, res) => {
+        if (req.method !== 'POST') { res.writeHead(405); res.end(); return; }
+        let body = '';
+        req.on('data', c => { body += c; });
+        req.on('end', () => {
+          let last = '';
+          try { const m = JSON.parse(body).messages || []; last = (m[m.length - 1] || {}).content || ''; } catch { /* corps illisible */ }
+          const isOffer = last.length > 300;
+          const slow = last.includes('#lent');
+          const answer = isOffer
+            ? "Réponse factice (local). Trois points forts pour cette offre :\n- **Design system** : −80 % de composants chez Weborama.\n- **IA** : un Design System lu par Figma Make chez Weborama.\n- **Recherche** : 10 entretiens recruteurs chez Pepyte.\n[MATCHING]\n[SOURCES: weborama, pepyte]"
+            : "Réponse factice (local). Thomas est Product Designer à Paris, spécialisé en design system et en IA. Il a conçu des design systems chez Weborama et Pepyte.\n[SOURCES: weborama, a-propos]";
+          res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
+          if (slow) return; // « #lent » dans la question : ne répond jamais, pour tester la solution de repli (8 s)
+          let i = 0;
+          const t = setInterval(() => {
+            if (i >= answer.length) { res.write('data: [DONE]\n\n'); clearInterval(t); res.end(); return; }
+            res.write(`data: ${JSON.stringify({ text: answer.slice(i, i + 5) })}\n\n`);
+            i += 5;
+          }, 16);
+          // res, pas req : la requête se ferme dès que son corps est lu (Node 24), ce qui couperait la réponse
+          res.on('close', () => clearInterval(t));
+        });
       });
 
       server.middlewares.use('/api/generate-letter', (req, res) => {

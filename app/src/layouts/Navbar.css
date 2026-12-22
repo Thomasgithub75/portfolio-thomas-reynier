@@ -1,0 +1,45 @@
+/* Barre du haut : sobre, posée sur la page (pas de verre ici) */
+.d-top{position:absolute;top:0;left:0;right:0;z-index:100;height:72px;max-width:1104px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.d-top-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.d-top-mode{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer}
+.d-top-mode:hover{background:var(--bg-soft)}
+.d-top-mode:focus-visible,.d-top-search:focus-visible,.d-bar button:focus-visible,.d-bar .d-bar-link:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* Barre flottante en bas : la seule surface en verre du site, teintée comme le logo (noir) */
+.d-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:2px;padding:6px;border-radius:16px;
+  background:rgba(10,10,10,.66);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.22)}
+:root[data-site-theme="dark"] .d-bar{background:rgba(28,28,28,.7);border-color:rgba(255,255,255,.16)}
+.d-bar button,.d-bar .d-bar-link{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:11px;color:rgba(255,255,255,.86);font:500 14px/1 'Instrument Sans',sans-serif;white-space:nowrap;transition:background .2s,color .2s}
+.d-bar button:hover,.d-bar .d-bar-link:hover{background:rgba(255,255,255,.12);color:#fff}
+.d-bar{position:fixed;view-transition-name:d-bar}
+.d-bar button.is-active{color:#fff;padding-left:28px}
+/* Pastille rouge unique, qui glisse d'une entrée à l'autre */
+.d-bar-mark{position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;background:var(--red);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none;z-index:1}
+.d-bar-mark.is-on{opacity:1}
+/* Barre verticale : sépare les sections de la page (ancres) des liens (CV) */
+.d-bar-sep{width:1px;height:20px;background:rgba(255,255,255,.22);margin:0 4px;flex:none}
+.d-bar .d-bar-link{gap:4px}
+.d-bar .d-bar-cta{background:#fff;color:#0A0A0A;font-weight:600}
+.d-bar .d-bar-cta:hover{background:#fff;color:#0A0A0A;opacity:.9}
+@media (max-width:480px){
+  .d-top{padding:0 1.25rem}
+  .d-bar{bottom:14px;width:calc(100% - 24px);justify-content:space-between}
+  .d-bar button,.d-bar .d-bar-link{padding:0 9px;font-size:13px}
+  .d-bar button.is-active{padding-left:22px}
+  .d-bar-sep{margin:0 2px}
+}
+@media (prefers-reduced-motion:reduce){.d-bar button,.d-bar-mark{transition:none}}
+/* Impression (export PDF du matching) : pas de navigation */
+@media print{.d-top,.d-bar{display:none !important}}
+
+/* Lien d'évitement : invisible tant qu'on ne tabule pas */
+.d-skip{position:fixed;left:16px;top:-60px;z-index:300;padding:10px 14px;border-radius:11px;background:var(--text);color:var(--bg);font-weight:600;text-decoration:none;transition:top .2s}
+.d-skip:focus{top:12px;outline:2px solid var(--red);outline-offset:2px}
+/* Bouton Rechercher de la barre du haut */
+.d-top-end{display:flex;align-items:center;gap:8px}
+.d-top-search{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 10px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer}
+.d-top-search:hover{color:var(--text);border-color:var(--border-strong)}
+.d-top-search kbd{font:500 11px/1 inherit;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-soft)}
+@media (max-width:640px){.d-top-search span,.d-top-search kbd{display:none}.d-top-search{padding:0 9px}}
