@@ -25,10 +25,9 @@
  * Accessibilité : respecte prefers-reduced-motion (état final affiché directement),
  * aria-hidden car purement décoratif (le contenu est repris dans la page).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import { tokens } from '../../theme/theme';
 import './Intro.css';
 
 const STORAGE_KEY = 'introSeen';
@@ -47,6 +46,10 @@ function prefersReducedMotion() {
   return typeof window !== 'undefined'
     && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
+
+// Accent IA de l'intro (dégradé de la réponse, halo)
+const AI_VIOLET = '#8B5CF6';
+const AI_VIOLET_LIGHT = '#C084FC';
 
 export default function Intro({
   name = 'Thomas Reynier',
@@ -71,6 +74,13 @@ export default function Intro({
   const tagTotal = tags.length;
 
   useEffect(() => { onDoneRef.current = onDone; }, [onDone]);
+
+  // Lets page animations (e.g. the hero StreamingText) wait for the intro: flag set before
+  // any page effect runs, cleared with an 'intro:done' event once the overlay starts leaving.
+  useLayoutEffect(() => {
+    if (!visible) return;
+    document.documentElement.dataset.intro = 'playing';
+  }, [visible]);
 
   // Déroulé de la séquence
   useEffect(() => {
@@ -131,6 +141,8 @@ export default function Intro({
   useEffect(() => {
     if (!leaving) return undefined;
     document.documentElement.style.overflow = '';
+    delete document.documentElement.dataset.intro;
+    window.dispatchEvent(new Event('intro:done'));
     const t = setTimeout(() => {
       setVisible(false);
       onDoneRef.current?.();
@@ -149,7 +161,7 @@ export default function Intro({
       className={`intro${leaving ? ' is-leaving' : ''}`}
       aria-hidden="true"
       onClick={() => setLeaving(true)}
-      style={{ '--intro-violet-1': tokens.aiViolet, '--intro-violet-2': tokens.aiVioletLight }}
+      style={{ '--intro-violet-1': AI_VIOLET, '--intro-violet-2': AI_VIOLET_LIGHT }}
     >
       <div className={`intro-glow${glow ? ' is-on' : ''}`} />
       <div className="intro-inner">

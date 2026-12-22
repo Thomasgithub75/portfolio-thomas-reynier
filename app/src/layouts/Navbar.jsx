@@ -53,7 +53,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`nav${scrolled ? ' nav-scrolled' : ''}`}>
+      <nav className={`nav${scrolled ? ' nav-scrolled' : ''}${open ? ' nav-open' : ''}`}>
         <div className="nav-inner">
           <Link className="nav-brand" to="/" onClick={close}>
             <div className="nav-logo-placeholder">TR</div>
@@ -63,15 +63,16 @@ export default function Navbar() {
             <li><button className="nav-link" style={{background:'none',border:'none',cursor:'pointer',fontFamily:'inherit'}} onClick={() => handleAnchor('hero')}>Accueil</button></li>
             <li><button className="nav-link" style={{background:'none',border:'none',cursor:'pointer',fontFamily:'inherit'}} onClick={() => handleAnchor('competences')}>Expertises</button></li>
             <li><button className="nav-link" style={{background:'none',border:'none',cursor:'pointer',fontFamily:'inherit'}} onClick={() => handleAnchor('projets')}>Projets</button></li>
-            <li><button className="nav-cta" style={{background:'var(--blue)',border:'none',cursor:'pointer',fontFamily:'inherit'}} onClick={() => handleAnchor('contact')}>Contact</button></li>
+            <li><button className="nav-cta btn-brand" style={{border:'none',cursor:'pointer',fontFamily:'inherit'}} onClick={() => handleAnchor('contact')}>Contact</button></li>
           </ul>
           <button
             className="nav-mode-toggle"
-            aria-label={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+            aria-label={isDark ? 'Light : passer en mode clair' : 'Dark : passer en mode sombre'}
             aria-pressed={isDark}
             onClick={toggleMode}
           >
             {isDark ? <LightModeOutlined fontSize="small" /> : <DarkModeOutlined fontSize="small" />}
+            <span className="nav-mode-label">{isDark ? 'Light' : 'Dark'}</span>
           </button>
           <button className={`burger${open ? ' active' : ''}`} aria-label="Menu" onClick={toggle}>
             <span/><span/><span/>
@@ -81,13 +82,13 @@ export default function Navbar() {
       </nav>
 
       {open && createPortal(
-        <div className="mob-overlay">
+        <div className={`mob-overlay${scrolled ? ' mob-overlay--floating' : ''}`}>
           <ul className="mob-menu">
             <li><button onClick={() => handleAnchor('hero')}>Accueil</button></li>
             <li><button onClick={() => handleAnchor('competences')}>Expertises</button></li>
             <li><button onClick={() => handleAnchor('projets')}>Projets</button></li>
             <li style={{borderBottom:'none',padding:'20px 2rem 24px'}}>
-              <button onClick={() => handleAnchor('contact')} style={{display:'block',width:'100%',textAlign:'center',background:'var(--blue)',color:'var(--on-accent)',fontWeight:600,padding:'16px',borderRadius:10,fontSize:16,border:'none',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Contact</button>
+              <button className="btn-brand" onClick={() => handleAnchor('contact')} style={{display:'block',width:'100%',textAlign:'center',fontWeight:600,padding:'16px',borderRadius:'var(--radius-sm)',fontSize:16,border:'none',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Contact</button>
             </li>
           </ul>
           <div className="mob-footer-inner">

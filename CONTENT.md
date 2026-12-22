@@ -2,6 +2,7 @@
 
 > Tous les textes du portfolio centralisés ici.
 > Pour modifier un texte : change-le dans ce fichier et demande à Claude de l'intégrer dans le code.
+> Les textes de la page d'accueil sont dans `app/src/data/home.js`.
 > Claude lit ce fichier avant de travailler sur une section ou une page.
 
 ---
@@ -41,8 +42,8 @@
 | Chiffre | Label |
 |---------|-------|
 | `5` | ans d'expérience |
-| `+10` | produit SaaS |
-| `+100` | features |
+| `+10` | produits SaaS, e-commerce & retail |
+| `3` | entreprises accompagnées vers l'IA |
 
 ---
 

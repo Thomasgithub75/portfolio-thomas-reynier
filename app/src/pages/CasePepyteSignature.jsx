@@ -1,8 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import CaseLayout, { IllustrationItem, CaseCta, OtherProjects } from '../layouts/CaseLayout';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import useMediaQuery from '../hooks/useMediaQuery';
+import { Text } from '@astryxdesign/core/Text';
+import { HStack } from '@astryxdesign/core/Layout';
+import AccessGate from '../components/AccessGate/AccessGate';
 import { unlock } from '../utils/unlock';
+import CaseLayout, { CaseHeader, IllustrationItem, CaseCta, OtherProjects } from '../layouts/CaseLayout';
 
 const TOC = [
   { id: 'contexte', label: 'Contexte' },
@@ -16,89 +18,18 @@ const TOC = [
 ];
 
 function CaseGate({ onUnlock }) {
-  const [code, setCode] = useState('');
-  const [error, setError] = useState(false);
-  const [shake, setShake] = useState(false);
-  const inputRef = useRef(null);
-  useEffect(() => { inputRef.current?.focus(); }, []);
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    if (await unlock('pepyte', code)) {
-      sessionStorage.setItem('pepyte_sig_access', 'true');
-      onUnlock();
-    } else {
-      setError(true);
-      setShake(true);
-      setTimeout(() => setShake(false), 420);
-      setTimeout(() => setError(false), 2200);
-    }
-  }
-
   return (
-    <div style={{ minHeight: '100vh', background: '#F8F9FB', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, position: 'relative', overflow: 'hidden' }}>
-      <style>{`@keyframes shake-gate{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}`}</style>
-      {/* Blurred background */}
-      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/pepyte-sig-apres.jpg)', backgroundSize: 'cover', backgroundPosition: 'top', filter: 'blur(16px) brightness(.35)', transform: 'scale(1.05)', pointerEvents: 'none' }}/>
-      <Link to="/" style={{ position: 'absolute', top: 24, left: 24, display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'rgba(255,255,255,.7)', textDecoration: 'none', fontWeight: 500, zIndex: 1 }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        Retour
-      </Link>
-      <div
-        style={{
-          position: 'relative', zIndex: 1,
-          background: '#fff', borderRadius: 18, padding: '44px 40px', width: '100%', maxWidth: 400,
-          boxShadow: '0 32px 100px rgba(0,0,0,.3)',
-          animation: shake ? 'shake-gate .4s ease' : 'none',
-        }}
-      >
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 18px' }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#374151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 10 }}>
-            <img src="/images/logo-pepyte.svg" alt="Pepyte" style={{ height: 18 }}/>
-            <span style={{ fontSize: 12, color: '#9CA3AF' }}>·</span>
-            <span style={{ fontSize: 13, color: '#6B7280', fontWeight: 500 }}>Mon nouveau process IA</span>
-          </div>
-          <p style={{ fontSize: 20, fontWeight: 700, color: '#111827', marginBottom: 8 }}>Étude de cas protégée</p>
-          <p style={{ fontSize: 13, color: '#6B7280', lineHeight: 1.65 }}>
-            Cette étude de cas est présentée uniquement lors d'un entretien en direct. Entrez le code pour y accéder.
-          </p>
-        </div>
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <input
-            ref={inputRef}
-            type="password"
-            value={code}
-            onChange={e => { setCode(e.target.value); setError(false); }}
-            placeholder="Code d'accès"
-            style={{
-              width: '100%', padding: '12px 14px', borderRadius: 9, fontSize: 15,
-              border: error ? '1.5px solid #EF4444' : '1.5px solid #E5E7EB',
-              outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box',
-              background: error ? '#FEF2F2' : '#fff',
-              transition: 'border-color .15s, background .15s',
-            }}
-          />
-          {error && <p style={{ fontSize: 12, color: '#EF4444', margin: 0 }}>Code incorrect. Contactez Thomas pour obtenir l'accès.</p>}
-          <button
-            type="submit"
-            style={{ width: '100%', padding: '12px', borderRadius: 9, fontSize: 14, fontWeight: 600, background: '#111827', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'inherit', marginTop: 4 }}
-          >
-            Accéder à l'étude de cas
-          </button>
-        </form>
-        <p style={{ textAlign: 'center', fontSize: 12, color: '#9CA3AF', marginTop: 18 }}>
-          Pas encore de code ?{' '}
-          <a href="https://mail.google.com/mail/?view=cm&to=reynier.design@gmail.com" target="_blank" rel="noopener" style={{ color: '#1956DB', textDecoration: 'none', fontWeight: 500 }}>
-            Contactez Thomas
-          </a>
-        </p>
-      </div>
-    </div>
+    <AccessGate
+      bgImage="/images/pepyte-sig-apres.jpg"
+      eyebrow={<HStack gap={2} vAlign="center"><img src="/images/logo-pepyte.svg" alt="Pepyte" style={{ height: 18 }} /><Text type="supporting">Mon nouveau process IA</Text></HStack>}
+      title="Étude de cas protégée"
+      description="Cette étude de cas est présentée uniquement lors d'un entretien en direct. Entrez le code pour y accéder."
+      submitLabel="Accéder à l'étude de cas"
+      errorMessage="Code incorrect. Contactez Thomas pour obtenir l'accès."
+      showContact
+      check={code => unlock('pepyte', code)}
+      onUnlock={() => { sessionStorage.setItem('pepyte_sig_access', 'true'); onUnlock(); }}
+    />
   );
 }
 
@@ -111,37 +42,20 @@ export default function CasePepyteSignature() {
 
   return (
     <CaseLayout title="Pepyte : Mon nouveau process IA" tocItems={TOC}>
-      <div className="case-header">
-        <div className="container">
-          <Link className="back-link" to="/#projets">
-            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-            Retour aux projets
-          </Link>
-          <div className="header-tags">
-            {['Product Design','Prototypage','Logique métier','SaaS B2B'].map(t => (
-              <span key={t} className="htag tag tag--display">{t}</span>
-            ))}
-          </div>
-          <div className="case-title-row">
-            <img className="case-logo" src="/images/logo-pepyte.svg" alt="Pepyte"/>
-            <h1 className="case-h1">Mon nouveau process IA</h1>
-          </div>
-          <p className="meta-row">Product Designer · Pepyte · HR tech SaaS · Figma · Prototypes HTML</p>
-          <p className="reading-time">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Lecture · ~5 min
-          </p>
-          <p className="case-intro">
-            Les headhunters de Pepyte passaient du temps sur les mauvaises offres, non par manque de méthode, mais parce que leur dashboard ne répondait pas à la bonne question. J'ai conçu un signal unique, calculé automatiquement, pour qu'ils sachent en un coup d'œil où agir.
-          </p>
-          <div className="stats-row">
-            <div className="stat"><div className="stat-val">8–12</div><div className="stat-label">offres actives pilotées en parallèle par recruteur</div></div>
-            <div className="stat"><div className="stat-val">0</div><div className="stat-label">calcul mental, une décision sans effort</div></div>
-            <div className="stat"><div className="stat-val">0</div><div className="stat-label">mise à jour manuelle, priorité recalculée en temps réel</div></div>
-            <div className="stat"><div className="stat-val">0</div><div className="stat-label">offre urgente noyée dans le volume</div></div>
-          </div>
-        </div>
-      </div>
+      <CaseHeader
+        tags={['Product Design','Prototypage','Logique métier','SaaS B2B']}
+        logo="/images/logo-pepyte.svg"
+        title="Mon nouveau process IA"
+        meta="Product Designer · Pepyte · HR tech SaaS · Figma · Prototypes HTML"
+        readingTime="~5 min"
+        intro="Les headhunters de Pepyte passaient du temps sur les mauvaises offres, non par manque de méthode, mais parce que leur dashboard ne répondait pas à la bonne question. J'ai conçu un signal unique, calculé automatiquement, pour qu'ils sachent en un coup d'œil où agir."
+        stats={[
+          ["8–12", "offres actives pilotées en parallèle par recruteur"],
+          ["0", "calcul mental, une décision sans effort"],
+          ["0", "mise à jour manuelle, priorité recalculée en temps réel"],
+          ["0", "offre urgente noyée dans le volume"],
+        ]}
+      />
 
       <div className="container">
 
@@ -219,8 +133,8 @@ export default function CasePepyteSignature() {
 
                 <div>
                   <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
-                    <div style={{width:32,height:32,borderRadius:8,background:'#EEF3FD',border:'1px solid #BFDBFE',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1956DB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <div style={{width:32,height:32,borderRadius:8,background:'var(--blue-light)',border:'1px solid #BFDBFE',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     </div>
                     <span style={{fontSize:12,fontWeight:600,color:'#111827'}}>HTML</span>
                   </div>
@@ -394,40 +308,40 @@ export default function CasePepyteSignature() {
 
             <div style={{display:'flex',flexDirection:'column',gap:12,marginTop:16}}>
 
-              <div style={{background:'#EEF3FD',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
-                <div style={{width:30,height:30,borderRadius:7,background:'#1956DB',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>01</div>
+              <div style={{background:'var(--blue-light)',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
+                <div style={{width:30,height:30,borderRadius:7,background:'var(--blue)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>01</div>
                 <div>
                   <p className="step-title" style={{margin:'0 0 5px'}}>Supprimer le nombre de candidats</p>
                   <p className="step-body" style={{margin:0}}>En vue de pilotage, c'est une métrique de volume, pas d'urgence. Le recruteur qui veut ce chiffre l'a en un clic sur l'offre. Ce qu'on perd : la vision instantanée du volume. Ce qu'on gagne : un dashboard qui dit quoi faire, pas combien.</p>
                 </div>
               </div>
 
-              <div style={{background:'#EEF3FD',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
-                <div style={{width:30,height:30,borderRadius:7,background:'#1956DB',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>02</div>
+              <div style={{background:'var(--blue-light)',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
+                <div style={{width:30,height:30,borderRadius:7,background:'var(--blue)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>02</div>
                 <div>
                   <p className="step-title" style={{margin:'0 0 5px'}}>Plafonner à 90 %, jamais 100 %</p>
                   <p className="step-body" style={{margin:0}}>Tant qu'un contrat n'est pas signé, il reste une part d'incertitude réelle. Afficher 100 % donnerait une fausse certitude et risquerait de démobiliser un recruteur sur une offre pas encore close. Décision mathématiquement non-pure, mais honnête sur le plan métier.</p>
                 </div>
               </div>
 
-              <div style={{background:'#EEF3FD',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
-                <div style={{width:30,height:30,borderRadius:7,background:'#1956DB',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>03</div>
+              <div style={{background:'var(--blue-light)',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
+                <div style={{width:30,height:30,borderRadius:7,background:'var(--blue)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>03</div>
                 <div>
                   <p className="step-title" style={{margin:'0 0 5px'}}>Priorité Haute = probabilité basse (contre-intuitif assumé)</p>
                   <p className="step-body" style={{margin:0}}>"Priorité" décrit une action à mener, pas un état. Une offre à 25 % a besoin du recruteur : sourcer, qualifier, relancer. Une offre à 85 % avance seule. Validé avec les recruteurs avant de figer le wording. Contre-intuitif au premier regard, naturel dès le premier jour.</p>
                 </div>
               </div>
 
-              <div style={{background:'#EEF3FD',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
-                <div style={{width:30,height:30,borderRadius:7,background:'#1956DB',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>04</div>
+              <div style={{background:'var(--blue-light)',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
+                <div style={{width:30,height:30,borderRadius:7,background:'var(--blue)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>04</div>
                 <div>
                   <p className="step-title" style={{margin:'0 0 5px'}}>Afficher le label ET le pourcentage</p>
                   <p className="step-body" style={{margin:0}}>Lecture en deux temps : le label ("Haute") → décision immédiate. Le pourcentage → arbitrage fin entre offres au même niveau. La densité visuelle augmente légèrement, mais elle est compensée par la hiérarchie badge coloré / chiffre discret en dessous.</p>
                 </div>
               </div>
 
-              <div style={{background:'#EEF3FD',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
-                <div style={{width:30,height:30,borderRadius:7,background:'#1956DB',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>05</div>
+              <div style={{background:'var(--blue-light)',borderRadius:10,padding:'16px 20px',display:'flex',gap:14,alignItems:'flex-start'}}>
+                <div style={{width:30,height:30,borderRadius:7,background:'var(--blue)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,flexShrink:0,marginTop:2}}>05</div>
                 <div>
                   <p className="step-title" style={{margin:'0 0 5px'}}>Wording "X % de signer"</p>
                   <p className="step-body" style={{margin:0}}>"Signer" est le mot du quotidien des recruteurs — un placement, c'est une signature. Pas de jargon abstrait ("score de conversion", "indice de confiance"). Très ancré dans l'univers du recrutement, non transférable à d'autres métiers — et c'est voulu.</p>
@@ -464,7 +378,7 @@ export default function CasePepyteSignature() {
 
               <div style={{background:'#F9FAFB',border:'1px solid #E5E7EB',borderRadius:12,padding:'20px 24px'}}>
                 <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:12}}>
-                  <div style={{width:32,height:32,borderRadius:8,background:'#1956DB',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                  <div style={{width:32,height:32,borderRadius:8,background:'var(--blue)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                   </div>
                   <p className="step-title" style={{margin:0}}>Un bon dashboard répond à une seule question</p>
@@ -511,8 +425,8 @@ export default function CasePepyteSignature() {
 
       <CaseCta/>
       <OtherProjects projects={[
-        { href:'/case/pepyte', thumb:'/images/thumb-pepyte.jpg', logo:'/images/logo-pepyte.svg', role:'Product Designer', roleClass:'role-pepyte', duration:'26 mois', name:'Pepyte — Matching', desc:'UX Research, formulaires et conception du matching candidats-offres de A à Z.', tags:['UX Research','Prototypage','Matching'] },
-        { href:'/case/weborama', thumb:'/images/thumb-weborama.jpg', logo:'/images/logo-weborama.svg', role:'Design System Lead', roleClass:'role-weborama', duration:'16 mois', name:'Weborama', desc:"2 Design Systems, process AI Ready et idéation via Figma Make — 4 équipes alignées sur une source unique.", tags:['Design System','Figma Make','AI Ready'] },
+        { href:'/case/pepyte', thumb:'/images/thumb-pepyte.webp', logo:'/images/logo-pepyte.svg', role:'Product Designer', roleClass:'role-pepyte', duration:'26 mois', name:'Pepyte — Matching', desc:'UX Research, formulaires et conception du matching candidats-offres de A à Z.', tags:['UX Research','Prototypage','Matching'] },
+        { href:'/case/weborama', thumb:'/images/thumb-weborama.webp', logo:'/images/logo-weborama.svg', role:'Design System Lead', roleClass:'role-weborama', duration:'16 mois', name:'Weborama', desc:"2 Design Systems, process AI Ready et idéation via Figma Make — 4 équipes alignées sur une source unique.", tags:['Design System','Figma Make','AI Ready'] },
       ]}/>
     </CaseLayout>
   );
