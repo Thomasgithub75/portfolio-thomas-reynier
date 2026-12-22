@@ -11,6 +11,10 @@ const PAGES = {
   pepyte: ['PEPYTE_PASSWORD'],
 };
 
+// Mot de passe par défaut si aucune variable n'est réglée sur Vercel. Il n'est lu que par le serveur,
+// donc absent du code envoyé au navigateur.
+const DEFAULT_PASSWORD = 'thomas2026';
+
 const TOKEN_DAYS = 30;
 
 export function passwordFor(page) {
@@ -19,7 +23,7 @@ export function passwordFor(page) {
   for (const name of [...names, 'SITE_PASSWORD']) {
     if (process.env[name]) return process.env[name];
   }
-  return '';
+  return DEFAULT_PASSWORD;
 }
 
 function sameText(a, b) {
