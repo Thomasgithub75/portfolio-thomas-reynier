@@ -2,12 +2,14 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 const STORAGE_KEY = 'color-mode';
 
-// Sombre par défaut ; clair seulement si le visiteur l'a choisi
+// Première visite : le réglage du système ; ensuite, le choix du visiteur (audit UX du 2026-11-29)
 function readStoredMode() {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light') return stored;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 

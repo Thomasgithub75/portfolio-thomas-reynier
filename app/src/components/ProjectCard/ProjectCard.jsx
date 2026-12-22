@@ -1,4 +1,6 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { useRef } from 'react';
+import { flushSync } from 'react-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
@@ -12,14 +14,41 @@ import './ProjectCard.css';
 // Carte d'étude de cas (accueil, « Autres projets »). Carte entière cliquable ; au survol :
 // bordure accent, ombre, légère montée, zoom de l'illustration, flèche qui glisse.
 // project : { href, thumb, logo, role, roleVariant, duration | date, name, desc, tags }
+// La carte devient l'étude (2026-11-29) : au clic, l'image de la carte grandit jusqu'au visuel de tête de l'étude
+// (View Transitions, natif dans Chrome et Safari). Sans support, ou si le visiteur réduit les animations : lien normal.
+function waitFor(selector, timeout = 1500) {
+  return new Promise(resolve => {
+    const start = performance.now();
+    const tick = () => {
+      if (document.querySelector(selector) || performance.now() - start > timeout) resolve();
+      else setTimeout(tick, 16); // pas requestAnimationFrame : le rendu est suspendu pendant la mise à jour de la transition
+    };
+    tick();
+  });
+}
+
 export default function ProjectCard({ project, locked }) {
+  const navigate = useNavigate();
+  const imgRef = useRef(null);
+  const open = e => {
+    trackEvent.caseStudyOpen(project.name);
+    const plain = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+    if (locked || plain || !document.startViewTransition || !imgRef.current
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    imgRef.current.style.viewTransitionName = 'case-cover';
+    document.startViewTransition(async () => {
+      flushSync(() => navigate(project.href));
+      await waitFor('.ax-case-cover');
+    });
+  };
   return (
-    <RouterLink to={project.href} className="ax-project-link" onClick={() => trackEvent.caseStudyOpen(project.name)}>
+    <RouterLink to={project.href} className="ax-project-link" onClick={open}>
       <Card padding={0} variant={locked ? 'muted' : 'default'} height="100%">
         <div className="ax-thumb">
           {locked
             ? <VStack gap={1} hAlign="center"><LockOutlined /><Text type="label" color="secondary">Code requis</Text></VStack>
-            : <img src={project.thumb} alt="" loading="lazy" />}
+            : <img ref={imgRef} src={project.thumb} alt="" loading="lazy" />}
         </div>
         <VStack gap={3} padding={5}>
           <HStack gap={2} vAlign="center" hAlign="between">
@@ -31,9 +60,6 @@ export default function ProjectCard({ project, locked }) {
           </HStack>
           <Heading level={3}>{project.name}</Heading>
           <Text color="secondary">{project.desc}</Text>
-          <HStack gap={1} wrap="wrap">
-            {project.tags.map(tag => <Badge key={tag} label={tag} variant="blue" />)}
-          </HStack>
           <span className="ax-project-cta">
             <Text weight="medium" color="accent">{locked ? 'Entrer le code' : 'Voir le projet'}</Text>
             <ArrowForward className="ax-project-arrow" sx={{ fontSize: 16 }} />

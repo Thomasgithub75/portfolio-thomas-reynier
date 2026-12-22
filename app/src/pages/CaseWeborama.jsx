@@ -1,16 +1,15 @@
-import CaseLayout, { CaseHeader, IllustrationItem, Step, MissionBanner, Quote, CaseCta, OtherProjects } from '../layouts/CaseLayout';
+import CaseLayout, { CaseHeader, IllustrationItem, MissionBanner, Quote, CaseCta, OtherProjects } from '../layouts/CaseLayout';
 
+// Version courte (2026-12-22) : 2 missions, 2 parties chacune.
 const TOC = [
   { id: 'contexte', label: 'Contexte' },
   { mission: 'Mission 01' },
   { id: 'audit', label: '01 — Audit' },
   { id: 'design-system-unifie', label: '02 — Design System' },
-  { id: 'fonctionnalites', label: '03 — Fonctionnalités' },
   { mission: 'Mission 02' },
   { id: 'ux-design', label: '01 — UX Research' },
-  { id: 'design-system', label: '02 — Design System' },
-  { id: 'ia-ready', label: '03 — Process IA Ready' },
-  { id: 'ideation', label: '04 — Fonctionnalités IA' },
+  { id: 'ia-ready', label: '02 — Process IA Ready' },
+  { id: 'retenir', label: 'Ce que j’en retiens' },
   { id: 'recommandation', label: 'Recommandation' },
 ];
 
@@ -20,16 +19,29 @@ export default function CaseWeborama() {
       <CaseHeader
         tags={['Design System','Atomic Design','Variables & Tokens','Figma Make','AI Ready','UX Design']}
         logo="/images/logo-weborama.svg"
+        headline="−80 % de composants : un Design System commun pour 4 applications SaaS"
+        cover="/images/weborama-final-1.jpg"
+        coverAlt="Design System unifié de Weborama"
         title="Weborama"
-        meta="Product Designer · Weborama — AdTech SaaS · 16 mois · Figma · Zeroheight · Storybook · Figma Make"
-        readingTime="~6 min"
-        intro="Weborama est une AdTech spécialisée dans la data et l'IA sémantique. Ma mission couvre la rationalisation du Design System sur 4 applications existantes et la conception d'une nouvelle application SaaS avec un process AI Ready via Figma Make."
+        readingTime="~4 min"
+        intro="Weborama est une AdTech spécialisée dans la data et l'IA sémantique. J'ai unifié le Design System de ses 4 applications, puis conçu une nouvelle application SaaS avec un Design System que l'IA sait lire."
+        brief={[
+          ['Rôle', 'Product Designer, en lien avec le Lead Designer'],
+          ['Équipe', '3 designers et 3 développeurs en atelier'],
+          ['Durée', '16 mois'],
+          ['Outils', 'Figma, Zeroheight, Storybook, Figma Make'],
+        ]}
         stats={[
           ["2", "Design Systems livrés"],
           ["−80%", "de composants après rationalisation"],
           ["195", "variants créés pour les 4 applications"],
           ["100%", "prototypes IA conformes au Design System"],
         ]}
+        summary={{
+          challenge: '4 outils SaaS sans Design System commun : composants dupliqués, nommages divergents, livraison ralentie.',
+          solution: "Audit de 974 composants, ateliers avec designers et devs, un DS en Atomic Design, puis un process IA Ready avec Figma Make.",
+          result: '2 Design Systems livrés, −80 % de composants, 100 % des prototypes IA conformes au DS.',
+        }}
       />
 
       <div className="container">
@@ -46,24 +58,22 @@ export default function CaseWeborama() {
           <p className="sec-label sec-label-plain">Contexte</p>
           <div className="sec-body">
             <h2>Deux missions, une continuité</h2>
-            <p>Weborama développait 4 outils SaaS sans Design System commun — incohérences visuelles, friction entre designers et développeurs, livraison ralentie. J'ai audité l'existant et conçu un Design System unifié pour les 4 applications.</p>
-            <p>Dans un second temps, Weborama souhaitait lancer un nouvel outil SaaS à partir d'explorations Figma Make des équipes Produit et Commerciales. Ces prototypes nécessitaient une conception UX structurée et un Design System dédié.</p>
-            <p>J'ai conçu la nouvelle application de l'audit UX jusqu'à la synchronisation du Design System avec Figma Make, en reportant au Lead Designer.</p>
+            <p>Weborama développait 4 outils SaaS sans Design System commun : incohérences visuelles, friction entre designers et développeurs, livraison ralentie.</p>
+            <p>Une fois le Design System en place, Weborama a voulu lancer un nouvel outil à partir des prototypes Figma Make de ses équipes Produit et Commerciales. Je l'ai conçu de la recherche UX jusqu'au Design System lu par l'IA, en lien avec le Lead Designer.</p>
           </div>
         </div>
 
-        <MissionBanner label="Mission 01" title="Création d'un Design System commun pour 4 applications SaaS" desc="Audit de l'existant, création d'un Design System commun et conception de nouvelles fonctionnalités sur sa base."/>
+        <MissionBanner label="Mission 01" title="Un Design System commun pour 4 applications SaaS" desc="Audit de l'existant, Design System en Atomic Design, puis de nouvelles fonctionnalités conçues sur sa base."/>
 
         <div className="case-section" id="audit">
           <div className="sec-label"><span className="sec-label-num">01</span><span className="sec-label-step">Audit</span></div>
           <div className="sec-body">
-            <h2>État des lieux : 4 bibliothèques, zéro cohérence</h2>
-            <p>J'ai audité les 4 bibliothèques Figma : <strong>974 composants, 44 variables et 14 variations de couleur</strong>. Chaque application avait évolué indépendamment — composants dupliqués, conventions de nommage divergentes, implémentation dev incertaine.</p>
-            <p>J'ai piloté des ateliers réunissant <strong>3 designers et 3 développeurs</strong> pour statuer sur chaque composant : garder, fusionner ou supprimer. Ces sessions ont aussi aligné les équipes sur les principes Atomic Design, tokens et variables.</p>
+            <h2>4 bibliothèques, zéro cohérence</h2>
+            <p>J'ai audité les 4 bibliothèques Figma : <strong>974 composants</strong>, dupliqués d'une application à l'autre, avec des nommages divergents.</p>
+            <p>En ateliers, <strong>3 designers et 3 développeurs</strong> ont statué sur chaque composant : garder, fusionner ou supprimer. Ces sessions ont aussi aligné les équipes sur l'Atomic Design et les variables.</p>
             <ul className="result-list">
               <li>974 composants audités sur 4 applications</li>
-              <li>11 composants en doublon identifiés comme point de départ</li>
-              <li>−80% de composants après rationalisation</li>
+              <li>−80 % de composants après rationalisation</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
               <IllustrationItem src="/images/weborama-audit-1.jpg" caption="Atelier de co-construction — unification des composants Badge et Tag"/>
@@ -74,106 +84,50 @@ export default function CaseWeborama() {
         <div className="case-section" id="design-system-unifie">
           <div className="sec-label"><span className="sec-label-num">02</span><span className="sec-label-step">Design System</span></div>
           <div className="sec-body">
-            <h2>Un Design System unifié pour les 4 applications</h2>
-            <p>J'ai conçu le Design System de zéro selon les principes de l'Atomic Design — une source de vérité unique pour les 4 applications, partagée entre design et développement.</p>
-            <p><strong>Fondations</strong> — palettes avec 4 modes (un par application), typographies, espacements, bibliothèque d'icônes commune. 175 variables en 5 collections : Primitives, Colors, Spacing, Typography, Border.</p>
-            <p><strong>Composants</strong> — 24 composants déclinés en 195 variants, connectés aux variables sémantiques. <strong>Templates</strong> — 7 templates réutilisables pour concevoir de nouvelles fonctionnalités sur une base cohérente.</p>
-            <p>Documentation centralisée dans <strong>Zeroheight</strong> (design) et <strong>Storybook</strong> (développement).</p>
+            <h2>Une source de vérité pour les 4 applications</h2>
+            <p>J'ai conçu le Design System de zéro, en Atomic Design : des variables avec un mode de couleur par application, des composants connectés à ces variables, et des templates pour concevoir vite.</p>
             <ul className="result-list">
-              <li>24 composants · 195 variants connectés aux variables sémantiques</li>
-              <li>175 variables en 5 collections · 4 modes de couleurs</li>
+              <li>175 variables en 5 collections · 4 modes de couleur</li>
+              <li>24 composants · 195 variants</li>
               <li>7 templates réutilisables</li>
-              <li>100% documentés dans Zeroheight et Storybook</li>
+              <li>Documenté dans Zeroheight (design) et Storybook (développement)</li>
             </ul>
+            <p style={{marginTop:16}}><strong>Exemple</strong> : un parcours pour exporter des données vers des destinations externes (S3, Yandex…), conçu en 2 étapes avec les templates du DS, sans brique à recréer.</p>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
               <IllustrationItem src="/images/weborama-ds-avant.jpg" caption="Bibliothèque de composants — avant"/>
-              <IllustrationItem src="/images/weborama-ds-unifie-1.jpg" caption="Nouveau Design System unifié — après"/>
+              <IllustrationItem src="/images/weborama-ds-unifie-1.jpg" caption="Design System unifié — après"/>
             </div>
           </div>
         </div>
 
-        <div className="case-section" id="fonctionnalites">
-          <div className="sec-label"><span className="sec-label-num">03</span><span className="sec-label-step">Fonctionnalités</span></div>
-          <div className="sec-body">
-            <h2>Le DS comme accélérateur de conception</h2>
-            <p>Le Design System en place, la conception de nouvelles fonctionnalités est plus rapide et cohérente.</p>
-            <p>Exemple : un <strong>flux unifié pour exporter des datasets vers des destinations externes</strong> (S3, Yandex…). Le parcours se déroule en deux étapes : créer une destination réutilisable, puis configurer un transfert avec contrôle fin des colonnes.</p>
-            <p>Les templates du DS ont fourni les patterns de formulaire, les états et les composants. La conception s'est concentrée sur le <strong>parcours et la logique fonctionnelle</strong>.</p>
-            <ul className="result-list">
-              <li>Parcours conçu en 2 étapes claires et cohérentes</li>
-              <li>Templates du DS réutilisés directement — aucune brique à recréer</li>
-              <li>Contrôle fin des colonnes sans quitter l'application</li>
-              <li>Zéro outil tiers nécessaire</li>
-            </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24,maxWidth:480}}>
-              <IllustrationItem src="/images/weborama-feature-1.jpg" caption="Création d'un nouveau transfert"/>
-            </div>
-          </div>
-        </div>
-
-        <MissionBanner label="Mission 02" title="Nouvelle application SaaS" desc="UX Research, Design System dédié, process IA Ready et conception de fonctionnalités IA pour accélérer l'exploration produit."/>
+        <MissionBanner label="Mission 02" title="Une nouvelle application SaaS" desc="Recherche UX, puis un Design System que l'IA lit pour prototyper vite."/>
 
         <div className="case-section" id="ux-design">
           <div className="sec-label"><span className="sec-label-num">01</span><span className="sec-label-step">UX Research</span></div>
           <div className="sec-body">
             <h2>Comprendre avant de concevoir</h2>
-            <p>Weborama souhaitait lancer une nouvelle application SaaS à partir d'explorations Figma Make des équipes Produit et Commerciales. Ces prototypes nécessitaient une démarche UX structurée.</p>
-            <p>J'ai analysé les prototypes existants, benchmarké les outils concurrents, puis conçu le parcours utilisateur final.</p>
+            <p>J'ai analysé les prototypes des équipes Produit et Commerciales, benchmarké les outils concurrents, puis conçu le parcours final avec les équipes.</p>
             <ul className="result-list">
-              <li>Analyse des prototypes PO & BU — frictions identifiées, opportunités définies</li>
-              <li>Benchmark des conventions UX du marché</li>
-              <li>Parcours utilisateur conçu et validé avec les équipes</li>
-              <li>100% des propositions acceptées par les équipes Produit et Commerciale</li>
-              <li>3 écrans supprimés — complexité réduite sans perte de fonctionnalité</li>
+              <li>100 % des propositions acceptées par les équipes Produit et Commerciale</li>
+              <li>3 écrans supprimés, sans perte de fonctionnalité</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
-              <IllustrationItem src="/images/weborama-ux-1.jpg" caption="Analyse des parcours & frictions"/>
+              <IllustrationItem src="/images/weborama-ux-1.jpg" caption="Analyse des parcours et des frictions"/>
             </div>
-          </div>
-        </div>
-
-        <div className="case-section" id="design-system">
-          <div className="sec-label"><span className="sec-label-num">02</span><span className="sec-label-step">Design System</span></div>
-          <div className="sec-body">
-            <h2>Un Design System pensé pour l'IA</h2>
-            <p>J'ai conçu le Design System de la nouvelle application pour fournir une base solide aux équipes design et dev, compatible nativement avec Figma Make.</p>
           </div>
         </div>
 
         <div className="case-section" id="ia-ready">
-          <div className="sec-label"><span className="sec-label-num">03</span><span className="sec-label-step">Process IA Ready</span></div>
+          <div className="sec-label"><span className="sec-label-num">02</span><span className="sec-label-step">Process IA Ready</span></div>
           <div className="sec-body">
-            <h2>Intégrer le Design System dans le process IA</h2>
-            <p>Le Design System est intégré comme knowledge dans le code Figma Make — chaque composant, token et guideline devient une instruction lisible par l'IA pour générer des prototypes conformes au DS.</p>
-            <div className="steps">
-              <Step icon={<img src="/images/icon-claude.svg" alt="Claude"/>} stepNum="IMPLÉMENTATION" title="Knowledge intégré dans le code Figma Make" body="Connaissance du Design System structurée en fichiers markdown : guidelines.md, fichiers par composant (button.md, input.md…) et dossier tokens (colors.md, spacing.md)." isLast/>
-            </div>
+            <h2>Un Design System que l'IA sait lire</h2>
+            <p>J'ai écrit le Design System sous forme de fichiers que Figma Make lit : un guide d'usage, une fiche par composant, les variables. L'IA génère alors des prototypes conformes au DS au lieu d'inventer.</p>
             <ul className="result-list">
-              <li>1 guidelines.md — point d'entrée unique pour cadrer l'IA</li>
-              <li>8 fichiers composants documentés avec usage, tokens et variants</li>
-              <li>4 collections de tokens structurées pour la lecture par l'IA</li>
-              <li>100% des prototypes générés conformes au Design System</li>
+              <li>1 guide d'usage, 8 fiches composants, 4 collections de variables</li>
+              <li>100 % des prototypes générés conformes au Design System</li>
+              <li>De plusieurs jours à quelques heures pour un prototype</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
-              <IllustrationItem src="/images/weborama-context-2.jpg" caption="Implémentation du knowledge dans le code"/>
-            </div>
-          </div>
-        </div>
-
-        <div className="case-section" id="ideation">
-          <div className="sec-label"><span className="sec-label-num">04</span><span className="sec-label-step">Fonctionnalités IA</span></div>
-          <div className="sec-body">
-            <h2>Concevoir de nouvelles fonctionnalités avec l'IA</h2>
-            <p>Le process IA Ready en place, Figma Make génère des prototypes alignés avec le DS. Les explorations sont rapides et présentables aux équipes.</p>
-            <p>Exemple : la <strong>génération d'audience par IA à partir d'un brief en langage naturel</strong>. L'IA produit une persona, estime le volume d'audience et génère les règles de segmentation WAM — sans outil tiers.</p>
-            <p>La fonctionnalité a été idéée, maquettée et itérée via Figma Make. Le time-to-prototype est passé de plusieurs jours à quelques heures.</p>
-            <ul className="result-list">
-              <li>Génération d'audience IA depuis un brief en langage naturel</li>
-              <li>Persona + volume estimé + règles WAM générés automatiquement</li>
-              <li>Zéro outil tiers — tout dans l'interface</li>
-              <li>Time-to-prototype réduit grâce au process IA Ready</li>
-              <li>4 équipes alignées sur le process — PO, BU, Design, Dev</li>
-            </ul>
+            <p style={{marginTop:16}}><strong>Exemple</strong> : la génération d'audience à partir d'un brief en langage naturel. L'IA produit une persona, estime le volume et écrit les règles de segmentation, sans outil tiers.</p>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
               <IllustrationItem src="/images/weborama-ideation-2.jpg" caption="Génération d'audience par IA — saisie du brief" noZoom/>
               <IllustrationItem src="/images/weborama-ideation-3.jpg" caption="Résultat de la génération d'audience" noZoom/>
@@ -181,10 +135,17 @@ export default function CaseWeborama() {
           </div>
         </div>
 
+        <div className="case-section" id="retenir">
+          <p className="sec-label sec-label-plain">Ce que j’en retiens</p>
+          <div className="sec-body">
+            <h2>Un Design System se décide à plusieurs</h2>
+            <p>Les ateliers avec les développeurs ont compté autant que les maquettes : un composant validé ensemble est un composant adopté. Et un DS bien écrit sert deux fois, aux équipes puis à l'IA.</p>
+          </div>
+        </div>
+
         <div className="case-section" id="recommandation">
           <p className="sec-label sec-label-plain">Recommandation</p>
           <div className="sec-body">
-            <h2></h2>
             <Quote
               text="« En tant que Product Designer, Thomas a su faire de l'IA un véritable allié stratégique, l'intégrant avec maîtrise dans ses méthodes de conception pour créer des produits plus intelligents, optimiser les parcours utilisateurs et renforcer durablement la performance des produits Weborama. »"
               avatar="/images/avatar-donia.png"

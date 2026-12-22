@@ -8,10 +8,11 @@ export const HERO_SEGMENTS = [
 // Deux corrections : une faute de frappe dans « Design », puis « Product » effacé au profit de « IA »
 export const HERO_TYPOS = [{ at: 9, text: 'n' }, { at: 21, text: 'Product' }];
 
+// Trois preuves concrètes, une par expertise (audit du 2026-11-28 : les anciens points répétaient « jusqu'à la livraison »)
 export const HERO_POINTS = [
-  { label: 'Parcours & interfaces', desc: 'de la recherche utilisateur à la livraison' },
-  { label: 'Design Systems', desc: 'création et gouvernance de systèmes' },
-  { label: 'Intelligence artificielle', desc: 'de la discovery à la livraison' },
+  { label: 'Design Systems', desc: 'refonte multi-marques chez Etam, Undiz et Maison 123' },
+  { label: 'Parcours & interfaces', desc: 'entretiens utilisateurs, parcours SaaS et e-commerce' },
+  { label: 'Intelligence artificielle', desc: '20+ skills Claude, du benchmark à la recette design' },
 ];
 
 export const HERO_STATS = [
@@ -20,17 +21,18 @@ export const HERO_STATS = [
   { num: '3', label: "entreprises accompagnées vers l'IA" },
 ];
 
+// Ordre : du plus récent au plus ancien.
 export const PROJECTS = [
-  {
-    href: '/case/pepyte', thumb: '/images/thumb-pepyte.webp', logo: '/images/logo-pepyte.svg',
-    role: 'UX Research & Design', roleVariant: 'purple', duration: '26 mois', name: 'Pepyte',
-    desc: "Audit de 62 champs, 10 entretiens recruteurs et conception de la fonctionnalité de matching — de la recherche à l'interface.",
-    tags: ['UX Research', 'Design System', 'Design IA'],
-  },
   {
     href: '/case/weborama', thumb: '/images/thumb-weborama.webp', logo: '/images/logo-weborama.svg',
     role: 'Design System Lead', roleVariant: 'teal', duration: '16 mois', name: 'Weborama',
     desc: "Audit de 974 composants, ateliers de co-construction et création d'un Design System de zéro — 80% de composants en moins.",
+    tags: ['UX Research', 'Design System', 'Design IA'],
+  },
+  {
+    href: '/case/pepyte', thumb: '/images/thumb-pepyte.webp', logo: '/images/logo-pepyte.svg',
+    role: 'UX Research & Design', roleVariant: 'purple', duration: '26 mois', name: 'Pepyte',
+    desc: "Audit de 62 champs, 10 entretiens recruteurs et conception de la fonctionnalité de matching — de la recherche à l'interface.",
     tags: ['UX Research', 'Design System', 'Design IA'],
   },
 ];
@@ -60,29 +62,41 @@ const WEBORAMA = { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '/c
 const PROCESS_IA = { logo: '/images/logo-pepyte.svg', name: 'Mon nouveau process IA', url: '/case/pepyte-signature', locked: true };
 
 export const SKILL_PROJECTS = {
-  'UX Research': [{ ...PEPYTE, desc: '12 entretiens · JTBD · synthèse IA' }, { ...WEBORAMA, desc: 'Audit UX · tests · heatmaps' }],
+  'UX Research': [{ ...PEPYTE, desc: '10 entretiens · JTBD · synthèse IA' }, { ...WEBORAMA, desc: 'Audit UX · tests · heatmaps' }],
   'Product Design': [{ ...PROCESS_IA, desc: 'Feature · Dashboard · Logique métier' }, { ...PEPYTE, desc: 'Refonte onboarding · mobile first' }, { ...WEBORAMA, desc: 'Nouveau SaaS AdTech de 0' }],
   'Design System': [{ ...WEBORAMA, desc: 'DS from scratch · tokens · Storybook' }, { ...PEPYTE, desc: 'Audit & gouvernance DS existant' }],
   'Prototypage haute fidélité': [{ ...PROCESS_IA, desc: '4 prototypes HTML · itération rapide · IA' }, { ...PEPYTE, desc: 'Prototypes testables · Figma avancé' }],
   'Atomic Design': [{ ...WEBORAMA, desc: 'Architecture composants · Atomic' }],
   'Design to Code': [{ logo: '/images/logo-portfolio.svg', name: 'Portfolio', url: '/', desc: 'React · MUI · Design System' }],
   'IA générative': [{ ...PEPYTE, desc: 'Synthèse entretiens · research IA' }],
-  'Entretiens utilisateurs': [{ ...PEPYTE, desc: '12 entretiens · JTBD · pain points' }, { ...WEBORAMA, desc: 'Entretiens équipes produit & sales' }],
+  'Entretiens utilisateurs': [{ ...PEPYTE, desc: '10 entretiens · JTBD · pain points' }, { ...WEBORAMA, desc: 'Entretiens équipes produit & sales' }],
   'Audit UX': [{ ...WEBORAMA, desc: 'Audit UX · heatmaps · tests utilisateurs' }, { ...PEPYTE, desc: 'Audit interface existante · quick wins' }],
   'Tests utilisateurs': [{ ...PEPYTE, desc: 'Tests modérés · validation hypothèses' }, { ...WEBORAMA, desc: 'Tests prototypes · itérations UX' }],
   'User flows & zoning': [{ ...PROCESS_IA, desc: 'Dashboard redesign · signal unique · pilotage' }, { ...PEPYTE, desc: 'Parcours onboarding complet · zoning' }],
 };
 
+// Méthodologie IA (2026-11-29, simplifiée le 2026-12-22) : les 4 étapes que Thomas applique au quotidien. Rien d'inventé : pas de chiffre ici.
+export const AI_METHOD = [
+  { title: 'Cadrer', text: "J'écris l'objectif et les contraintes avant de solliciter l'IA." },
+  { title: 'Documenter', text: "L'IA lit le design system et ses règles, au lieu de deviner." },
+  { title: 'Proposer à côté', text: "L'IA travaille sur des copies : rien ne change sans ma validation." },
+  { title: 'Vérifier', text: "Je contrôle chaque résultat, et je dis ce qui n'a pas été vérifié." },
+];
+export const AI_METHOD_PROOFS = [
+  { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '#recommandations', desc: "«\u00a0Faire de l'IA un véritable allié stratégique\u00a0» · témoignage, Lead Product Designer" },
+];
+
 export const CORE_SKILLS = ['UX Research', 'Product Design', 'Design System'];
 export const SEC_SKILLS = ['Prototypage haute fidélité', 'Atomic Design', 'Design to Code', 'IA générative', 'Entretiens utilisateurs', 'Audit UX', 'Tests utilisateurs', 'User flows & zoning'];
 
+// Logos : icônes officielles des outils (favicons), rangées dans public/images/tools/
 export const TOOLS = [
-  { name: 'Figma', cat: 'design' }, { name: 'Figma Make', cat: 'design' }, { name: 'Lovable', cat: 'design' },
-  { name: 'Zeroheight', cat: 'design' }, { name: 'Supernova', cat: 'design' }, { name: 'Storybook', cat: 'design' },
-  { name: 'Mobbin', cat: 'design' }, { name: 'Astryx', cat: 'design' }, { name: 'Claude Design', cat: 'design' },
-  { name: 'Replit', cat: 'dev' }, { name: 'VSCode', cat: 'dev' }, { name: 'Claude Code', cat: 'dev' },
-  { name: 'Supabase', cat: 'dev' }, { name: 'Vercel', cat: 'dev' }, { name: 'Bitbucket', cat: 'dev' },
-  { name: 'Jira', cat: 'pm' }, { name: 'Notion', cat: 'pm' },
+  { name: 'Figma', cat: 'design', logo: '/images/tools/figma.png' }, { name: 'Figma Make', cat: 'design', logo: '/images/tools/figma.png' }, { name: 'Lovable', cat: 'design', logo: '/images/tools/lovable.png' },
+  { name: 'Zeroheight', cat: 'design', logo: '/images/tools/zeroheight.png' }, { name: 'Supernova', cat: 'design', logo: '/images/tools/supernova.png' }, { name: 'Storybook', cat: 'design', logo: '/images/tools/storybook.png' },
+  { name: 'Mobbin', cat: 'design', logo: '/images/tools/mobbin.png' }, { name: 'Astryx', cat: 'design', logo: '/images/tools/astryx.png' }, { name: 'Claude Design', cat: 'design', logo: '/images/tools/claude.png' },
+  { name: 'Replit', cat: 'dev', logo: '/images/tools/replit.png' }, { name: 'VSCode', cat: 'dev', logo: '/images/tools/vscode.png' }, { name: 'Claude Code', cat: 'dev', logo: '/images/tools/claude.png' },
+  { name: 'Supabase', cat: 'dev', logo: '/images/tools/supabase.png' }, { name: 'Vercel', cat: 'dev', logo: '/images/tools/vercel.png' }, { name: 'Bitbucket', cat: 'dev', logo: '/images/tools/bitbucket.png' },
+  { name: 'Jira', cat: 'pm', logo: '/images/tools/jira.png' }, { name: 'Notion', cat: 'pm', logo: '/images/tools/notion.png' },
 ];
 
 export const TESTIMONIALS = [

@@ -1,0 +1,11 @@
+/* Bulle de sélection : verre sombre de la barre flottante, petite pointe vers le texte */
+.d-ask-sel{all:unset;box-sizing:border-box;position:fixed;z-index:900;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;cursor:pointer;
+  border-radius:12px;color:#fff;font:500 14px/1 'Instrument Sans',sans-serif;white-space:nowrap;
+  background:rgba(10,10,10,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.22);animation:d-ask-in .16s cubic-bezier(.2,.8,.2,1) both}
+.d-ask-sel::after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:rgba(10,10,10,.78);border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.d-ask-sel:hover{background:rgba(10,10,10,.9)}
+.d-ask-sel:focus-visible{outline:2px solid #D35353;outline-offset:2px}
+.d-ask-sel svg{color:#D35353}
+@keyframes d-ask-in{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.d-ask-sel{animation:none}}

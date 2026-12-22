@@ -1,0 +1,14 @@
+.d-logo{flex:none;display:block}
+.d-logo-bg{fill:#FFFFFF;stroke:#E2E2E2;stroke-width:2}
+.d-logo-glyph{fill:#0A0A0A}
+:root[data-site-theme="dark"] .d-logo-bg{fill:#000000;stroke:#2A2A2A}
+:root[data-site-theme="dark"] .d-logo-glyph{fill:#FFFFFF}
+.d-glyph{display:block}
+.d-glyph path{fill:var(--text,#0A0A0A)}
+/* Animation 1 : le glyphe se trace (contour), se remplit, puis le carré rouge se pose */
+.d-glyph-draw path{stroke:var(--text,#0A0A0A);stroke-width:.5;fill-opacity:0;stroke-dasharray:100;stroke-dashoffset:100;animation:d-trace 1.3s cubic-bezier(.6,0,.2,1) .2s forwards,d-fill .5s ease 1.3s forwards}
+.d-glyph-draw rect{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:d-pop .45s cubic-bezier(.2,.8,.3,1.5) 1.7s forwards}
+@keyframes d-trace{to{stroke-dashoffset:0}}
+@keyframes d-fill{to{fill-opacity:1;stroke-width:0}}
+@keyframes d-pop{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.d-glyph-draw path{animation:none;stroke-dashoffset:0;fill-opacity:1;stroke-width:0}.d-glyph-draw rect{animation:none;transform:none}}

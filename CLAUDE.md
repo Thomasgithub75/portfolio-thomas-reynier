@@ -57,9 +57,15 @@
 
 ## Études de cas (projets)
 
+### Etam (pas d'étude de cas publique)
+- **Secteur :** Retail mode · Groupe Etam (Etam, Undiz, Maison 123)
+- **Période :** Depuis juillet 2026 (mission en cours)
+- **Rôle :** Design System Manager (freelance)
+- **Publication :** seulement ce que dit le CV public (`app/content/cv.md`). L'étude de cas détaillée reste hors de ce dépôt public tant que le manager n'a pas donné son accord.
+
 ### Weborama
 - **Secteur :** Adtech SaaS · Intelligence Artificielle Sémantique
-- **Période :** Janvier 2025 – Présent (13 mois)
+- **Période :** Janvier 2025, 16 mois (durée affichée sur l'étude de cas)
 - **Rôle :** Product Designer IA
 - **Mission :** Design System pour 4 outils SaaS + UX Research (benchmark, entretiens POs & BUs, tests) + Founding Designer IA sur un nouveau produit SaaS B2B
 - **Impact :** Design System déployé sur 4 applications · Design System IA opérationnel sur une nouvelle app

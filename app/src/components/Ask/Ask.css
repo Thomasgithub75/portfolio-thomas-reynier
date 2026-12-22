@@ -1,0 +1,14 @@
+/* Réponses de l'IA (A, B, C) */
+.ask-answer p,.ask-answer ul{margin:0;font-size:15px;line-height:1.6;color:var(--color-text-primary,var(--text))}
+.ask-answer ul{padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.ask-answer>*+*{margin-top:10px}
+.ask-typing{color:var(--color-text-secondary,var(--muted)) !important;font-style:italic}
+.ask-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px !important}
+.ask-source,.ask-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;font:500 13px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;border:none;background:none}
+.ask-source{background:var(--color-background-muted,var(--bg-soft));color:var(--color-text-primary,var(--text))}
+.ask-source::before{content:'';width:6px;height:6px;background:var(--red,#D35353)}
+.ask-source:hover{box-shadow:inset 0 0 0 1px var(--color-text-primary,var(--text))}
+.ask-btn{box-shadow:inset 0 0 0 1px var(--color-border-emphasized,var(--border));color:var(--color-text-primary,var(--text))}
+.ask-btn:hover{box-shadow:inset 0 0 0 1px var(--color-text-primary,var(--text))}
+.ask-btn.is-primary{background:var(--color-text-primary,var(--text));color:var(--color-background-body,var(--bg));box-shadow:none}
+.ask-source:focus-visible,.ask-btn:focus-visible{outline:2px solid var(--red,#D35353);outline-offset:2px}

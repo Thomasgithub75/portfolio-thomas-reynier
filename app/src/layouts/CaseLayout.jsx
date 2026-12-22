@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link as RouterLink } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
 import { IconButton } from '@astryxdesign/core/IconButton';
-import { Badge } from '@astryxdesign/core/Badge';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
@@ -14,9 +13,12 @@ import AccessTime from '@mui/icons-material/AccessTime';
 import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp';
 import MailOutlined from '@mui/icons-material/MailOutlined';
 import LinkedIn from '@mui/icons-material/LinkedIn';
+import SlideshowOutlined from '@mui/icons-material/SlideshowOutlined';
 import useMediaQuery from '../hooks/useMediaQuery';
 import AstryxPage from './AstryxPage';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
+import CountUp from '../components/CountUp/CountUp';
+import { SiteContext } from '../components/Spotlight/SiteContext';
 import { trackEvent } from '../utils/analytics';
 import { CONTACT } from '../data/home';
 import './CaseLayout.css';
@@ -70,29 +72,59 @@ function useInView() {
   }, []);
 }
 
-function Lightbox({ src, onClose }) {
+// Visionneuse (refaite le 2026-11-29, même langage que la recherche) : la page floutée derrière, l'image part
+// de sa place dans la page et grandit jusqu'au centre ; Échap, clic à côté ou bouton pour fermer.
+function Lightbox({ src, alt, from, onClose }) {
+  const imgRef = useRef(null);
+  const closeRef = useRef(null);
   useEffect(() => {
     const fn = e => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', fn);
-    return () => document.removeEventListener('keydown', fn);
+    const back = document.activeElement;
+    closeRef.current?.focus();
+    return () => { document.removeEventListener('keydown', fn); back?.focus?.(); };
   }, [onClose]);
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || !from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const run = () => {
+      const to = img.getBoundingClientRect();
+      if (!to.width) return;
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      const k = from.width / to.width;
+      img.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, opacity: .6 }, { transform: 'none', opacity: 1 }],
+        { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+    if (img.complete) run(); else img.addEventListener('load', run, { once: true });
+  }, [from]);
   return createPortal(
-    <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="lightbox-frame" onClick={e => e.stopPropagation()}>
-        <img src={src} alt=""/>
-      </div>
-      <button className="lightbox-close" onClick={onClose}>✕</button>
+    <div className="lightbox-overlay" role="dialog" aria-modal="true" aria-label={alt || 'Image agrandie'}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <figure className="lightbox-frame">
+        <img ref={imgRef} src={src} alt={alt || ''}/>
+        {alt && <figcaption>{alt}</figcaption>}
+      </figure>
+      <button ref={closeRef} type="button" className="lightbox-close" onClick={onClose} aria-label="Fermer l'image">
+        <span aria-hidden="true">✕</span><kbd>Échap</kbd>
+      </button>
     </div>,
     document.body
   );
 }
 
 export function Img({ src, alt, noZoom }) {
-  const [open, setOpen] = useState(false);
+  const [from, setFrom] = useState(null);
+  const close = useCallback(() => setFrom(null), []);
+  if (noZoom) return <img src={src} alt={alt || ''} style={{ width: '100%', display: 'block' }}/>;
+  // Un vrai bouton autour de l'image : utilisable au clavier et annoncé « Agrandir » (audit axe du 2026-11-29)
   return (
     <>
-      <img src={src} alt={alt || ''} onClick={noZoom ? undefined : () => setOpen(true)} style={{cursor: noZoom ? 'default' : 'zoom-in', width:'100%', display:'block'}}/>
-      {open && <Lightbox src={src} onClose={() => setOpen(false)}/>}
+      <button type="button" className="img-zoom" aria-label={`Agrandir${alt ? ' : ' + alt : " l'image"}`}
+        onClick={e => setFrom(e.currentTarget.getBoundingClientRect())}>
+        <img src={src} alt=""/>
+      </button>
+      {from && <Lightbox src={src} alt={alt} from={from} onClose={close}/>}
     </>
   );
 }
@@ -137,7 +169,6 @@ export function MissionBanner({ label, title, desc }) {
 export function Quote({ text, avatar, name, role }) {
   return (
     <div className="quote">
-      <div className="quote-stars">{[0,1,2,3,4].map(i => <span key={i}>★</span>)}</div>
       <p className="quote-text">{text}</p>
       <div className="quote-author">
         <img className="quote-avatar" src={avatar} alt={name}/>
@@ -150,39 +181,123 @@ export function Quote({ text, avatar, name, role }) {
   );
 }
 
-// En-tête commun : retour, tags, logo + titre, méta, temps de lecture, intro, chiffres clés
-export function CaseHeader({ tags, logo, title, meta, readingTime, intro, stats }) {
+// En-tête des études (gabarit du 2026-11-28, bench « Le résultat d'abord » + résumé « Défi → solution → résultat ») :
+// - headline : le résultat en une phrase (le titre n'est plus seulement le nom de l'entreprise) ;
+// - cover : le visuel de tête, à droite ; brief : la fiche d'identité [[libellé, valeur], …] (rôle, équipe, durée, outils) ;
+// - stats : 4 chiffres ; summary : { challenge, solution, result }, trois cartes reliées.
+// title, logo, tags, readingTime, intro : comme avant. meta n'est plus affiché (remplacé par la fiche).
+const SUMMARY = [['challenge', 'Défi'], ['solution', 'Solution'], ['result', 'Résultat']];
+
+// Mode « Présenter » : pour montrer l'étude en entretien, écran partagé. Le menu et le sommaire disparaissent,
+// le texte grandit, chaque bloc (en-tête, mission, section) occupe l'écran ; ← → (ou espace) pour passer
+// d'un bloc à l'autre, Échap pour quitter. Le lecteur seul (recruteur) garde la page normale.
+const PresentContext = createContext({ presenting: false, start: () => {} });
+const SLIDES = '.case-header, .mission-banner, .case-section, .ax-case-cta';
+
+function PresentButton() {
+  const { presenting, start } = useContext(PresentContext);
+  if (presenting) return null;
   return (
-    <div className="case-header">
+    <span className="ax-present-btn">
+      <Button label="Présenter" variant="secondary" size="sm" icon={<SlideshowOutlined sx={{ fontSize: 16 }} />} onClick={start} />
+    </span>
+  );
+}
+
+function usePresentation() {
+  const [presenting, setPresenting] = useState(false);
+  const [index, setIndex] = useState(0);
+  const slides = () => [...document.querySelectorAll(SLIDES)];
+  const go = useCallback(i => {
+    const list = slides();
+    const next = Math.max(0, Math.min(list.length - 1, i));
+    setIndex(next);
+    list[next]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+  const start = useCallback(() => {
+    setPresenting(true);
+    document.documentElement.classList.add('is-presenting');
+    setTimeout(() => go(0), 30);
+  }, [go]);
+  const stop = useCallback(() => {
+    setPresenting(false);
+    document.documentElement.classList.remove('is-presenting');
+  }, []);
+  useEffect(() => {
+    if (!presenting) return undefined;
+    const onKey = e => {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(index + 1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'Escape') stop();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [presenting, index, go, stop]);
+  // Quitter la page en mode présentation : la classe ne doit pas rester sur <html>
+  useEffect(() => () => document.documentElement.classList.remove('is-presenting'), []);
+  return { presenting, index, total: presenting ? slides().length : 0, start, stop, go };
+}
+
+export function CaseHeader({ logo, title, headline, cover, coverAlt, readingTime, intro, brief, stats, summary }) {
+  const { home } = useContext(SiteContext);
+  return (
+    <div className="case-header ax-case-head">
       <div className="container">
-        <div className="ax-case-back">
-          <Link as={RouterAnchor} href="/#projets" color="secondary" isStandalone>
+        <div className="ax-case-back ax-case-topbar">
+          <Link as={RouterAnchor} href={`${home}#projets`} color="secondary" isStandalone>
             <HStack gap={1} vAlign="center"><ArrowBack sx={{ fontSize: 14 }} />Retour aux projets</HStack>
           </Link>
+          <PresentButton />
         </div>
-        <HStack gap={1} wrap="wrap">
-          {tags.map(t => <Badge key={t} label={t} variant="blue" />)}
-        </HStack>
-        <div className="case-title-row ax-case-title">
-          <img className="case-logo" src={logo} alt="" />
-          <Heading level={1} type="display-2">{title}</Heading>
+        <div className={`ax-case-hero${cover ? '' : ' no-cover'}`}>
+          <div className="ax-case-hero-copy">
+            <div className="ax-case-eyebrow">
+              <img className="case-logo" src={logo} alt="" />
+              <span>{title}</span>
+              {readingTime && (
+                <span className="ax-case-eyebrow-time">
+                  <AccessTime sx={{ fontSize: 13 }} />
+                  Lecture · {readingTime}
+                </span>
+              )}
+            </div>
+            <Heading level={1} type="display-2">{headline || title}</Heading>
+            <p className="ax-case-lead">{intro}</p>
+            {brief && (
+              <dl className="ax-case-facts" aria-label="En bref">
+                {brief.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+          {cover && (
+            <figure className="ax-case-cover">
+              <Img src={cover} alt={coverAlt || ''} />
+            </figure>
+          )}
         </div>
-        <VStack gap={1}>
-          <Text type="supporting" size="sm">{meta}</Text>
-          <span className="ax-reading-time">
-            <AccessTime sx={{ fontSize: 13 }} />
-            <Text type="supporting">Lecture · {readingTime}</Text>
-          </span>
-        </VStack>
-        <p className="case-intro">{intro}</p>
         <div className="stats-row">
           {stats.map(([val, label]) => (
             <div key={label} className="stat">
-              <span className="ax-stat-val"><Text type="inherit" color="accent">{val}</Text></span>
+              <span className="ax-stat-val"><Text type="inherit" color="accent"><CountUp value={val} /></Text></span>
               <Text type="supporting" display="block">{label}</Text>
             </div>
           ))}
         </div>
+        {summary && (
+          <ol className="ax-case-summary" aria-label="Résumé">
+            {SUMMARY.map(([key, label]) => (
+              <li key={key} className={key === 'result' ? 'is-result' : undefined}>
+                <span>{label}</span>
+                <p>{summary[key]}</p>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </div>
   );
@@ -228,6 +343,7 @@ export function OtherProjects({ projects }) {
 }
 
 export default function CaseLayout({ tocItems, children }) {
+  const present = usePresentation();
   const bttVisible = useBackToTop();
   const { activeId, tocVisible } = useToc(tocItems.filter(i => i.id).map(i => i.id));
   const showToc = !useMediaQuery('(max-width:1200px)');
@@ -236,10 +352,11 @@ export default function CaseLayout({ tocItems, children }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
+    <PresentContext.Provider value={present}>
     <AstryxPage>
-      {/* TOC — not rendered at all below 1200px: a fixed-position element placed off-screen
-          (left: calc(50% + 500px)) triggers a horizontal rubber-band scroll bug in iOS Safari
-          even when hidden via CSS display:none */}
+      {children}
+      {/* Sommaire après le contenu dans le code : au clavier, on arrive d'abord à l'étude (audit UX du 2026-11-29).
+          Pas rendu sous 1200 px : un élément fixe hors écran provoque un défilement horizontal parasite sur iOS Safari. */}
       {showToc && (
         <aside className="toc" style={{ opacity: tocVisible ? 1 : 0, pointerEvents: tocVisible ? 'auto' : 'none' }}>
           <p className="toc-title">Sommaire</p>
@@ -250,10 +367,18 @@ export default function CaseLayout({ tocItems, children }) {
           )}
         </aside>
       )}
-      {children}
       <div className={`ax-back-to-top${bttVisible ? ' is-visible' : ''}`}>
         <IconButton label="Retour en haut" icon={<KeyboardArrowUp sx={{ fontSize: 18 }} />} elevation="med" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
       </div>
+      {present.presenting && (
+        <div className="ax-present-bar" role="toolbar" aria-label="Présentation">
+          <button type="button" onClick={() => present.go(present.index - 1)} aria-label="Bloc précédent">←</button>
+          <span>{present.index + 1} / {present.total}</span>
+          <button type="button" onClick={() => present.go(present.index + 1)} aria-label="Bloc suivant">→</button>
+          <button type="button" className="ax-present-quit" onClick={present.stop}>Quitter · Échap</button>
+        </div>
+      )}
     </AstryxPage>
+    </PresentContext.Provider>
   );
 }

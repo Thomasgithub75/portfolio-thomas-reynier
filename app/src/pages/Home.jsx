@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect } from 'react';
 import { Button } from '@astryxdesign/core/Button';
-import { ToggleButton } from '@astryxdesign/core/ToggleButton';
-import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '@astryxdesign/core/Card';
 import { Section } from '@astryxdesign/core/Section';
 import { Grid } from '@astryxdesign/core/Grid';
@@ -10,24 +8,26 @@ import { Text } from '@astryxdesign/core/Text';
 import { Link } from '@astryxdesign/core/Link';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
-import { Divider } from '@astryxdesign/core/Divider';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import RouteOutlined from '@mui/icons-material/RouteOutlined';
 import LayersOutlined from '@mui/icons-material/LayersOutlined';
 import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined';
-import LockOutlined from '@mui/icons-material/LockOutlined';
 import GridViewOutlined from '@mui/icons-material/GridViewOutlined';
-import HomeOutlined from '@mui/icons-material/HomeOutlined';
-import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import MailOutlined from '@mui/icons-material/MailOutlined';
 import LinkedIn from '@mui/icons-material/LinkedIn';
+import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import AstryxPage from '../layouts/AstryxPage';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
-import StreamingText from '../components/StreamingText/StreamingText';
+import { Glyph } from '../components/Logo/Logo';
+import CountUp from '../components/CountUp/CountUp';
+import { SiteContext } from '../components/Spotlight/SiteContext';
+import { SUGGESTIONS } from '../components/Spotlight/suggestions';
+import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
+import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
-  HERO_SEGMENTS, HERO_TYPOS, HERO_POINTS, HERO_STATS, PROJECTS, LOCKED_PROJECT, MATCHING_STEPS,
-  MATCHING_PREVIEW, SKILL_PROJECTS, CORE_SKILLS, SEC_SKILLS, TOOLS, TESTIMONIALS, CONTACT,
+  HERO_POINTS, HERO_STATS, PROJECTS, MATCHING_STEPS,
+  SKILL_PROJECTS, CORE_SKILLS, SEC_SKILLS, AI_METHOD, AI_METHOD_PROOFS, TOOLS, TESTIMONIALS, CONTACT,
 } from '../data/home';
 import './Home.css';
 
@@ -36,14 +36,15 @@ import './Home.css';
 // la pastille « À l'écoute » et la mise en page du hero, qui tient sur un écran de téléphone.
 // L'ancienne version MUI est gardée dans pages/HomeClassic.jsx.
 
-const POINT_ICONS = [RouteOutlined, LayersOutlined, AutoAwesomeOutlined];
-const TOOL_VARIANTS = { design: 'purple', dev: 'teal', pm: 'orange' };
+// Même ordre que HERO_POINTS (data/home.js) : Design Systems, Parcours & interfaces, IA
+const POINT_ICONS = [LayersOutlined, RouteOutlined, AutoAwesomeOutlined];
 
 function scrollTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 }
 
-export default function Home() {
+// aiHero : version C (/proposition-3) — l'IA au centre du hero, qui ouvre la recherche en survol
+export default function Home({ aiHero = false }) {
   useEffect(() => {
     window.scrollTo(0, 0);
     // Arrivée depuis une autre page sur /#ancre
@@ -53,14 +54,14 @@ export default function Home() {
 
   return (
     <AstryxPage>
-      <main>
-        <Hero />
+      <>
+        <Hero aiHero={aiHero} />
         <Projects />
-        <Matching />
+        {!aiHero && <Matching />}
         <Expertises />
         <Testimonials />
         <Contact />
-      </main>
+      </>
     </AstryxPage>
   );
 }
@@ -69,35 +70,38 @@ export default function Home() {
 // Classes home-hero / hero-* de global.css gardées telles quelles : ce sont elles qui
 // font tenir le hero sur un écran de téléphone (petit avatar, ordre des blocs).
 
-function Hero() {
+function Hero({ aiHero }) {
+  const { openSpotlight, askAI } = useContext(SiteContext);
   return (
     <section id="hero" className="home-hero ax-hero-bg">
-      <div className="container">
+      {/* ax-container (et non container) : le haut de page s'aligne sur les sections du dessous */}
+      <div className="ax-container">
         <div className="home-hero-grid">
           <div className="hero-copy">
-            <div className="hero-eyebrow-row">
-              <div className="hero-avatar-mobile" aria-hidden="true">
-                <img src="/images/profile-cutout.png" alt="" />
-              </div>
-              <div>
-                <p className="ax-eyebrow"><span className="ax-eyebrow-line" />Thomas Reynier</p>
-                <p className="hero-status-mobile"><span className="hero-status-dot" />À l'écoute · Freelance &amp; CDI</p>
-              </div>
-            </div>
+            {/* Identité « Glyphe » : un carré rouge en puce, le titre en Bricolage Grotesque, le glyphe à droite */}
+            <p className="d-kicker"><span className="d-kicker-sq" />Product Designer · Paris · Freelance &amp; CDI</p>
             <div className="ax-hero-title">
               <Heading level={1} type="display-1">
-                Product Designer <span className="text-brand-gradient">IA</span>
+                Design systems, parcours et outils IA<span className="d-sq" />
               </Heading>
             </div>
-            <StreamingText
-              variant="type"
-              segments={HERO_SEGMENTS}
-              typos={HERO_TYPOS}
-              style={{ fontSize: 'clamp(16px,4.4vw,20px)', fontWeight: 600, color: 'var(--color-text-accent)', letterSpacing: '-0.01em', marginBottom: 28 }}
-            />
             <p className="ax-hero-intro">
-              La recherche oriente mes décisions, le Design System structure mes livrables, l'IA accélère la livraison.
+              Je conçois des produits clairs, les design systems qui les gardent cohérents, et des outils IA qui aident les équipes.
             </p>
+            {/* Version C : l'action principale, juste sous le titre */}
+            {aiHero && (
+              <div className="c-ai">
+                <button type="button" className="c-ai-trigger" onClick={openSpotlight} aria-haspopup="dialog">
+                  <AutoAwesomeOutlined sx={{ fontSize: 18 }} />
+                  <span>Posez-moi une question, ou collez une offre d'emploi…</span>
+                  <kbd>⌘K</kbd>
+                </button>
+                <div className="c-ai-chips">
+                  {SUGGESTIONS.map(q => <button key={q} type="button" onClick={() => askAI(q)}>{q}</button>)}
+                </div>
+                <p className="d-drop-hint"><span className="d-sq-sm" />Vous avez l'offre en PDF ? Glissez-la n'importe où sur la page.</p>
+              </div>
+            )}
             <div className="hero-points">
               {HERO_POINTS.map((point, i) => {
                 const PointIcon = POINT_ICONS[i];
@@ -118,34 +122,27 @@ function Hero() {
                   <div key={stat.label} className="hero-stat">
                     <span className="hero-stat-num">
                       {hasPlus && <Text type="inherit" color="primary">+</Text>}
-                      <Text type="inherit" color="accent">{hasPlus ? stat.num.slice(1) : stat.num}</Text>
+                      <Text type="inherit" color="accent"><CountUp value={hasPlus ? stat.num.slice(1) : stat.num} /></Text>
                     </span>
                     <Text type="supporting" display="block">{stat.label}</Text>
                   </div>
                 );
               })}
             </div>
-            <div className="hero-ctas">
+            <div className={`hero-ctas${aiHero ? ' is-c' : ''}`}>
               <Button label="Voir mes projets" variant="primary" size="lg" icon={<GridViewOutlined sx={{ fontSize: 16 }} />} onClick={() => scrollTo('projets')} />
+              {/* Le matching dès le hero : c'est l'atout du site (audit du 2026-11-28) ; LinkedIn reste dans Contact */}
               <Button
-                label="LinkedIn"
+                label="Tester le matching IA"
                 variant="secondary"
                 size="lg"
-                href={CONTACT.linkedin}
-                target="_blank"
-                icon={<LinkedIn sx={{ fontSize: 16 }} />}
-                onClick={() => trackEvent.linkedinClick('hero')}
+                href="/fonctionnalite-ia"
+                icon={<AutoAwesomeOutlined sx={{ fontSize: 16 }} />}
               />
             </div>
           </div>
-          <div className="home-hero-image">
-            <div className="ax-photo">
-              <img src="/images/profile-cutout.png" alt="Thomas Reynier" />
-            </div>
-            <div className="ax-status-pill">
-              <span className="ax-status-dot" aria-hidden="true" />
-              À l'écoute
-            </div>
+          <div className="home-hero-image d-hero-glyph" aria-hidden="true">
+            <Glyph draw />
           </div>
         </div>
       </div>
@@ -170,9 +167,10 @@ function Projects() {
     <section id="projets" className="ax-container ax-section">
       <VStack gap={6}>
         <SectionTitle eyebrow="Études de cas" title="Mes derniers projets" />
-        <Grid columns={{ minWidth: 260, max: 3 }} gap={4}>
+        {/* Les études publiques, du plus récent au plus ancien, sur une ligne (autant de colonnes que d'études, 3 au plus).
+            L'étude sous code n'est plus sur l'accueil (demande du 2026-11-29) : elle reste accessible par son lien /case/pepyte-signature. */}
+        <Grid columns={{ minWidth: 240, max: Math.min(3, PROJECTS.length) }} gap={4}>
           {PROJECTS.map(p => <ProjectCard key={p.name} project={p} />)}
-          <ProjectCard project={LOCKED_PROJECT} locked />
         </Grid>
       </VStack>
     </section>
@@ -182,62 +180,24 @@ function Projects() {
 // ── Matching IA ───────────────────────────────────────────────────────────────
 
 function Matching() {
+  // Simplifié (2026-11-29) : une promesse claire, 3 étapes, un bouton ; plus d'aperçu factice ni de mention « Exclusif »
   return (
     <Section variant="muted">
-      <div id="fonctionnalite-ia" className="ax-container ax-section ax-matching">
-        <VStack gap={5}>
-          <HStack gap={2} vAlign="center">
-            <Badge label="Matching IA" variant="purple" icon={<AutoAwesomeOutlined sx={{ fontSize: 14 }} />} />
-            <Text type="supporting">Exclusif</Text>
-          </HStack>
-          <Heading level={2} type="display-3">Testez notre compatibilité.</Heading>
-          <VStack gap={3}>
-            {MATCHING_STEPS.map((step, i) => (
-              <HStack key={step} gap={3} vAlign="center">
-                <span className="ax-step-num">{String(i + 1).padStart(2, '0')}</span>
-                <Text>{step}</Text>
-              </HStack>
-            ))}
-          </VStack>
-          <HStack>
-            <Button label="Tester le matching IA" variant="primary" href="/fonctionnalite-ia" icon={<AutoAwesomeOutlined sx={{ fontSize: 16 }} />} />
-          </HStack>
+      <div id="fonctionnalite-ia" className="ax-container ax-section d-match">
+        <VStack gap={3}>
+          <p className="section-label">Matching IA</p>
+          <Heading level={2} type="display-3">Collez une offre : l'IA montre ce qui correspond<span className="d-sq" /></Heading>
+          <Text color="secondary">En quelques secondes, chaque exigence de l'offre face à une preuve tirée de mes études. Résultat à exporter en PDF.</Text>
         </VStack>
-        <div className="ax-matching-preview" aria-hidden="true">
-          <Card padding={0} elevation="med">
-            <HStack gap={3} vAlign="center" padding={4}>
-              <span className="ax-preview-icon"><HomeOutlined sx={{ fontSize: 16 }} /></span>
-              <VStack gap={1}>
-                <Text type="supporting">Votre entreprise</Text>
-                <span className="ax-skeleton" style={{ width: 80 }} />
-              </VStack>
-              <Text color="secondary">×</Text>
-              <img className="ax-preview-photo" src="/images/profile-thumb.jpg" alt="" />
-            </HStack>
-            <Divider />
-            <VStack gap={0.5} padding={4}>
-              <Text type="supporting">{MATCHING_PREVIEW.length + 1} points de compatibilité</Text>
-              <Text weight="bold">Analyse de compatibilité</Text>
-            </VStack>
-            {MATCHING_PREVIEW.map(row => (
-              <div key={row.label}>
-                <Divider />
-                <VStack gap={1.5} padding={4}>
-                  <HStack gap={2} vAlign="center">
-                    <img className="ax-preview-logo" src={row.logo} alt="" />
-                    <Text weight="semibold" size="sm">{row.label}</Text>
-                  </HStack>
-                  <span className="ax-skeleton" />
-                  <span className="ax-skeleton" style={{ width: row.w }} />
-                </VStack>
-              </div>
-            ))}
-            <div className="ax-preview-cta">
-              <SearchOutlined sx={{ fontSize: 14 }} />
-              <Text type="label" color="accent">Votre résultat personnalisé vous attend</Text>
-            </div>
-          </Card>
-        </div>
+        <ol className="d-match-steps">
+          {MATCHING_STEPS.map((step, i) => (
+            <li key={step}><span>{i + 1}</span>{step}</li>
+          ))}
+        </ol>
+        <HStack gap={4} vAlign="center" wrap="wrap">
+          <Button label="Tester le matching IA" variant="primary" size="lg" href="/fonctionnalite-ia" icon={<AutoAwesomeOutlined sx={{ fontSize: 16 }} />} />
+          <p className="d-drop-hint"><span className="d-sq-sm" />Ou glissez l'offre en PDF n'importe où sur la page.</p>
+        </HStack>
       </div>
     </Section>
   );
@@ -246,74 +206,58 @@ function Matching() {
 // ── Expertises ────────────────────────────────────────────────────────────────
 
 function Expertises() {
-  const [active, setActive] = useState([]);
-  const toggle = skill => setActive(prev => (prev.includes(skill) ? prev.filter(s => s !== skill) : [...prev, skill]));
-  const seen = new Set();
-  const projects = active.flatMap(s => SKILL_PROJECTS[s] || []).filter(p => !seen.has(p.name) && seen.add(p.name));
-
+  // Simplifié (2026-11-29) : plus rien à cliquer pour comprendre. Les 3 expertises principales avec leurs preuves,
+  // puis les autres compétences, les outils et les langues en une ligne chacun.
   return (
     <section id="competences" className="ax-container ax-section">
       <VStack gap={6}>
-        <SectionTitle eyebrow="Expertise" title="Mes expertises" intro="Sélectionnez une compétence pour voir les projets associés." />
-        <div className="ax-exp-grid">
-          <VStack gap={5}>
-            <VStack gap={2}>
-              <Text type="label" color="secondary">Compétences</Text>
-              <HStack gap={1} wrap="wrap">
-                {[...CORE_SKILLS, ...SEC_SKILLS].map(skill => (
-                  <ToggleButton
-                    key={skill}
-                    label={skill}
-                    size="sm"
-                    isPressed={active.includes(skill)}
-                    onPressedChange={() => toggle(skill)}
-                  >
-                    {CORE_SKILLS.includes(skill) ? <Text weight="semibold">{skill}</Text> : skill}
-                  </ToggleButton>
-                ))}
-              </HStack>
-            </VStack>
-            <VStack gap={2}>
-              <Text type="label" color="secondary">Outils</Text>
-              <HStack gap={1} wrap="wrap">
-                {TOOLS.map(t => <Badge key={t.name} label={t.name} variant={TOOL_VARIANTS[t.cat]} />)}
-              </HStack>
-            </VStack>
-            <VStack gap={2}>
-              <Text type="label" color="secondary">Langues</Text>
-              <HStack gap={1} wrap="wrap">
-                <Badge label="Français — Natif" variant="blue" />
-                <Badge label="Anglais — Professionnel" variant="blue" />
-              </HStack>
-            </VStack>
-          </VStack>
-          <Card padding={4} variant={active.length ? 'default' : 'transparent'}>
-            {active.length === 0 ? (
-              <Text type="supporting">Sélectionner une compétence pour voir les projets associés</Text>
-            ) : (
-              <VStack gap={3}>
-                <VStack gap={0.5}>
-                  <Text type="label" color="accent">Projets associés</Text>
-                  <Heading level={3}>{active.length === 1 ? active[0] : `${active.length} compétences`}</Heading>
+        <SectionTitle eyebrow="Expertises" title="Ce que je fais, et où je l'ai prouvé" />
+        <Grid columns={{ minWidth: 260, max: 3 }} gap={4}>
+          {CORE_SKILLS.map(skill => (
+            <Card key={skill} padding={6} height="100%">
+              <VStack gap={4}>
+                <Heading level={3}>{skill}</Heading>
+                <VStack gap={3}>
+                  {(SKILL_PROJECTS[skill] || []).filter(p => !p.locked).map(p => (
+                    <a key={p.name + p.desc} className="d-proof" href={p.url}>
+                      <img src={p.logo} alt="" />
+                      <span><b>{p.name}</b><small>{p.desc}</small></span>
+                    </a>
+                  ))}
                 </VStack>
-                <Divider />
-                {projects.map(p => (
-                  <HStack key={p.name} gap={3} vAlign="center">
-                    <img className="ax-logo-md" src={p.logo} alt="" />
-                    <VStack gap={0}>
-                      {p.locked
-                        ? <Text weight="medium" color="secondary">{p.name}</Text>
-                        : <Link href={p.url} isStandalone weight="medium">{p.name}</Link>}
-                      <Text type="supporting" maxLines={1}>{p.desc}</Text>
-                    </VStack>
-                    {p.locked && <Badge label="En entretien" icon={<LockOutlined sx={{ fontSize: 12 }} />} />}
-                  </HStack>
-                ))}
-                <Text type="supporting">{projects.length} projet{projects.length > 1 ? 's' : ''} trouvé{projects.length > 1 ? 's' : ''}</Text>
               </VStack>
-            )}
-          </Card>
+            </Card>
+          ))}
+        </Grid>
+        {/* Méthodologie IA (demande du 2026-11-29) : comment Thomas travaille avec l'IA, en 4 étapes, avec ses preuves */}
+        <div className="d-method">
+          <div className="d-method-head">
+            <Heading level={3}>Méthodologie IA</Heading>
+            <p>L'IA accélère, le designer garde la main.</p>
+          </div>
+          <ol className="d-method-steps">
+            {AI_METHOD.map((m, i) => (
+              <li key={m.title}>
+                <span className="d-method-num">{String(i + 1).padStart(2, '0')}</span>
+                <b>{m.title}</b>
+                <p>{m.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="d-method-proofs">
+            {AI_METHOD_PROOFS.map(p => (
+              <a key={p.name} className="d-proof" href={p.url}>
+                <img src={p.logo} alt="" />
+                <span><b>{p.name}</b><small>{p.desc}</small></span>
+              </a>
+            ))}
+          </div>
         </div>
+        <dl className="d-exp-lines">
+          <div><dt>Aussi</dt><dd>{SEC_SKILLS.join(' · ')}</dd></div>
+          <div><dt>Outils</dt><dd className="d-tools">{TOOLS.map(t => <span key={t.name}>{t.logo && <img className="ax-tool-logo" src={t.logo} alt="" />}{t.name}</span>)}</dd></div>
+          <div><dt>Langues</dt><dd>Français (natif) · Anglais (professionnel)</dd></div>
+        </dl>
       </VStack>
     </section>
   );
@@ -331,8 +275,8 @@ function Testimonials() {
             <div key={t.name} className={t.featured ? 'ax-featured' : undefined}>
               <Card padding={6} height="100%">
                 <VStack gap={4}>
-                  <HStack hAlign="between" vAlign="center">
-                    <Text color="accent" aria-label="5 étoiles">★★★★★</Text>
+                  {/* Pas d'étoiles : c'est une recommandation, pas un avis client (audit du 2026-11-28) */}
+                  <HStack hAlign="end" vAlign="center">
                     <img className="ax-logo-sm" src={t.logo} alt={t.company} />
                   </HStack>
                   <Heading level={3}>{t.keyquote}</Heading>
@@ -378,6 +322,14 @@ function Contact() {
               icon={<MailOutlined sx={{ fontSize: 16 }} />}
               onClick={() => trackEvent.contactClick('contact_section')}
             />
+            {/* Copier l'adresse en un clic (2026-11-29) : beaucoup de recruteurs n'utilisent pas Gmail */}
+            <Button
+              label="Copier l'adresse"
+              variant="secondary"
+              size="lg"
+              icon={<ContentCopyOutlined sx={{ fontSize: 16 }} />}
+              onClick={() => copyText(CONTACT.email, 'Adresse copiée')}
+            />
             <Button
               label="LinkedIn"
               variant="secondary"
@@ -386,6 +338,15 @@ function Contact() {
               target="_blank"
               icon={<LinkedIn sx={{ fontSize: 16 }} />}
               onClick={() => trackEvent.linkedinClick('contact_section')}
+            />
+            <Button
+              label="Mon CV (PDF)"
+              variant="secondary"
+              size="lg"
+              href={CONTACT.cv}
+              target="_blank"
+              icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />}
+              onClick={() => trackEvent.cvDownload?.()}
             />
           </HStack>
         </VStack>

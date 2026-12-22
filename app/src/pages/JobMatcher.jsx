@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
@@ -35,7 +35,10 @@ function CompanyLogo({ domaine, entreprise }) {
 /* ── Page ─────────────────────────────────────────────────────────────────── */
 // Impression (export PDF) : les éléments .no-print, la Navbar et le footer sont masqués (JobMatcher.css)
 export default function JobMatcher() {
-  const [offre, setOffre]   = useState('');
+  // Offre collée dans le champ d'accueil de la proposition (/proposition) : reprise ici et analysée tout de suite
+  const location = useLocation();
+  const initialOffre = location.state?.offre ?? '';
+  const [offre, setOffre]   = useState(initialOffre);
   const [loading, setLoading] = useState(false);
   const [error, setError]   = useState('');
   const [results, setResults] = useState(null);
@@ -43,10 +46,16 @@ export default function JobMatcher() {
   const resultsRef = useRef(null);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    if (!initialOffre) return;
+    const t = setTimeout(() => handleAnalyse(null, initialOffre), 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  async function handleAnalyse(e) {
+  async function handleAnalyse(e, text = offre) {
     if (e?.preventDefault) e.preventDefault();
-    if (offre.trim().length < 50) { setError(true); return; }
+    if (text.trim().length < 50) { setError(true); return; }
     setError(false);
     setLoading(true);
     setResults(null);
@@ -55,7 +64,7 @@ export default function JobMatcher() {
       const res = await fetch('/api/match-competencies', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ offre }),
+        body: JSON.stringify({ offre: text }),
       });
       if (!res.ok) throw new Error('Erreur serveur');
       const data = await res.json();
