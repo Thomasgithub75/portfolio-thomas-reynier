@@ -26,7 +26,7 @@ export default function CaseWeborama() {
         readingTime="~4 min"
         intro="Weborama est une AdTech spécialisée dans la data et l'IA sémantique. J'ai unifié le Design System de ses 4 applications, puis conçu une nouvelle application SaaS avec un Design System que l'IA sait lire."
         brief={[
-          ['Rôle', 'Product Designer, en lien avec le Lead Designer'],
+          ['Rôle', 'Design System Manager, en lien avec le Lead Designer'],
           ['Équipe', '3 designers et 3 développeurs en atelier'],
           ['Durée', '16 mois'],
           ['Outils', 'Figma, Zeroheight, Storybook, Figma Make'],

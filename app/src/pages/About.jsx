@@ -23,7 +23,7 @@ import './About.css';
 const TIMELINE = [
   { when: 'Depuis juillet 2026', what: 'Etam', detail: 'Design System Manager : le design system des marques Etam, Undiz et Maison 123.' },
   { when: 'Avril 2026', what: 'Nectar', detail: 'Projet personnel : un produit conçu de A à Z avec l’IA, de la recherche au développement.' },
-  { when: '2025 – 2026', what: 'Weborama', detail: 'Product Designer : un Design System commun pour 4 applications SaaS, puis un nouveau produit IA.' },
+  { when: '2025 – 2026', what: 'Weborama', detail: 'Design System Manager : un Design System commun pour 4 applications SaaS, puis un nouveau produit IA.' },
   { when: '2022 – 2025', what: 'Pepyte', detail: 'Product Designer : recherche utilisateur et conception de la fonctionnalité de matching.' },
   { when: '2022', what: 'Marcorel', detail: 'Formation Product Design IA : UX, UI, HTML/CSS, web design.' },
   { when: '2013', what: 'ISIFA', detail: 'Licence Marketing.' },

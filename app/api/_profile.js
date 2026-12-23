@@ -19,7 +19,7 @@ Secteur : Groupe Etam (Etam, Undiz, Maison 123), retail mode multimarque, web, a
 - Indicateurs : DS commun à 3 marques ; DAT passée de 2 h à ~10 min ; benchmark d'une demi-journée à 3 min
 - Outils : Figma, Claude Code (skills, MCP), Mobbin, Jira, Bitbucket`;
 
-const PARCOURS = `Weborama — Product Designer IA (janvier 2025, 16 mois)
+const PARCOURS = `Weborama — Design System Manager (janvier 2025, 16 mois)
 Secteur : Adtech SaaS · Intelligence artificielle sémantique
 - Design System commun pour 4 applications SaaS : audit de 974 composants, −80 % de composants (Atomic Design)
 - 2 Design Systems livrés, 195 variants, 175 variables en 5 collections

@@ -37,7 +37,7 @@ Habitué aux contextes multi-équipes avec des contraintes business et tech fort
 **Indicateurs clés :** DS commun à 3 marques. DAT passée de 2 h à ~10 min, benchmark d'une demi-journée à 3 min.
 **Outils utilisés :** Figma, Claude Code (skills, MCP), Mobbin, Jira, Bitbucket.
 
-### Product Designer — Weborama · janv. 2025 → mai 2026 (17 mois)
+### Design System Manager — Weborama · janv. 2025 → mai 2026 (17 mois)
 
 *AD tech SaaS pionnière de l'Intelligence Artificielle Sémantique*
 
