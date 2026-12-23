@@ -241,7 +241,7 @@ function usePresentation() {
 export function CaseHeader({ logo, title, headline, cover, coverAlt, readingTime, intro, brief, stats, summary }) {
   const { home } = useContext(SiteContext);
   return (
-    <div className="case-header ax-case-head">
+    <div className="case-header ax-case-head d-ambiance d-ambiance-case">
       <div className="container">
         <div className="ax-case-back ax-case-topbar">
           <Link as={RouterAnchor} href={`${home}#projets`} color="secondary" isStandalone>

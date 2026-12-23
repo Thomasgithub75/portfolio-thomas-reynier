@@ -73,7 +73,7 @@ export default function Home({ aiHero = false }) {
 function Hero({ aiHero }) {
   const { openSpotlight, askAI } = useContext(SiteContext);
   return (
-    <section id="hero" className="home-hero ax-hero-bg">
+    <section id="hero" className="home-hero ax-hero-bg d-ambiance">
       {/* ax-container (et non container) : le haut de page s'aligne sur les sections du dessous */}
       <div className="ax-container">
         <div className="home-hero-grid">
@@ -307,7 +307,7 @@ function Testimonials() {
 function Contact() {
   return (
     <Section variant="muted">
-      <div id="contact" className="ax-container ax-section ax-contact">
+      <div id="contact" className="ax-container ax-section ax-contact d-ambiance d-ambiance-contact">
         <VStack gap={4} hAlign="center">
           <SectionTitle eyebrow="Contact" title="Travaillons ensemble" />
           <Text color="secondary" justify="center">

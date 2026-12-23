@@ -421,3 +421,26 @@ h1.case-h1{font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:-0.03em
 }
 /* Les titres Astryx n'héritent pas de la marge de 40 px que le reset du site pose sous chaque h2 (audit UI du 2026-11-29) */
 .astryx-heading{margin:0}
+
+/* ── Ambiance « points et halo » (2026-12-23) ────────────────────────────────
+   Un halo rouge diffus, un voile gris et une trame de petits points qui s'estompe. Couleurs du site, mode sombre inclus.
+   Réglages par endroit : --amb-x / --amb-y (centre), --amb-glow (taille du halo), --amb-red (force du rouge),
+   --amb-dots (taille de la zone de points), --amb-dot (opacité des points), --amb-veil (voile gris). */
+.d-ambiance{position:relative;isolation:isolate;overflow:hidden}
+.d-ambiance.d-ambiance::before{content:'';display:block;position:absolute;inset:-25% -15% -10%;width:auto;height:auto;z-index:-2;pointer-events:none;filter:blur(48px);
+  background:
+    radial-gradient(var(--amb-glow,32% 38%) at var(--amb-x,76%) var(--amb-y,42%),color-mix(in srgb,var(--red) var(--amb-red,18%),transparent),transparent 70%),
+    radial-gradient(40% 34% at 18% 4%,color-mix(in srgb,var(--color-text-primary) var(--amb-veil,7%),transparent),transparent 70%)}
+.d-ambiance.d-ambiance::after{content:'';display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--color-text-primary) var(--amb-dot,24%),transparent) 1px,transparent 1.3px);
+  background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse var(--amb-dots,42% 58%) at var(--amb-x,76%) var(--amb-y,42%),#000 15%,transparent 72%);
+  mask-image:radial-gradient(ellipse var(--amb-dots,42% 58%) at var(--amb-x,76%) var(--amb-y,42%),#000 15%,transparent 72%)}
+/* En-tête des études : plus léger, centré sur la couverture à droite */
+.d-ambiance-case{--amb-x:74%;--amb-y:36%;--amb-red:12%;--amb-dot:18%;--amb-dots:38% 46%}
+/* Contact : centré derrière le titre, discret */
+.d-ambiance-contact{--amb-x:50%;--amb-y:45%;--amb-glow:34% 60%;--amb-red:12%;--amb-dot:16%;--amb-dots:56% 75%;--amb-veil:0%}
+/* Mobile (en dernier, pour passer devant les réglages ci-dessus) : points et halo dans le coin supérieur droit, loin du texte */
+@media (max-width:900px){
+  .d-ambiance,.d-ambiance-case,.d-ambiance-contact{--amb-x:86%;--amb-y:40px;--amb-dots:65% 230px;--amb-glow:60% 30%;--amb-veil:0%}
+}
