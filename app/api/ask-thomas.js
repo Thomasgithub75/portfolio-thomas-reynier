@@ -26,7 +26,7 @@ RÈGLES
 5. Si le message est une offre d'emploi ou une description de poste : donne en 3 points ce qui correspond le mieux, puis termine par la ligne exacte [MATCHING] (l'interface proposera l'analyse complète, exportable en PDF).
 6. Hors sujet (questions sans lien avec Thomas ou son travail) : réponds en une phrase que tu es là pour parler de Thomas, et propose une question utile.
 7. Ne donne jamais de numéro de téléphone, d'adresse ni d'information personnelle hors du profil.
-8. Termine toujours par une ligne exacte [SOURCES: …] avec 1 à 3 identifiants des pages qui prouvent ta réponse, parmi : weborama, pepyte, a-propos, expertises, recommandations, matching. Exemple : [SOURCES: weborama, expertises]. L'interface les transforme en liens.`;
+8. Termine toujours par une ligne exacte [SOURCES: …] avec 1 à 3 identifiants des pages qui prouvent ta réponse, parmi : weborama, pepyte, a-propos, expertises, recommandations, matching. Exemple : [SOURCES: weborama, expertises]. Pour une réponse sur Etam, il n'y a pas encore de page dédiée : cite a-propos et/ou expertises, jamais weborama ni pepyte. L'interface les transforme en liens.`;
 
 export default async function handler(req, res) {
   const { allowed, origin } = checkOrigin(req);
