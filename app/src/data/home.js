@@ -25,14 +25,14 @@ export const HERO_STATS = [
 export const PROJECTS = [
   {
     href: '/case/weborama', thumb: '/images/thumb-weborama.webp', logo: '/images/logo-weborama.svg',
-    role: 'Design System Manager', roleVariant: 'teal', duration: '16 mois', name: 'Weborama',
-    desc: "Audit de 974 composants, ateliers de co-construction et création d'un Design System de zéro — 80% de composants en moins.",
+    role: 'Design System Manager', roleVariant: 'teal', duration: '17 mois', name: 'Weborama',
+    desc: "4 applications SaaS, un seul design system : 80 % de composants en moins et des prototypes IA conformes.",
     tags: ['UX Research', 'Design System', 'Design IA'],
   },
   {
     href: '/case/pepyte', thumb: '/images/thumb-pepyte.webp', logo: '/images/logo-pepyte.svg',
     role: 'Product Designer', roleVariant: 'purple', duration: '26 mois', name: 'Pepyte',
-    desc: "Audit de 62 champs, 10 entretiens recruteurs et conception de la fonctionnalité de matching — de la recherche à l'interface.",
+    desc: "Un matching candidats conçu avec 15 recruteurs : 12 critères clairs et un score qu’ils comprennent.",
     tags: ['UX Research', 'Design System', 'Design IA'],
   },
 ];
@@ -40,7 +40,7 @@ export const PROJECTS = [
 // Étude Etam annoncée, pas encore publiée : texte du CV public seulement, aucun lien.
 export const UPCOMING_PROJECT = {
   logo: '/images/logo-etam.svg', role: 'Design System Manager', date: 'En cours', name: 'Etam',
-  desc: 'Le design system « Commun » de 3 marques, Etam, Undiz et Maison 123, et des outils IA pour l’équipe design.',
+  desc: "3 marques de mode, un seul design system, et 20+ outils IA pour l’équipe design.",
 };
 
 export const LOCKED_PROJECT = {

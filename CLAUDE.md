@@ -65,7 +65,7 @@
 
 ### Weborama
 - **Secteur :** Adtech SaaS · Intelligence Artificielle Sémantique
-- **Période :** Janvier 2025, 16 mois (durée affichée sur l'étude de cas)
+- **Période :** Janvier 2025 – mai 2026 (17 mois)
 - **Rôle :** Design System Manager
 - **Mission :** Design System pour 4 outils SaaS + UX Research (benchmark, entretiens POs & BUs, tests) + Founding Designer IA sur un nouveau produit SaaS B2B
 - **Impact :** Design System déployé sur 4 applications · Design System IA opérationnel sur une nouvelle app

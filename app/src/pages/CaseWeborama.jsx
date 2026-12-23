@@ -28,7 +28,7 @@ export default function CaseWeborama() {
         brief={[
           ['Rôle', 'Design System Manager, en lien avec le Lead Designer'],
           ['Équipe', '3 designers et 3 développeurs en atelier'],
-          ['Durée', '16 mois'],
+          ['Durée', '17 mois'],
           ['Outils', 'Figma, Zeroheight, Storybook, Figma Make'],
         ]}
         stats={[
@@ -158,7 +158,7 @@ export default function CaseWeborama() {
 
       <CaseCta/>
       <OtherProjects projects={[
-        { href:'/case/pepyte', thumb:'/images/thumb-pepyte.webp', logo:'/images/logo-pepyte.svg', role:'Product Designer', roleClass:'', duration:'26 mois', name:'Pepyte', desc:'Recherche utilisateur & conception de la fonctionnalité de matching — de l\'audit à l\'interface.', tags:['UX Research','Entretiens','Figma'] },
+        { href:'/case/pepyte', thumb:'/images/thumb-pepyte.webp', logo:'/images/logo-pepyte.svg', role:'Product Designer', roleClass:'', duration:'26 mois', name:'Pepyte', desc:"Un matching candidats conçu avec 15 recruteurs : 12 critères clairs et un score qu’ils comprennent.", tags:['UX Research','Entretiens','Figma'] },
       ]}/>
     </CaseLayout>
   );
