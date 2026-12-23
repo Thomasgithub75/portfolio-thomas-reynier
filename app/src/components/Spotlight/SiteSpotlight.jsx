@@ -108,10 +108,10 @@ export default function SiteSpotlight({ children }) {
   const context = useMemo(() => spotContext(location.pathname), [location.pathname]);
   const stickers = useMemo(() => [
     { id: 'match', label: 'Matcher une offre', tag: 'IA', icon: <InsightsOutlined sx={{ fontSize: 24 }} />, href: '/fonctionnalite-ia' },
-    // Design system du site : encore privé (page sous mot de passe), annoncé « Bientôt » comme la carte Etam
-    { id: 'ds', label: 'Design system', soon: true, tag: 'Bientôt', icon: <WidgetsOutlined sx={{ fontSize: 24 }} /> },
     { id: 'li', label: 'LinkedIn', icon: <LinkedIn sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.linkedin, '_blank', 'noopener') },
     { id: 'cv', label: 'Mon CV', icon: <FileDownloadOutlined sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.cv, '_blank', 'noopener') },
+    // Design system du site : encore privé (page sous mot de passe), annoncé « Bientôt » comme la carte Etam
+    { id: 'ds', label: 'Design system', soon: true, tag: 'Bientôt', icon: <WidgetsOutlined sx={{ fontSize: 24 }} /> },
   ], []);
 
   const value = useMemo(() => ({ home, openSpotlight, askAI }), [home, openSpotlight, askAI]);

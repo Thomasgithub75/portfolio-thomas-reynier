@@ -80,5 +80,6 @@
   .spot-stickers{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:34px}
   .spot-sticker{flex:1;min-width:0;font-size:12px;text-align:center}
   .spot-stk{width:52px;height:46px;border-radius:12px}
+  .spot-stk-tag.is-soon{right:-6px;top:-13px}
 }
 @media (prefers-reduced-motion:reduce){.spot,.spot-panel,.spot .ask-typing::before{animation:none}.spot-stk{transition:none}}
