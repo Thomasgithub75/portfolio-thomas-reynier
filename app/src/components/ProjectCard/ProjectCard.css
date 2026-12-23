@@ -13,7 +13,15 @@
 .ax-project-arrow{transition:transform .2s}
 .ax-project-link:hover .ax-project-arrow{transform:translateX(4px)}
 .ax-logo-sm{height:22px;width:auto}
+/* Logo noir (Etam, logo officiel d'etam.com) : passé en blanc en mode sombre */
+.ax-logo-invert{height:16px}
+:root[data-site-theme="dark"] .ax-logo-invert{filter:invert(1)}
 /* Étude bientôt disponible : carte statique, sans effet de survol */
 .ax-project-soon,.ax-project-soon:hover,.ax-project-soon:active{transform:none;cursor:default}
 .ax-project-soon:hover .astryx-card{border-color:var(--color-border);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.ax-project-link,.ax-project-link .astryx-card,.ax-thumb img{transition:none}.ax-project-link:hover{transform:none}}
+
+/* Date ou durée : toujours sur une ligne (« En cours » se coupait sur petit mobile) */
+.ax-card-date{white-space:nowrap;flex:none}
+/* Ligne logo + rôle + date : la date passe à la ligne s'il manque de place */
+.ax-card-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px}

@@ -37,13 +37,13 @@ function SoonCard({ project }) {
           <VStack gap={1} hAlign="center"><HourglassEmptyOutlined /><Text type="label" color="secondary">Étude en préparation</Text></VStack>
         </div>
         <VStack gap={3} padding={5}>
-          <HStack gap={2} vAlign="center" hAlign="between">
+          <div className="ax-card-meta">
             <HStack gap={2} vAlign="center">
-              <img className="ax-logo-sm" src={project.logo} alt="" />
+              <img className={`ax-logo-sm${project.logoInvert ? ' ax-logo-invert' : ''}`} src={project.logo} alt="" />
               <Badge label={project.role} variant="neutral" />
             </HStack>
-            <Text type="supporting">{project.date}</Text>
-          </HStack>
+            <span className="ax-card-date"><Text type="supporting">{project.date}</Text></span>
+          </div>
           <Heading level={3}>{project.name}</Heading>
           <Text color="secondary">{project.desc}</Text>
           <Text weight="medium" color="secondary">Bientôt disponible</Text>
@@ -78,13 +78,13 @@ export default function ProjectCard({ project, locked, soon }) {
             : <img ref={imgRef} src={project.thumb} alt="" loading="lazy" />}
         </div>
         <VStack gap={3} padding={5}>
-          <HStack gap={2} vAlign="center" hAlign="between">
+          <div className="ax-card-meta">
             <HStack gap={2} vAlign="center">
-              <img className="ax-logo-sm" src={project.logo} alt="" />
+              <img className={`ax-logo-sm${project.logoInvert ? ' ax-logo-invert' : ''}`} src={project.logo} alt="" />
               <Badge label={project.role} variant={locked ? 'neutral' : project.roleVariant} />
             </HStack>
-            <Text type="supporting">{locked ? project.date : project.duration}</Text>
-          </HStack>
+            <span className="ax-card-date"><Text type="supporting">{locked ? project.date : project.duration}</Text></span>
+          </div>
           <Heading level={3}>{project.name}</Heading>
           <Text color="secondary">{project.desc}</Text>
           <span className="ax-project-cta">

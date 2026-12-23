@@ -39,7 +39,7 @@ export const PROJECTS = [
 
 // Étude Etam annoncée, pas encore publiée : texte du CV public seulement, aucun lien.
 export const UPCOMING_PROJECT = {
-  logo: '/images/logo-etam.svg', role: 'Design System Manager', date: 'En cours', name: 'Etam',
+  logo: '/images/logo-etam.svg', logoInvert: true, role: 'Design System Manager', date: 'En cours', name: 'Etam',
   desc: "3 marques de mode, un seul design system, et 20+ outils IA pour l’équipe design.",
 };
 
