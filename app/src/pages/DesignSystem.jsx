@@ -72,7 +72,7 @@ export default function DesignSystem() {
 
 // ── Structure de la page ─────────────────────────────────────────────────────
 
-function DocSection({ id, label = 'Composant', title, subtitle, children }) {
+function DocSection({ id, label = 'Composant Astryx', title, subtitle, children }) {
   return (
     <section id={id} className="ds-section">
       <VStack gap={4}>
@@ -219,6 +219,50 @@ function Radii() {
         ))}
       </HStack>
       <Usage items={['element : boutons, champs, vignettes.', 'container : cartes et fenêtres.', 'full : badges, pastilles, avatars.', 'Le logo a des coins arrondis à 22 % : la même douceur sur tout ce qui se clique.']} />
+    </DocSection>
+  );
+}
+
+// ── Astryx : la base du site ────────────────────────────────────────────────
+
+const ASTRYX_URL = 'https://github.com/meta/astryx';
+const ASTRYX_LAYERS = [
+  ['Ce que je reprends', "23 composants Astryx : boutons, champs, cartes, badges, typographie, mise en page. L'accessibilité et le mode sombre viennent avec."],
+  ["Ce que j'adapte", 'Un thème « portfolio » : 26 tokens de couleur en paires clair / sombre, mes deux polices, la taille des titres, les boutons et les coins du logo.'],
+  ["Ce que j'ajoute", "16 composants maison pour ce qu'Astryx ne couvre pas : la recherche ⌘K, les cartes projet, l'intro, les points et le halo…"],
+];
+
+function AstryxBase() {
+  return (
+    <DocSection id="astryx" label="La base" title="Construit sur Astryx" subtitle="Astryx est le design system open source de Meta (licence MIT) : des composants React accessibles, entièrement personnalisables, et pensés pour être utilisés par des agents IA.">
+      <Grid columns={{ minWidth: 240, max: 3 }} gap={3}>
+        {ASTRYX_LAYERS.map(([title, text], i) => (
+          <Card key={title} padding={5} variant={i === 1 ? 'default' : 'muted'}>
+            <VStack gap={2}>
+              <p className="section-label">{String(i + 1).padStart(2, '0')}</p>
+              <Text weight="semibold">{title}</Text>
+              <Text type="supporting">{text}</Text>
+            </VStack>
+          </Card>
+        ))}
+      </Grid>
+      <Usage
+        items={[
+          "Pourquoi Astryx : un design system lisible par l'IA. Sa documentation s'écrit dans les consignes de Claude Code, qui réutilise les bons composants au lieu d'en inventer.",
+          'Le thème part du thème neutre d\'Astryx et ne change que ce qui fait l\'identité du site : on garde les mises à jour d\'Astryx sans rien casser.',
+          "Une règle simple : un composant Astryx d'abord ; un composant maison seulement si Astryx ne le couvre pas, et il est alors documenté sur cette page.",
+        ]}
+        code={`import { defineTheme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral';
+
+export const portfolioTheme = defineTheme({
+  name: 'portfolio',
+  extends: neutralTheme,            // la base Astryx
+  typography: { heading: { family: 'Bricolage Grotesque' }, body: { family: 'Instrument Sans' } },
+  tokens: { '--color-accent': [brand.ink, brand.paper] /* [clair, sombre] */ },
+});`}
+      />
+      <HStack><Link href={ASTRYX_URL} isExternalLink isStandalone>Astryx sur GitHub</Link></HStack>
     </DocSection>
   );
 }
@@ -500,7 +544,7 @@ function Icons() {
 const AI_STEPS = [
   ['Des règles écrites', "Un fichier de consignes fixe les interdits : jamais de couleur en dur, une seule bibliothèque d'icônes, chaque nouveau composant documenté sur cette page."],
   ['Un index des composants', "La liste des composants et de leur rôle est lue avant toute création : l'IA réutilise au lieu de dupliquer."],
-  ["La doc d'Astryx à portée", 'La documentation officielle de chaque composant Astryx est accessible en une commande, pour ne rien deviner.'],
+  ["La doc d'Astryx, écrite pour l'IA", "Astryx fournit sa documentation aux agents : Claude Code consulte la fiche de chaque composant en une commande, au lieu de deviner."],
   ['Vérifier avant de publier', 'Chaque changement est contrôlé sur la version de production, en clair, en sombre et sur mobile, avant la mise en ligne.'],
 ];
 
@@ -550,7 +594,7 @@ export default function NouvellePage() {
 
 const FIGURES = [['26', 'tokens de couleur, en clair et en sombre'], ['23', 'composants Astryx utilisés'], ['16', 'composants maison'], ['1', "seule bibliothèque d'icônes"]];
 
-const NAV = [['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['rayons', 'Rayons'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
+const NAV = [['astryx', 'Astryx'], ['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['rayons', 'Rayons'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
 
 function DesignSystemContent() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -561,7 +605,7 @@ function DesignSystemContent() {
           <VStack gap={3}>
             <p className="section-label">Design system</p>
             <Heading level={1} type="display-2">Le design system de ce site<span className="d-sq" /></Heading>
-            <Text type="large" color="secondary">Ce portfolio est construit comme un produit : une identité tirée du logo, le design system Astryx à mes couleurs, des composants maison, et des règles écrites pour que l'IA les respecte.</Text>
+            <Text type="large" color="secondary">Ce portfolio est construit comme un produit, sur Astryx, le design system open source de Meta : une identité tirée du logo, un thème Astryx à mes couleurs, des composants maison, et des règles écrites pour que l'IA les respecte.</Text>
             <div className="ds-figures">
               {FIGURES.map(([n, label]) => (
                 <div key={label} className="ds-figure"><span className="ds-figure-n">{n}</span><Text type="supporting">{label}</Text></div>
@@ -576,6 +620,7 @@ function DesignSystemContent() {
         </div>
       </div>
       <div className="ax-container ds-body">
+        <AstryxBase />
         <Identity />
         <Colors />
         <Typography />
