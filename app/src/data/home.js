@@ -37,6 +37,12 @@ export const PROJECTS = [
   },
 ];
 
+// Étude Etam annoncée, pas encore publiée : texte du CV public seulement, aucun lien.
+export const UPCOMING_PROJECT = {
+  logo: '/images/logo-etam.svg', role: 'Design System & IA', date: 'Depuis juillet 2026', name: 'Etam',
+  desc: 'Le design system « Commun » de 3 marques, Etam, Undiz et Maison 123, et des outils IA pour l’équipe design.',
+};
+
 export const LOCKED_PROJECT = {
   href: '/case/pepyte-signature', logo: '/images/logo-pepyte.svg', role: 'Présentée en entretien', date: 'Juin 2026',
   name: 'Mon nouveau process IA',

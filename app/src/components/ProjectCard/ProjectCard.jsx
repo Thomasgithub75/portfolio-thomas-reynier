@@ -7,6 +7,7 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import LockOutlined from '@mui/icons-material/LockOutlined';
+import HourglassEmptyOutlined from '@mui/icons-material/HourglassEmptyOutlined';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import { trackEvent } from '../../utils/analytics';
 import './ProjectCard.css';
@@ -27,9 +28,35 @@ function waitFor(selector, timeout = 1500) {
   });
 }
 
-export default function ProjectCard({ project, locked }) {
+// soon : étude annoncée mais pas encore publiée (« Bientôt disponible ») : la carte n'est pas un lien.
+function SoonCard({ project }) {
+  return (
+    <div className="ax-project-link ax-project-soon" aria-label={`${project.name} : étude de cas bientôt disponible`}>
+      <Card padding={0} variant="muted" height="100%">
+        <div className="ax-thumb">
+          <VStack gap={1} hAlign="center"><HourglassEmptyOutlined /><Text type="label" color="secondary">Étude en préparation</Text></VStack>
+        </div>
+        <VStack gap={3} padding={5}>
+          <HStack gap={2} vAlign="center" hAlign="between">
+            <HStack gap={2} vAlign="center">
+              <img className="ax-logo-sm" src={project.logo} alt="" />
+              <Badge label={project.role} variant="neutral" />
+            </HStack>
+            <Text type="supporting">{project.date}</Text>
+          </HStack>
+          <Heading level={3}>{project.name}</Heading>
+          <Text color="secondary">{project.desc}</Text>
+          <Text weight="medium" color="secondary">Bientôt disponible</Text>
+        </VStack>
+      </Card>
+    </div>
+  );
+}
+
+export default function ProjectCard({ project, locked, soon }) {
   const navigate = useNavigate();
   const imgRef = useRef(null);
+  if (soon) return <SoonCard project={project} />;
   const open = e => {
     trackEvent.caseStudyOpen(project.name);
     const plain = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;

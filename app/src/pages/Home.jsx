@@ -26,7 +26,7 @@ import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
-  HERO_POINTS, HERO_STATS, PROJECTS, MATCHING_STEPS,
+  HERO_POINTS, HERO_STATS, PROJECTS, UPCOMING_PROJECT, MATCHING_STEPS,
   SKILL_PROJECTS, CORE_SKILLS, SEC_SKILLS, AI_METHOD, AI_METHOD_PROOFS, TOOLS, TESTIMONIALS, CONTACT,
 } from '../data/home';
 import './Home.css';
@@ -169,7 +169,8 @@ function Projects() {
         <SectionTitle eyebrow="Études de cas" title="Mes derniers projets" />
         {/* Les études publiques, du plus récent au plus ancien, sur une ligne (autant de colonnes que d'études, 3 au plus).
             L'étude sous code n'est plus sur l'accueil (demande du 2026-11-29) : elle reste accessible par son lien /case/pepyte-signature. */}
-        <Grid columns={{ minWidth: 240, max: Math.min(3, PROJECTS.length) }} gap={4}>
+        <Grid columns={{ minWidth: 240, max: Math.min(3, PROJECTS.length + 1) }} gap={4}>
+          <ProjectCard project={UPCOMING_PROJECT} soon />
           {PROJECTS.map(p => <ProjectCard key={p.name} project={p} />)}
         </Grid>
       </VStack>

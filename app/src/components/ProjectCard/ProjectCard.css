@@ -13,4 +13,7 @@
 .ax-project-arrow{transition:transform .2s}
 .ax-project-link:hover .ax-project-arrow{transform:translateX(4px)}
 .ax-logo-sm{height:22px;width:auto}
+/* Étude bientôt disponible : carte statique, sans effet de survol */
+.ax-project-soon,.ax-project-soon:hover,.ax-project-soon:active{transform:none;cursor:default}
+.ax-project-soon:hover .astryx-card{border-color:var(--color-border);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.ax-project-link,.ax-project-link .astryx-card,.ax-thumb img{transition:none}.ax-project-link:hover{transform:none}}
