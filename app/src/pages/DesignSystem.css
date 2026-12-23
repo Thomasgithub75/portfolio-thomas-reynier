@@ -10,3 +10,16 @@
 .ds-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border:1px solid var(--color-border);border-radius:var(--radius-element);color:var(--color-text-primary);transition:border-color .15s,background .15s}
 .ds-icon:hover,.ds-icon:focus-visible{border-color:var(--color-accent);background:var(--color-accent-muted);outline:none}
 .ds-pill{position:static}
+/* Refonte 2026-12-23 : chiffres de l'en-tête, cartes d'identité, stickers de la recherche */
+.ds-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px 0 8px;max-width:820px}
+.ds-figure{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:1px solid var(--color-border)}
+.ds-figure-n{font:800 34px/1 'Bricolage Grotesque','Instrument Sans',sans-serif;letter-spacing:-.03em;color:var(--color-text-primary)}
+@media (max-width:760px){.ds-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ds-pill-static{cursor:default}
+.ds-modes{display:flex;height:64px;border-radius:var(--radius-element);overflow:hidden;border:1px solid var(--color-border)}
+.ds-modes span{flex:1;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Bricolage Grotesque',sans-serif}
+.ds-modes .is-light{background:var(--color-background-body);color:var(--color-text-primary)}
+.ds-modes .is-dark{background:var(--color-background-inverted);color:var(--color-background-body)}
+.ds-amb.d-ambiance{height:64px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-element);border:1px solid var(--color-border);
+  --amb-x:50%;--amb-y:50%;--amb-glow:30% 70%;--amb-red:28%;--amb-dots:70% 140%;--amb-dot:30%;--amb-veil:0%}
+.spot-stickers.ds-stickers{justify-content:flex-start;margin:10px 0 6px;pointer-events:none}

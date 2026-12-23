@@ -8,7 +8,7 @@
 
 ## Design system : Astryx
 
-Le site est construit avec **Astryx** (`@astryxdesign/core`), thème « portfolio » aux couleurs du site : `app/src/theme/astryxTheme.js` (tokens en paires `[clair, sombre]`, tailles des titres, dégradé de marque sur les boutons primary).
+Le site est construit avec **Astryx** (`@astryxdesign/core`), thème « portfolio » aux couleurs du site : `app/src/theme/astryxTheme.js` (tokens en paires `[clair, sombre]`, tailles des titres, bouton primary noir avec le carré rouge).
 
 Documentation d'un composant : `npx astryx component <Nom>` (dans `app/`).
 
@@ -37,6 +37,14 @@ Documentation d'un composant : `npx astryx component <Nom>` (dans `app/`).
 | StreamingText | `app/src/components/StreamingText/` | Sous-titre du hero tapé comme une réponse de LLM |
 | Intro | `app/src/components/Intro/` | Écran d'arrivée « prompt → réponse » |
 | Inspector | `app/src/components/Inspector/` | Mode inspection (composants + tokens) — non monté pour l'instant |
+| Logo, Glyph | `app/src/components/Logo/` | Logo du site (glyphe + carré rouge, coins à 22 %) |
+| Spotlight, SiteSpotlight | `app/src/components/Spotlight/` | Recherche centrale (⌘K) : champ, pastilles selon la page, stickers, réponses de l'IA |
+| AskAnswer | `app/src/components/Ask/` | Réponse de l'IA avec ses sources et ses boutons |
+| DropOffer | `app/src/components/DropOffer/` | Offre d'emploi glissée n'importe où sur la page → IA |
+| AskSelection | `app/src/components/AskSelection/` | Passage sélectionné → « Demander à l'IA » |
+| CountUp | `app/src/components/CountUp/` | Chiffres clés qui défilent une fois à l'écran |
+| Toast | `app/src/components/Toast/` | Petit message de confirmation (ex. « Adresse copiée ») |
+| Ambiance (`.d-ambiance`) | `app/src/styles/global.css` | Grille de points + halo rouge (hero, études, contact) |
 
 ## Icônes
 
