@@ -232,6 +232,42 @@ const ASTRYX_LAYERS = [
   ["Ce que j'ajoute", "16 composants maison pour ce qu'Astryx ne couvre pas : la recherche ⌘K, les cartes projet, l'intro, les points et le halo…"],
 ];
 
+// Figma ↔ Astryx : la méthode, décrite sans projet client (2026-12-23)
+const FIGMA_MAP = [
+  ['Variable', 'text/primary · modes Light et Dark', 'Token', '--color-text-primary : [clair, sombre]'],
+  ['Style de texte', 'Titre · display-2', 'Composant', '<Heading type="display-2">'],
+  ['Composant', 'Button · Primary · Large', 'Composant', '<Button variant="primary" size="lg">'],
+];
+
+function FigmaLink() {
+  return (
+    <VStack gap={3}>
+      <VStack gap={1}>
+        <Heading level={3}>Figma et Astryx : une seule source</Heading>
+        <Text color="secondary">La bibliothèque Figma reprend les mêmes tokens, les mêmes styles de texte et les mêmes composants que le code Astryx, avec les mêmes noms. Ce qui est dessiné correspond exactement à ce qui est construit.</Text>
+      </VStack>
+      <div className="ds-map" role="table" aria-label="Correspondance entre Figma et Astryx">
+        <div className="ds-map-row is-head" role="row"><span role="columnheader">Dans Figma</span><span aria-hidden="true" /><span role="columnheader">Dans le code (Astryx)</span></div>
+        {FIGMA_MAP.map(([fk, fv, ck, cv]) => (
+          <div key={fv} className="ds-map-row" role="row">
+            <span role="cell"><Text type="supporting"><span className="ds-map-src">Figma · </span>{fk}</Text><code>{fv}</code></span>
+            <span className="ds-map-arrow" aria-hidden="true">↔</span>
+            <span role="cell"><Text type="supporting"><span className="ds-map-src">Code · </span>{ck}</Text><code>{cv}</code></span>
+          </div>
+        ))}
+      </div>
+      <Usage
+        items={[
+          'Chaque couleur est une variable Figma avec un mode clair et un mode sombre, comme le token Astryx correspondant : on bascule un écran en sombre en un clic.',
+          "Jamais de valeur tapée à la main, jamais de composant détaché : une couleur qui change, change partout, dans Figma et dans le code.",
+          "Il manque un composant ? On l'assemble d'abord avec ceux qui existent ; sinon il est créé dans Figma et dans le code en même temps.",
+          'Résultat : la recette design compare deux versions qui parlent la même langue, et l\'IA passe de la maquette au code sans traduire.',
+        ]}
+      />
+    </VStack>
+  );
+}
+
 function AstryxBase() {
   return (
     <DocSection id="astryx" label="La base" title="Construit sur Astryx" subtitle="Astryx est le design system open source de Meta (licence MIT) : des composants React accessibles, entièrement personnalisables, et pensés pour être utilisés par des agents IA.">
@@ -263,6 +299,8 @@ export const portfolioTheme = defineTheme({
 });`}
       />
       <HStack><Link href={ASTRYX_URL} isExternalLink isStandalone>Astryx sur GitHub</Link></HStack>
+      <Divider />
+      <FigmaLink />
     </DocSection>
   );
 }
@@ -594,7 +632,7 @@ export default function NouvellePage() {
 
 const FIGURES = [['26', 'tokens de couleur, en clair et en sombre'], ['23', 'composants Astryx utilisés'], ['16', 'composants maison'], ['1', "seule bibliothèque d'icônes"]];
 
-const NAV = [['astryx', 'Astryx'], ['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['rayons', 'Rayons'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
+const NAV = [['astryx', 'Astryx et Figma'], ['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['rayons', 'Rayons'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
 
 function DesignSystemContent() {
   useEffect(() => { window.scrollTo(0, 0); }, []);

@@ -23,3 +23,13 @@
 .ds-amb.d-ambiance{height:64px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-element);border:1px solid var(--color-border);
   --amb-x:50%;--amb-y:50%;--amb-glow:30% 70%;--amb-red:28%;--amb-dots:70% 140%;--amb-dot:30%;--amb-veil:0%}
 .spot-stickers.ds-stickers{justify-content:flex-start;margin:10px 0 6px;pointer-events:none}
+/* Correspondance Figma ↔ Astryx */
+.ds-map{display:flex;flex-direction:column;border:1px solid var(--color-border);border-radius:var(--radius-container);overflow:hidden}
+.ds-map-row{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--color-border)}
+.ds-map-row:first-child{border-top:0}
+.ds-map-row.is-head{background:var(--color-background-muted);font:600 11px/1.4 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.ds-map-row>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ds-map-row code{font:500 13px/1.4 ui-monospace,'SF Mono',Monaco,monospace;color:var(--color-text-primary);overflow-wrap:anywhere}
+.ds-map-arrow{align-items:center;color:var(--color-text-secondary);font-weight:700}
+.ds-map-src{display:none}
+@media (max-width:560px){.ds-map-row{grid-template-columns:1fr;gap:8px}.ds-map-row.is-head{display:none}.ds-map-src{display:inline}}
