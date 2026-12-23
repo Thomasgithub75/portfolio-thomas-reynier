@@ -7,6 +7,7 @@ import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import WorkspacePremiumOutlined from '@mui/icons-material/WorkspacePremiumOutlined';
 import FormatQuoteOutlined from '@mui/icons-material/FormatQuoteOutlined';
 import MailOutlined from '@mui/icons-material/MailOutlined';
+import WidgetsOutlined from '@mui/icons-material/WidgetsOutlined';
 import LinkedIn from '@mui/icons-material/LinkedIn';
 import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
@@ -103,13 +104,14 @@ export default function SiteSpotlight({ children }) {
     else askAI(q);
   }, [isB, navigate, askAI]);
 
-  // Accueil de la fenêtre : suggestions selon la page, et 4 raccourcis en stickers
+  // Accueil de la fenêtre : suggestions selon la page, et 4 raccourcis en stickers (choisis par Thomas le 2026-12-23)
   const context = useMemo(() => spotContext(location.pathname), [location.pathname]);
   const stickers = useMemo(() => [
-    { id: 'ask', label: 'Mon parcours', dark: true, icon: <span className="spot-stk-text">Ask<br />Thomas</span>, ask: 'Quel est le parcours de Thomas ?' },
     { id: 'match', label: 'Matcher une offre', tag: 'IA', icon: <InsightsOutlined sx={{ fontSize: 24 }} />, href: '/fonctionnalite-ia' },
+    // Design system du site : encore privé (page sous mot de passe), annoncé « Bientôt » comme la carte Etam
+    { id: 'ds', label: 'Design system', soon: true, tag: 'Bientôt', icon: <WidgetsOutlined sx={{ fontSize: 24 }} /> },
+    { id: 'li', label: 'LinkedIn', icon: <LinkedIn sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.linkedin, '_blank', 'noopener') },
     { id: 'cv', label: 'Mon CV', icon: <FileDownloadOutlined sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.cv, '_blank', 'noopener') },
-    { id: 'mail', label: 'Contact', icon: <MailOutlined sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.mailto, '_blank', 'noopener') },
   ], []);
 
   const value = useMemo(() => ({ home, openSpotlight, askAI }), [home, openSpotlight, askAI]);
@@ -123,7 +125,7 @@ export default function SiteSpotlight({ children }) {
           open={open}
           onClose={() => setOpen(false)}
           groups={groups}
-          placeholder="Demandez-moi n'importe quoi sur mon parcours…"
+          placeholder="Posez une question, ou collez une offre d'emploi…"
           context={context}
           stickers={stickers}
           inlineAsk

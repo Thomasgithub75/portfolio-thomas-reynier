@@ -2,21 +2,21 @@
 .spot{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;
   background:rgba(10,10,10,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:spot-bg .18s ease both}
 :root[data-site-theme="dark"] .spot{background:rgba(0,0,0,.5)}
-.spot-panel{width:min(680px,100%);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;padding:18px;background:var(--surface,#fff);color:var(--text);
+.spot-panel{position:relative;isolation:isolate;width:min(680px,100%);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;padding:18px;background:var(--surface,#fff);color:var(--text);
   border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.06);animation:spot-in .22s cubic-bezier(.2,.8,.2,1) both;font-family:'Instrument Sans',sans-serif}
 .spot-field{display:flex;align-items:center;gap:12px;color:var(--muted)}
 /* Accueil de la fenêtre (A + C, inspiré de Dia) : logo, contexte de la page, champ en carte, pastilles, stickers */
-.spot-hero{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 16px}
-.spot-logo{border-radius:12px}
+.spot-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 16px}
+/* Identité du site : la grille de points et le halo rouge de l'accueil (.d-ambiance), derrière le logo */
+.spot-hero::before,.spot-hero::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.spot-hero::before{width:320px;height:200px;filter:blur(36px);background:radial-gradient(closest-side,color-mix(in srgb,var(--red) 22%,transparent),transparent)}
+.spot-hero::after{width:min(760px,140%);height:230px;background-image:radial-gradient(color-mix(in srgb,var(--text) 22%,transparent) 1px,transparent 1.3px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);mask-image:radial-gradient(closest-side,#000 20%,transparent)}
+.spot-logo{position:relative;border-radius:12px}
 .spot-ctx{margin:0;display:inline-flex;align-items:center;gap:8px;font:600 11px/1.4 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .spot-ctx-sq{width:7px;height:7px;background:var(--red)}
 .spot-box{flex:none;border:1px solid var(--border);border-radius:18px;padding:14px 14px 10px;background:var(--surface,#fff);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .spot-box:focus-within{border-color:color-mix(in srgb,var(--text) 35%,var(--border))}
-.spot-hook{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:8px;width:100%;margin:12px 0 2px;padding:6px 8px;border-radius:10px;font-size:13.5px;line-height:1.45;color:var(--muted)}
-.spot-hook strong{color:var(--text);font-weight:600}
-.spot-hook svg{color:var(--text);margin-top:1px;flex:none}
-.spot-hook:hover{background:var(--bg-soft)}
-.spot-hook:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .spot-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
 .spot-attach{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap}
 .spot-attach:hover{background:var(--bg-soft)}
@@ -31,22 +31,27 @@
 .spot-pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .spot-pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;font-size:13.5px;color:var(--text);background:var(--bg-soft)}
 .spot-pill.is-first{background:var(--surface,#fff);border-color:var(--text)}
+/* Le carré rouge du site (fin des titres, boutons principaux, sources de l'IA) marque les questions posées à l'IA */
+.spot-pill-sq{width:6px;height:6px;background:var(--red);flex:none}
 .spot-pill:hover{border-color:var(--text)}
 .spot-pill:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.spot-stickers{display:flex;justify-content:center;flex-wrap:wrap;gap:22px 30px;margin:26px 0 6px}
+.spot-stickers{display:flex;justify-content:center;flex-wrap:wrap;gap:22px 30px;margin:44px 0 10px}
 .spot-sticker{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--text)}
 .spot-sticker:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:12px}
 .spot-stk{position:relative;width:62px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--surface,#fff);color:var(--text);
-  border:2.5px solid var(--text);box-shadow:2px 3px 0 var(--text);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+  border:2.5px solid var(--text);box-shadow:2px 3px 0 var(--text);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
 .spot-stk.is-dark{background:var(--text);color:var(--bg)}
 .spot-stk-0{transform:rotate(-6deg)}.spot-stk-1{transform:rotate(4deg)}.spot-stk-2{transform:rotate(-3deg)}.spot-stk-3{transform:rotate(6deg)}
-.spot-sticker:hover .spot-stk{transform:rotate(0) translateY(-3px)}
+.spot-sticker:not(.is-soon):hover .spot-stk{transform:rotate(0) translateY(-3px);box-shadow:3px 4px 0 var(--red)}
 .spot-stk-text{font:700 11px/1.1 'Instrument Sans',sans-serif;text-align:center}
 .spot-stk-tag{position:absolute;top:-10px;right:-13px;padding:2px 6px;border-radius:6px;background:var(--red);color:#fff;font:700 9.5px/1.3 'Instrument Sans',sans-serif;transform:rotate(8deg)}
 .spot-stk-label{line-height:1.2}
-.spot-field textarea{flex:1;min-width:0;resize:none;border:none;outline:none;background:transparent;font:400 20px/1.4 'Instrument Sans',sans-serif;color:var(--text);max-height:120px;field-sizing:content}
+/* Sticker « Bientôt » (comme la carte Etam) : grisé, bordure en pointillés, pas d'effet au survol */
+.spot-sticker.is-soon{cursor:default;color:var(--muted)}
+.spot-sticker.is-soon .spot-stk{color:var(--muted);border-style:dashed;border-color:var(--muted);box-shadow:none}
+.spot-stk-tag.is-soon{background:var(--text);color:var(--bg);right:-22px}
+.spot-field textarea{flex:1;min-width:0;resize:none;border:none;outline:none;background:transparent;caret-color:var(--red);font:400 20px/1.4 'Instrument Sans',sans-serif;color:var(--text);max-height:120px;field-sizing:content}
 .spot-field textarea::placeholder{color:var(--muted)}
-.spot-field kbd,.spot-bar kbd{font:500 11px/1 'Instrument Sans',sans-serif;padding:4px 7px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--bg-soft)}
 .spot-back{all:unset;cursor:pointer;display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:9px;color:var(--text)}
 .spot-back:hover{background:var(--bg-soft)}
 .spot-back:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -63,14 +68,17 @@
 .spot-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spot-hint{display:inline-flex;align-items:center;gap:6px;font-size:12px;opacity:.85;flex:none}
 .spot-item.is-active .spot-hint::before{content:'';width:6px;height:6px;background:var(--red)}
+/* Pendant que l'IA cherche : le carré rouge clignote, comme un curseur */
+.spot .ask-typing::before{content:'';display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--red);vertical-align:middle;animation:spot-blink 1s steps(2,start) infinite}
+@keyframes spot-blink{to{visibility:hidden}}
 @keyframes spot-bg{from{opacity:0}}
 @keyframes spot-in{from{opacity:0;transform:translateY(-8px) scale(.98)}}
 @media (max-width:640px){
-  .spot{padding-top:12px}.spot-panel{max-height:90vh;padding:14px}.spot-field textarea{font-size:17px}.spot-bar kbd{display:none}
+  .spot{padding-top:12px}.spot-panel{max-height:90vh;padding:14px}.spot-field textarea{font-size:17px}
   .spot-hero{margin:0 0 12px;gap:8px}.spot-logo{width:32px;height:32px}
   .spot-pill{font-size:13px;padding:7px 12px}
-  .spot-stickers{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:22px}
+  .spot-stickers{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:34px}
   .spot-sticker{flex:1;min-width:0;font-size:12px;text-align:center}
   .spot-stk{width:52px;height:46px;border-radius:12px}
 }
-@media (prefers-reduced-motion:reduce){.spot,.spot-panel{animation:none}.spot-stk{transition:none}}
+@media (prefers-reduced-motion:reduce){.spot,.spot-panel,.spot .ask-typing::before{animation:none}.spot-stk{transition:none}}

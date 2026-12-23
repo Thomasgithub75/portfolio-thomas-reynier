@@ -4,7 +4,6 @@ import KeyboardReturn from '@mui/icons-material/KeyboardReturn';
 import ArrowBack from '@mui/icons-material/ArrowBack';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
 import AddOutlined from '@mui/icons-material/AddOutlined';
-import AutoAwesome from '@mui/icons-material/AutoAwesome';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import Logo from '../Logo/Logo';
 import { readOffer } from '../DropOffer/readOffer';
@@ -19,8 +18,8 @@ import './Spotlight.css';
 // - Une entrée « ask » pose la question à l'IA : dans la fenêtre même (inlineAsk, versions A et C)
 //   ou via onAsk (version B, qui a sa page de conversation).
 // ↑ ↓ pour choisir, Entrée pour valider, Échap pour fermer.
-// Accueil de la fenêtre (proposition « A + C », inspirée de Dia, 2026-12-23) : le champ d'abord, une accroche pour les recruteurs,
-// « Joindre une offre », des pastilles qui changent selon la page (context) et 4 raccourcis en stickers (stickers).
+// Accueil de la fenêtre (proposition « A + C », inspirée de Dia, 2026-12-23, allégée le même jour) : le champ d'abord avec « Joindre une offre »,
+// des pastilles courtes qui changent selon la page (context) et 4 raccourcis en stickers (stickers). Une seule entrée par action.
 // La liste filtrée n'apparaît que quand on tape.
 
 export default function Spotlight({ open, onClose, groups, placeholder, inlineAsk = false, onAsk, home = '/', onNavigate, onMatching, autoAsk = '', onAutoAsk, context = { label: null, pills: [] }, stickers = [] }) {
@@ -29,7 +28,6 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
   const [thread, setThread] = useState([]);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
-  const [offerMode, setOfferMode] = useState(false);
   const [reading, setReading] = useState(false);
   const inputRef = useRef(null);
   const endRef = useRef(null);
@@ -63,7 +61,7 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
   }, [open]);
 
 
-  const reset = () => { setQuery(''); setActive(0); setThread([]); setFailure(''); setBusy(false); setOfferMode(false); };
+  const reset = () => { setQuery(''); setActive(0); setThread([]); setFailure(''); setBusy(false); };
   const close = () => { onClose(); reset(); };
   useEffect(() => { closeRef.current = close; });
 
@@ -157,7 +155,7 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
               ref={inputRef}
               rows={1}
               value={query}
-              placeholder={answering ? 'Posez une autre question…' : offerMode ? "Collez ici le texte de l'offre, puis Entrée…" : (context.placeholder || placeholder)}
+              placeholder={answering ? 'Posez une autre question…' : (context.placeholder || placeholder)}
               aria-label={answering ? 'Posez une autre question' : placeholder}
               aria-controls={answering || !typing ? undefined : 'spot-list'}
               aria-activedescendant={!answering && typing && flat[active] ? `spot-${active}` : undefined}
@@ -166,19 +164,12 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
               onKeyDown={onKey}
             />
           </div>
-          {!answering && !failure && !typing && (
-            <button type="button" className="spot-hook" onClick={() => { setOfferMode(true); inputRef.current?.focus(); }}>
-              <AutoAwesome sx={{ fontSize: 16 }} />
-              <span><strong>Vous recrutez ?</strong> Collez votre offre : je vous montre en 10 s ce qui correspond.</span>
-            </button>
-          )}
           <div className="spot-bar">
             <label className={`spot-attach${reading ? ' is-busy' : ''}`}>
-              <AddOutlined sx={{ fontSize: 16 }} />{reading ? 'Lecture…' : 'Joindre une offre (PDF)'}
+              <AddOutlined sx={{ fontSize: 16 }} />{reading ? 'Lecture…' : 'Joindre une offre'}
               <input type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" onChange={onFile} disabled={busy || reading} />
             </label>
             <span className="spot-bar-end">
-              <kbd>Échap</kbd>
               <button type="button" className="spot-send" aria-label="Envoyer" disabled={!typing || busy} onClick={() => ask(query)}>
                 <ArrowUpward sx={{ fontSize: 18 }} />
               </button>
@@ -222,7 +213,7 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
               <div className="spot-pills" aria-label="Suggestions">
                 {context.pills.map((p, i) => (
                   <button key={p.label} type="button" className={`spot-pill${i === 0 ? ' is-first' : ''}`} onClick={() => runShortcut(p)}>
-                    {p.ask && i === 0 && <AutoAwesome sx={{ fontSize: 14 }} />}
+                    {p.ask && <span className="spot-pill-sq" aria-hidden="true" />}
                     {p.label}
                     {p.href && <ArrowForward sx={{ fontSize: 14 }} />}
                   </button>
@@ -232,10 +223,12 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
             {stickers.length > 0 && (
               <div className="spot-stickers">
                 {stickers.map((st, i) => (
-                  <button key={st.id} type="button" className="spot-sticker" onClick={() => runShortcut(st)}>
+                  <button key={st.id} type="button" className={`spot-sticker${st.soon ? ' is-soon' : ''}`} aria-disabled={st.soon || undefined}
+                    aria-label={st.soon ? `${st.label} : bientôt disponible` : undefined}
+                    onClick={() => (st.soon ? showToast(`${st.label} : bientôt disponible.`) : runShortcut(st))}>
                     <span className={`spot-stk spot-stk-${i % 4}${st.dark ? ' is-dark' : ''}`}>
                       {st.icon}
-                      {st.tag && <span className="spot-stk-tag">{st.tag}</span>}
+                      {st.tag && <span className={`spot-stk-tag${st.soon ? ' is-soon' : ''}`}>{st.tag}</span>}
                     </span>
                     <span className="spot-stk-label">{st.label}</span>
                   </button>
