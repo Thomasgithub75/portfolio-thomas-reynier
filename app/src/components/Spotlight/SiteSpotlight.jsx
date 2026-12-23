@@ -17,6 +17,7 @@ import { copyText } from '../Toast/toast';
 import { SiteContext } from './SiteContext';
 import { matches } from './match';
 import { SUGGESTIONS } from './suggestions';
+import { spotContext } from './context';
 import { CONTACT, PROJECTS } from '../../data/home';
 import { showAbout } from '../../utils/env';
 
@@ -102,6 +103,15 @@ export default function SiteSpotlight({ children }) {
     else askAI(q);
   }, [isB, navigate, askAI]);
 
+  // Accueil de la fenêtre : suggestions selon la page, et 4 raccourcis en stickers
+  const context = useMemo(() => spotContext(location.pathname), [location.pathname]);
+  const stickers = useMemo(() => [
+    { id: 'ask', label: 'Mon parcours', dark: true, icon: <span className="spot-stk-text">Ask<br />Thomas</span>, ask: 'Quel est le parcours de Thomas ?' },
+    { id: 'match', label: 'Matcher une offre', tag: 'IA', icon: <InsightsOutlined sx={{ fontSize: 24 }} />, href: '/fonctionnalite-ia' },
+    { id: 'cv', label: 'Mon CV', icon: <FileDownloadOutlined sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.cv, '_blank', 'noopener') },
+    { id: 'mail', label: 'Contact', icon: <MailOutlined sx={{ fontSize: 24 }} />, run: () => window.open(CONTACT.mailto, '_blank', 'noopener') },
+  ], []);
+
   const value = useMemo(() => ({ home, openSpotlight, askAI }), [home, openSpotlight, askAI]);
   return (
     <SiteContext.Provider value={value}>
@@ -113,7 +123,9 @@ export default function SiteSpotlight({ children }) {
           open={open}
           onClose={() => setOpen(false)}
           groups={groups}
-          placeholder="Posez une question, collez une offre, ou cherchez une page…"
+          placeholder="Demandez-moi n'importe quoi sur mon parcours…"
+          context={context}
+          stickers={stickers}
           inlineAsk
           home={home}
           onNavigate={go}
