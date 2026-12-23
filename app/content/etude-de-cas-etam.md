@@ -15,7 +15,7 @@ Design System Manager pour le groupe Etam, j'ai conçu le Design System « Commu
 |---|---|---|---|
 | Design System Manager (freelance) | 3 marques · web (desktop, mobile) + app | juillet 2026 → aujourd'hui | Marques, designers, product managers, devs |
 
-**Outils :** Figma (variables, plugin sur mesure, FigJam) · Claude Code (skills, plugins, MCP) · Jira · Bitbucket
+**Outils :** Figma (variables, plugin sur mesure Figma → JSON, FigJam) · Claude Code (skills, plugins, MCP) · Jira · Bitbucket
 
 ---
 
@@ -47,8 +47,11 @@ Interlocuteurs : les marques, les designers, les product managers et les dévelo
 ### Chantier 2 — Un design system lisible par l'IA
 - Refonte des **composants, variables (tokens) et documentation**.
 - Écriture de **règles d'utilisation** explicites (quand utiliser quel composant, quelles combinaisons sont interdites) pour qu'une IA puisse les appliquer correctement.
-- Documentation et règles **synchronisées depuis Figma via un plugin sur mesure** : la doc lue par l'IA est toujours à jour avec les maquettes.
-- 👉 Message clé : *un design system documenté pour l'IA est aussi mieux documenté pour les humains.*
+- **Création d'un plugin Figma sur mesure** qui retranscrit en **JSON** les composants et leur documentation, puis les enregistre dans **la base de données du design system (repository)**.
+  - Les **agents IA** lisent ce JSON : ils connaissent chaque composant, ses variantes, ses tokens et ses règles d'usage, au lieu de deviner à partir d'images.
+  - Figma reste la source : un composant modifié est ré-exporté, et les agents travaillent toujours sur la dernière version.
+  - C'est la brique qui rend possibles les skills du chantier 3 (maquettes et prototypes conformes au DS, contrôle des maquettes) et le design system IA du chantier 4.
+- 👉 Message clé : *un design system documenté pour l'IA est aussi mieux documenté pour les humains. Le plugin transforme une bibliothèque Figma en données que n'importe quel agent peut lire.*
 
 ### Chantier 3 — Skills Claude et automatisations pour l'équipe design
 - **Ateliers de recueil des besoins** avec les designers : quelles tâches sont répétitives, longues ou sources d'erreurs ?
@@ -92,7 +95,7 @@ Interlocuteurs : les marques, les designers, les product managers et les dévelo
 | Indicateur | Avant | Après |
 |---|---|---|
 | Marques / plateformes couvertes | — | 3 marques · web + app |
-| Temps d'une DAT (contrôle maquette vs pré-prod) | ~2 h | **instantané** avec le skill |
+| Temps d'une DAT (contrôle maquette vs pré-prod) | ~2 h | **~10 min** avec le skill (9,6 min en moyenne sur 12 DAT) |
 | Temps d'un benchmark (avec Mobbin branché au skill) | ~½ journée | **3 min** |
 | Utilisateurs des skills | 0 | **6** : 4 designers + 2 CRO (UX recherche) |
 | Nombre de skills créés | 0 | **20+** |
