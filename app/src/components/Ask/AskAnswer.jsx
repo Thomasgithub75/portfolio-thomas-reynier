@@ -26,7 +26,7 @@ export default function AskAnswer({ text, done, home = '/', onNavigate, onMatchi
   const go = href => e => { if (onNavigate && !href.startsWith('http')) { e.preventDefault(); onNavigate(href); } };
   return (
     <div className="ask-answer">
-      {body ? <Body text={body} /> : <p className="ask-typing">L'IA cherche dans mon parcours…</p>}
+      {body ? <Body text={body} /> : <p className="ask-typing">Recherche dans le parcours de Thomas…</p>}
       {done && (
         <div className="ask-actions">
           {sources.map(id => {
