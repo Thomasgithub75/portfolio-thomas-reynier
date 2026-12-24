@@ -16,6 +16,7 @@ import GridViewOutlined from '@mui/icons-material/GridViewOutlined';
 import MailOutlined from '@mui/icons-material/MailOutlined';
 import LinkedIn from '@mui/icons-material/LinkedIn';
 import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import AstryxPage from '../layouts/AstryxPage';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import { Glyph } from '../components/Logo/Logo';
@@ -27,7 +28,7 @@ import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
   HERO_POINTS, HERO_STATS, PROJECTS, UPCOMING_PROJECT, MATCHING_STEPS,
-  SKILL_PROJECTS, CORE_SKILLS, SEC_SKILLS, AI_METHOD, AI_METHOD_PROOFS, TOOLS, TESTIMONIALS, CONTACT,
+  SKILL_PROJECTS, CORE_SKILLS, AI_METHOD, AI_METHOD_PROOFS, TOOLS, TOOL_GROUPS, TESTIMONIALS, CONTACT,
 } from '../data/home';
 import './Home.css';
 
@@ -207,8 +208,8 @@ function Matching() {
 // ── Expertises ────────────────────────────────────────────────────────────────
 
 function Expertises() {
-  // Simplifié (2026-11-29) : plus rien à cliquer pour comprendre. Les 3 expertises principales avec leurs preuves,
-  // puis les autres compétences, les outils et les langues en une ligne chacun.
+  // Les 4 expertises avec leurs preuves, la méthodologie IA, puis les outils (rangés par usage) et les langues.
+  // Ligne « Aussi » retirée le 2026-12-24 : elle répétait les cartes sans preuve.
   return (
     <section id="competences" className="ax-container ax-section">
       <VStack gap={6}>
@@ -222,9 +223,10 @@ function Expertises() {
                 <VStack gap={3}>
                   {(SKILL_PROJECTS[skill] || []).filter(p => !p.locked).map(p => {
                     const body = <><img src={p.logo} alt="" /><span><b>{p.name}</b><small>{p.desc}</small></span></>;
-                    // Sans étude publique (Etam), la preuve n'est pas un lien
+                    // Sans étude publique (Etam), la preuve n'est pas un lien.
+                    // Une flèche signale les preuves qui mènent à une étude de cas.
                     return p.url
-                      ? <a key={p.name + p.desc} className="d-proof" href={p.url}>{body}</a>
+                      ? <a key={p.name + p.desc} className="d-proof" href={p.url}>{body}<ArrowForwardRounded className="d-proof-arrow" aria-hidden="true" /></a>
                       : <div key={p.name + p.desc} className="d-proof is-static">{body}</div>;
                   })}
                 </VStack>
@@ -252,13 +254,25 @@ function Expertises() {
               <a key={p.name} className="d-proof" href={p.url}>
                 <img src={p.logo} alt="" />
                 <span><b>{p.name}</b><small>{p.desc}</small></span>
+                <ArrowForwardRounded className="d-proof-arrow" aria-hidden="true" />
               </a>
             ))}
           </div>
         </div>
         <dl className="d-exp-lines">
-          <div><dt>Aussi</dt><dd>{SEC_SKILLS.join(' · ')}</dd></div>
-          <div><dt>Outils</dt><dd className="d-tools">{TOOLS.map(t => <span key={t.name}>{t.logo && <img className="ax-tool-logo" src={t.logo} alt="" />}{t.name}</span>)}</dd></div>
+          <div>
+            <dt>Outils</dt>
+            <dd className="d-tool-groups">
+              {TOOL_GROUPS.map(g => (
+                <div key={g.cat} className="d-tool-group">
+                  <span className="d-tool-cat">{g.label}</span>
+                  <span className="d-tools">
+                    {TOOLS.filter(t => t.cat === g.cat).map(t => <span key={t.name}>{t.logo && <img className="ax-tool-logo" src={t.logo} alt="" />}{t.name}</span>)}
+                  </span>
+                </div>
+              ))}
+            </dd>
+          </div>
           <div><dt>Langues</dt><dd>Français (natif) · Anglais (professionnel)</dd></div>
         </dl>
       </VStack>

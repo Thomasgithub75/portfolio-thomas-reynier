@@ -104,7 +104,13 @@ export const AI_METHOD_PROOFS = [
 ];
 
 export const CORE_SKILLS = ['UX Research', 'Product Design', 'Design System', 'IA & automatisation'];
-export const SEC_SKILLS = ['Prototypage haute fidélité', 'Atomic Design', 'Design to Code', 'Entretiens utilisateurs', 'Audit UX', 'Tests utilisateurs', 'User flows & zoning'];
+
+// Outils affichés par usage, dans cet ordre
+export const TOOL_GROUPS = [
+  { cat: 'design', label: 'Design' },
+  { cat: 'dev', label: 'Code et IA' },
+  { cat: 'pm', label: 'Gestion de projet' },
+];
 
 // Logos : icônes officielles des outils (favicons), rangées dans public/images/tools/
 export const TOOLS = [
