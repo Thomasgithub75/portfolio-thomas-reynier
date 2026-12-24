@@ -319,7 +319,7 @@ export function CaseCta() {
         <HStack gap={2} wrap="wrap" hAlign="center">
           <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('case_cta')} />
           <Button label="Mon profil LinkedIn" variant="secondary" size="lg" href={CONTACT.linkedin} target="_blank" icon={<LinkedIn sx={{ fontSize: 16 }} />} onClick={() => trackEvent.linkedinClick('case_cta')} />
-          <Button label="Mon CV" variant="secondary" size="lg" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} />
+          <Button label="Mon CV (PDF)" variant="secondary" size="lg" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} />
         </HStack>
       </VStack>
     </div>
