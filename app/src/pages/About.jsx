@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
-import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '@astryxdesign/core/Card';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Heading } from '@astryxdesign/core/Heading';
@@ -10,35 +10,53 @@ import TravelExploreOutlined from '@mui/icons-material/TravelExploreOutlined';
 import LayersOutlined from '@mui/icons-material/LayersOutlined';
 import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined';
 import MailOutlined from '@mui/icons-material/MailOutlined';
+import LinkedIn from '@mui/icons-material/LinkedIn';
 import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import AstryxPage from '../layouts/AstryxPage';
+import usePageMeta from '../hooks/usePageMeta';
 import { CONTACT, TESTIMONIALS } from '../data/home';
 import { trackEvent } from '../utils/analytics';
 import './About.css';
 
-// Page « À propos » (2026-11-28). Faits tirés du CLAUDE.md du portfolio et des études de cas.
-// Passages « À compléter » remplis ou retirés le 2026-12-22 (Thomas). La page reste visible en local et sur les aperçus Vercel
-// tant que ABOUT_READY vaut false (utils/env.js).
+// Page « À propos » (2026-11-28). Faits tirés du CV public (content/cv.md), des études de cas
+// et de travail/chiffres-cles.md. Audit du 2026-12-24 : rôle en titre dans le parcours, un résultat
+// et un lien par étape, une preuve sous chaque idée, un bloc de contact en fin de page.
 
 // Parcours centré sur le design : la licence de marketing n'y figure plus (demande de Thomas, 2026-12-24)
 const TIMELINE = [
-  { when: 'Depuis juillet 2026', what: 'Etam', detail: 'Design System Manager : le design system des marques Etam, Undiz et Maison 123.' },
-  { when: 'Avril 2026', what: 'Nectar', detail: 'Projet personnel : un produit conçu de A à Z avec l’IA, de la recherche au développement.' },
-  { when: '2025 – 2026', what: 'Weborama', detail: 'Design System Manager : un Design System commun pour 4 applications SaaS, puis un nouveau produit IA.' },
-  { when: '2022 – 2025', what: 'Pepyte', detail: 'Product Designer : recherche utilisateur et conception de la fonctionnalité de matching.' },
-  { when: '2022', what: 'Marcorel', detail: 'Formation Product Design IA : UX, UI, HTML/CSS, web design.' },
+  { when: 'Depuis juil. 2026', role: 'Design System Manager · freelance', org: 'Etam',
+    detail: 'Un design system commun aux 3 marques (Etam, Undiz, Maison 123), et 20+ skills IA pour l’équipe design.' },
+  { when: 'Avr. 2026', role: 'Product Designer IA', org: 'Nectar', tag: 'Projet personnel',
+    detail: 'Un MVP conçu de A à Z avec l’IA, de la recherche au développement.' },
+  { when: 'Janv. 2025 – mai 2026', role: 'Design System Manager', org: 'Weborama', href: '/case/weborama',
+    detail: 'Un design system commun à 4 applications SaaS, adopté par 100 % des designers et développeurs, puis un nouvel outil IA.' },
+  { when: 'Déc. 2022 – janv. 2025', role: 'Product Designer', org: 'Pepyte', href: '/case/pepyte',
+    detail: 'Une recherche menée avec 15 recruteurs, puis une fonctionnalité de matching déployée.' },
+  { when: '2022', role: 'Designer UX/UI · freelance', org: 'Missions web, e-commerce et associatives',
+    detail: 'Mes premiers projets en indépendant.' },
+  { when: '2022', role: 'Formation Product Design IA', org: 'Marcorel',
+    detail: 'UX, UI, HTML/CSS et web design.' },
 ];
 
+// Chaque idée a sa preuve : un résultat tiré d'une étude ou du CV
 const PRINCIPLES = [
-  { icon: TravelExploreOutlined, title: 'La recherche oriente', text: 'Entretiens, tests, données : je pars de ce que vivent les utilisateurs avant de dessiner.' },
-  { icon: LayersOutlined, title: 'Le système structure', text: 'Un design system clair rend chaque écran plus rapide à concevoir et plus cohérent à livrer.' },
-  { icon: AutoAwesomeOutlined, title: 'L’IA accélère', text: 'J’utilise l’IA à chaque étape, et je la garde sous contrôle : le designer valide toujours.' },
+  { icon: TravelExploreOutlined, title: 'La recherche oriente', text: 'Entretiens, tests, données : je pars de ce que vivent les utilisateurs avant de dessiner.',
+    proof: 'Pepyte : 10 entretiens, 15 recruteurs', href: '/case/pepyte#recherche' },
+  { icon: LayersOutlined, title: 'Le système structure', text: 'Un design system clair rend chaque écran plus rapide à concevoir et plus cohérent à livrer.',
+    proof: 'Weborama : adopté par 100 % des designers et développeurs', href: '/case/weborama#design-system-unifie' },
+  { icon: AutoAwesomeOutlined, title: 'L’IA accélère', text: 'J’utilise l’IA à chaque étape, et je la garde sous contrôle : le designer valide toujours.',
+    proof: 'Etam : la recette design passe de 2 h à 10 min' },
 ];
 
 const QUOTE = TESTIMONIALS.find(t => t.featured) || TESTIMONIALS[0];
 
 export default function About() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  usePageMeta(
+    'À propos · Thomas Reynier, Product Designer',
+    'Thomas Reynier, Product Designer et Design System Manager à Paris : son parcours (Etam, Weborama, Pepyte), sa façon de travailler et ses recommandations.',
+  );
   return (
     <AstryxPage>
       <div className="ax-about">
@@ -50,12 +68,12 @@ export default function About() {
             <p className="section-label">À propos</p>
             <Heading level={1} type="display-2">Bonjour, je suis Thomas.</Heading>
             <p className="ax-about-lead">
-              Product Designer à Paris. Je conçois des produits clairs, les design systems qui les gardent cohérents,
-              et des outils IA qui aident les équipes à mieux travailler.
+              Product Designer et Design System Manager à Paris. Je conçois des design systems multimarques
+              et les outils IA qui aident les équipes design.
             </p>
             <HStack gap={2} wrap="wrap">
-              <Button label="Me contacter" variant="primary" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('about')} />
-              <Button label="Mon CV (PDF)" variant="secondary" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.cvDownload?.()} />
+              <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('about')} />
+              <Button label="Mon CV (PDF)" variant="secondary" size="lg" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.cvDownload?.()} />
             </HStack>
           </VStack>
         </section>
@@ -67,13 +85,16 @@ export default function About() {
               <Heading level={2} type="display-3">Trois idées qui guident mon travail</Heading>
             </VStack>
             <Grid columns={{ minWidth: 240, max: 3 }} gap={4}>
-              {PRINCIPLES.map(({ icon: Icon, title, text }) => (
+              {PRINCIPLES.map(({ icon: Icon, title, text, proof, href }) => (
                 <Card key={title} padding={6} height="100%">
-                  <VStack gap={3}>
+                  <div className="ax-about-principle">
                     <span className="ax-about-icon"><Icon sx={{ fontSize: 20 }} /></span>
                     <Heading level={3}>{title}</Heading>
                     <Text color="secondary">{text}</Text>
-                  </VStack>
+                    {href
+                      ? <RouterLink to={href} className="ax-about-proof">{proof}<ArrowForwardRounded aria-hidden="true" /></RouterLink>
+                      : <span className="ax-about-proof is-static">{proof}</span>}
+                  </div>
                 </Card>
               ))}
             </Grid>
@@ -88,15 +109,20 @@ export default function About() {
             </VStack>
             <ol className="ax-about-timeline">
               {TIMELINE.map(item => (
-                <li key={item.what + item.when}>
+                <li key={item.role + item.when}>
                   <span className="ax-about-when">{item.when}</span>
                   <div>
-                    <b>{item.what}</b>
+                    <b>{item.role}</b>
+                    <span className="ax-about-org">{item.org}{item.tag && <span className="ax-about-tag">{item.tag}</span>}</span>
                     <p>{item.detail}</p>
+                    {item.href && <RouterLink to={item.href} className="ax-about-proof">Voir l'étude<ArrowForwardRounded aria-hidden="true" /></RouterLink>}
                   </div>
                 </li>
               ))}
             </ol>
+            <a className="ax-about-proof ax-about-cv" href={CONTACT.cv} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent.cvDownload?.()}>
+              CV complet (PDF)<FileDownloadOutlined aria-hidden="true" />
+            </a>
           </VStack>
         </section>
 
@@ -107,14 +133,14 @@ export default function About() {
               <p className="ax-about-text">Je pratique la lutte et je suis passionné de sport.</p>
               <VStack gap={2}>
                 <Text type="label" color="secondary">Langues</Text>
-                <HStack gap={1} wrap="wrap">
-                  <Badge label="Français — natif" variant="blue" />
-                  <Badge label="Anglais — professionnel" variant="blue" />
-                </HStack>
+                <span className="ax-about-langs">
+                  <span><img className="d-flag" src="/images/flags/fr.svg" alt="" />Français <small>natif</small></span>
+                  <span><img className="d-flag" src="/images/flags/gb.svg" alt="" />Anglais <small>professionnel</small></span>
+                </span>
               </VStack>
               <VStack gap={2}>
                 <Text type="label" color="secondary">Disponibilité</Text>
-                <Text>À l’écoute : freelance et CDI, à Paris.</Text>
+                <Text>À l’écoute : freelance et CDI, à Paris ou à distance.</Text>
               </VStack>
             </VStack>
             <Card padding={6}>
@@ -127,9 +153,26 @@ export default function About() {
                     <Text type="supporting">{QUOTE.role}</Text>
                   </VStack>
                 </HStack>
+                {QUOTE.caseHref && <RouterLink to={QUOTE.caseHref} className="ax-about-proof">{QUOTE.caseLabel}<ArrowForwardRounded aria-hidden="true" /></RouterLink>}
               </VStack>
             </Card>
           </div>
+        </section>
+
+        {/* Fin de page : le visiteur convaincu n'a pas à remonter pour me contacter */}
+        <section className="ax-container ax-about-cta">
+          <VStack gap={3} hAlign="center">
+            <p className="section-label">Contact</p>
+            <Heading level={2} type="display-3">Travaillons ensemble</Heading>
+            <Text color="secondary" justify="center">
+              Disponible pour des missions freelance, des opportunités CDI<br />ou des collaborations ponctuelles, à Paris ou à distance.
+            </Text>
+            <HStack gap={2} wrap="wrap" hAlign="center">
+              <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('about_cta')} />
+              <Button label="Mon profil LinkedIn" variant="secondary" size="lg" href={CONTACT.linkedin} target="_blank" icon={<LinkedIn sx={{ fontSize: 16 }} />} onClick={() => trackEvent.linkedinClick?.('about_cta')} />
+              <Button label="Mon CV" variant="secondary" size="lg" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} />
+            </HStack>
+          </VStack>
         </section>
       </div>
     </AstryxPage>

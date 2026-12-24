@@ -3,8 +3,6 @@
 .ax-about-photo{width:280px;height:280px;border-radius:50%;overflow:hidden;background:var(--photo-bg);box-shadow:0 0 0 4px var(--color-background-body),0 0 0 6px var(--photo-ring)}
 .ax-about-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .ax-about-lead{margin:0;font-size:18px;line-height:1.6;color:var(--color-text-secondary);max-width:620px}
-/* Passage à écrire par Thomas : bien visible tant qu'il n'est pas rempli */
-.ax-about-text{margin:0;font-size:16px;line-height:1.6;color:var(--color-text-primary);max-width:620px}
 .ax-about-icon{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--color-accent-muted);color:var(--color-text-accent)}
 .ax-about-timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--color-border);display:flex;flex-direction:column;gap:22px}
 .ax-about-timeline li{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding-left:24px}
@@ -14,6 +12,7 @@
 .ax-about-timeline p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--color-text-secondary)}
 .ax-about-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .ax-about-quote{margin:0;font-size:17px;line-height:1.5;font-weight:500;color:var(--color-text-primary)}
+.ax-about-flag{width:18px;height:12px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--color-border);display:block}
 .ax-about-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
 @media (max-width:860px){
   .ax-about-hero{grid-template-columns:1fr;gap:28px;padding-top:110px}
@@ -23,3 +22,34 @@
 @media (max-width:560px){
   .ax-about-timeline li{grid-template-columns:1fr;gap:2px}
 }
+
+/* ── Audit du 2026-12-24 ── */
+/* Sections plus resserrées : la page paraissait creuse sur ordinateur */
+.ax-about .ax-section{padding-block:56px}
+@media (max-width:900px){.ax-about .ax-section{padding-block:44px}}
+.ax-about-hero{padding-bottom:16px}
+/* Avatar de la citation en noir et blanc, comme sur l'accueil */
+.ax-about-avatar{filter:grayscale(1)}
+/* Idées : la preuve en bas de carte */
+.ax-about-principle{display:flex;flex-direction:column;gap:12px;height:100%}
+.ax-about-principle .ax-about-proof{margin-top:auto;padding-top:4px}
+/* Lien de preuve (étude, CV) : texte + flèche qui avance au survol */
+.ax-about-proof{display:inline-flex;align-items:center;gap:4px;width:fit-content;font-size:14px;font-weight:500;color:var(--color-text-primary);text-decoration:none}
+.ax-about-proof svg{font-size:16px;transition:transform .15s,color .15s}
+.ax-about-proof:hover svg,.ax-about-proof:focus-visible svg{transform:translateX(3px);color:var(--red)}
+.ax-about-proof:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.ax-about-proof.is-static{color:var(--color-text-secondary)}
+.ax-about-cv svg{font-size:16px}
+.ax-about-cv:hover svg{transform:translateY(2px)}
+/* Parcours : le rôle en titre, l'entreprise en dessous */
+.ax-about-timeline li > div{display:flex;flex-direction:column;gap:2px}
+.ax-about-org{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--color-text-primary)}
+.ax-about-tag{font-size:12px;line-height:1;padding:4px 8px;border-radius:999px;background:var(--color-background-muted);color:var(--color-text-secondary)}
+.ax-about-timeline .ax-about-proof{margin-top:4px}
+/* Langues : drapeaux, comme sur l'accueil */
+.ax-about-langs{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--color-text-primary)}
+.ax-about-langs>span{display:inline-flex;align-items:center;gap:8px}
+.ax-about-langs small{font-size:inherit;color:var(--color-text-secondary)}
+.ax-about .d-flag{width:21px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
+/* Contact en fin de page */
+.ax-about-cta{padding-block:64px;border-top:1px solid var(--color-border);text-align:center}

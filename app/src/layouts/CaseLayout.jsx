@@ -16,6 +16,7 @@ import LinkedIn from '@mui/icons-material/LinkedIn';
 import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import SlideshowOutlined from '@mui/icons-material/SlideshowOutlined';
 import useMediaQuery from '../hooks/useMediaQuery';
+import usePageMeta from '../hooks/usePageMeta';
 import AstryxPage from './AstryxPage';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import CountUp from '../components/CountUp/CountUp';
@@ -242,6 +243,7 @@ function usePresentation() {
 
 export function CaseHeader({ logo, title, headline, cover, coverAlt, readingTime, intro, brief, stats, summary }) {
   const { home } = useContext(SiteContext);
+  usePageMeta(`${title} · Étude de cas · Thomas Reynier`, headline ? `${headline}. ${intro || ''}`.trim() : intro);
   return (
     <div className="case-header ax-case-head d-ambiance d-ambiance-case">
       <div className="container">
