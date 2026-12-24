@@ -192,3 +192,40 @@
 .d-testi-case:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
 .d-testi-more{margin:0;font-size:14px}
 .d-testi-links a,.d-testi-more a{font-size:14px!important}
+
+/* ── Contact : bloc de fin inversé (audit du 2026-12-24) ── */
+.d-contact{background:var(--color-text-primary);color:var(--color-background-body);--c-fg:var(--color-background-body);--c-muted:color-mix(in srgb,var(--color-background-body) 62%,transparent);--c-line:color-mix(in srgb,var(--color-background-body) 18%,transparent)}
+.d-contact-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px 64px;align-items:start;padding-block:80px}
+.d-contact-head{display:flex;flex-direction:column;gap:16px}
+.d-contact-label{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
+.d-contact-title{margin:0;font-family:var(--font-display,'Bricolage Grotesque'),sans-serif;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.03em;color:var(--c-fg)}
+.d-contact-status{margin:0;display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--c-fg)}
+.d-contact-dot{width:8px;height:8px;background:var(--red);flex:none}
+.d-contact-me{display:flex;align-items:center;gap:12px;margin-top:8px}
+.d-contact-me img{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.d-contact-me span{display:flex;flex-direction:column;gap:2px}
+.d-contact-me b{font-size:15px;font-weight:600;color:var(--c-fg)}
+.d-contact-me small{font-size:13px;color:var(--c-muted)}
+.d-contact-body{display:flex;flex-direction:column;gap:14px}
+/* L'adresse en grand : tout le bloc copie */
+.d-contact-email{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;width:100%;padding:24px 28px;border:1px solid var(--c-line);border-radius:16px;transition:border-color .15s,background-color .15s}
+.d-contact-email:hover{border-color:var(--c-fg);background:color-mix(in srgb,var(--color-background-body) 6%,transparent)}
+.d-contact-email:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.d-contact-address{font-family:var(--font-display,'Bricolage Grotesque'),sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--c-fg);overflow-wrap:anywhere}
+.d-contact-hint{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--c-muted)}
+.d-contact-hint svg{font-size:16px}
+.d-contact-mail{display:inline-flex;align-items:center;gap:8px;width:fit-content;font-size:14px;font-weight:500;color:var(--c-fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--c-line)}
+.d-contact-mail svg{font-size:16px}
+.d-contact-mail:hover{text-decoration-color:var(--c-fg)}
+.d-contact-mail:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.d-contact-intents{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--c-line)}
+.d-contact-intents li{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--c-line)}
+.d-contact-intents li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.d-contact-intents b{font-size:16px;font-weight:600;color:var(--c-fg)}
+.d-contact-intents small{font-size:14px;color:var(--c-muted)}
+.d-contact-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--c-fg);font-size:14px;font-weight:600;color:var(--c-fg);text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s}
+.d-contact-btn svg{font-size:16px}
+.d-contact-btn:hover{background:var(--c-fg);color:var(--color-text-primary)}
+.d-contact-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:900px){.d-contact-inner{grid-template-columns:1fr;padding-block:64px;gap:32px}}
+@media (max-width:560px){.d-contact-email{padding:20px}.d-contact-intents li{flex-direction:column;align-items:stretch}.d-contact-btn{justify-content:center}}

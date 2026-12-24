@@ -1,4 +1,4 @@
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '@astryxdesign/core/Card';
@@ -25,6 +25,7 @@ import CountUp from '../components/CountUp/CountUp';
 import { SiteContext } from '../components/Spotlight/SiteContext';
 import { SUGGESTIONS } from '../components/Spotlight/suggestions';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
+import CheckRounded from '@mui/icons-material/CheckRounded';
 import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
@@ -356,52 +357,55 @@ function Testimonials() {
 // ── Contact & footer ──────────────────────────────────────────────────────────
 
 function Contact() {
+  // Audit du 2026-12-24 : un bloc de fin inversé (noir en clair, blanc en sombre) sur toute la largeur.
+  // L'adresse en grand : un clic la copie (le mail ne s'ouvre plus d'office, souvent non configuré).
+  // Deux lignes selon la demande (CDI, freelance), la disponibilité et un visage à côté de l'appel au contact.
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    trackEvent.contactClick('contact_copy');
+    if (await copyText(CONTACT.email, 'Adresse copiée')) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
   return (
-    <Section variant="muted">
-      <div id="contact" className="ax-container ax-section ax-contact d-ambiance d-ambiance-contact">
-        <VStack gap={4} hAlign="center">
-          <SectionTitle eyebrow="Contact" title="Travaillons ensemble" />
-          <Text color="secondary" justify="center">
-            Disponible pour des missions freelance, des opportunités CDI ou des collaborations ponctuelles à Paris.
-          </Text>
-          <HStack gap={2} wrap="wrap" hAlign="center">
-            <Button
-              label={CONTACT.email}
-              variant="primary"
-              size="lg"
-              href={CONTACT.mailto}
-              icon={<MailOutlined sx={{ fontSize: 16 }} />}
-              onClick={() => trackEvent.contactClick('contact_section')}
-            />
-            {/* Copier l'adresse en un clic (2026-11-29) : beaucoup de recruteurs n'utilisent pas Gmail */}
-            <Button
-              label="Copier l'adresse"
-              variant="secondary"
-              size="lg"
-              icon={<ContentCopyOutlined sx={{ fontSize: 16 }} />}
-              onClick={() => copyText(CONTACT.email, 'Adresse copiée')}
-            />
-            <Button
-              label="LinkedIn"
-              variant="secondary"
-              size="lg"
-              href={CONTACT.linkedin}
-              target="_blank"
-              icon={<LinkedIn sx={{ fontSize: 16 }} />}
-              onClick={() => trackEvent.linkedinClick('contact_section')}
-            />
-            <Button
-              label="Mon CV (PDF)"
-              variant="secondary"
-              size="lg"
-              href={CONTACT.cv}
-              target="_blank"
-              icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />}
-              onClick={() => trackEvent.cvDownload?.()}
-            />
-          </HStack>
-        </VStack>
+    <section id="contact" className="d-contact">
+      <div className="ax-container d-contact-inner">
+        <div className="d-contact-head">
+          <p className="d-contact-label">Contact</p>
+          <h2 className="d-contact-title">Travaillons ensemble<span className="d-sq" /></h2>
+          <p className="d-contact-status"><span className="d-contact-dot" aria-hidden="true" />À l’écoute · Paris ou à distance</p>
+          <div className="d-contact-me">
+            <img src="/images/profile-thumb.jpg" alt="" />
+            <span><b>Thomas Reynier</b><small>Product Designer · Design System Manager</small></span>
+          </div>
+        </div>
+        <div className="d-contact-body">
+          <button type="button" className="d-contact-email" onClick={copy}>
+            <span className="d-contact-address">{CONTACT.email}</span>
+            <span className="d-contact-hint">
+              {copied ? <><CheckRounded aria-hidden="true" />Adresse copiée</> : <><ContentCopyOutlined aria-hidden="true" />Cliquer pour copier l’adresse</>}
+            </span>
+          </button>
+          <a className="d-contact-mail" href={CONTACT.mailto} onClick={() => trackEvent.contactClick('contact_section')}>
+            <MailOutlined aria-hidden="true" />Ou écrire un mail
+          </a>
+          <ul className="d-contact-intents">
+            <li>
+              <span><b>Un poste en CDI ?</b><small>Envoyez-moi l’offre et le contexte de l’équipe.</small></span>
+              <a className="d-contact-btn" href={CONTACT.cv} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent.cvDownload?.()}>
+                <FileDownloadOutlined aria-hidden="true" />Mon CV (PDF)
+              </a>
+            </li>
+            <li>
+              <span><b>Une mission freelance ?</b><small>Décrivez-moi le besoin et le calendrier.</small></span>
+              <a className="d-contact-btn" href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent.linkedinClick('contact_section')}>
+                <LinkedIn aria-hidden="true" />Mon profil LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
