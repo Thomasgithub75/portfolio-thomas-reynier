@@ -349,7 +349,17 @@ export default function CaseLayout({ tocItems, children }) {
   const showToc = !useMediaQuery('(max-width:1200px)');
   useInView();
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  // En haut de l'étude, sauf si le lien vise une partie (ex. /case/weborama#ia-ready depuis l'accueil).
+  // On recale après le chargement des images, qui décalent la page.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id || !document.getElementById(id)) { window.scrollTo(0, 0); return undefined; }
+    const go = () => document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    go();
+    const t = setTimeout(go, 400);
+    window.addEventListener('load', go, { once: true });
+    return () => { clearTimeout(t); window.removeEventListener('load', go); };
+  }, []);
 
   return (
     <PresentContext.Provider value={present}>
