@@ -73,7 +73,7 @@ L'étude de cas Etam détaillée n'est pas encore publiée sur le site (« Étud
 const PARCOURS = `Weborama — Design System Manager (janvier 2025 à mai 2026, 17 mois)
 Secteur : Adtech SaaS · Intelligence artificielle sémantique
 - Design System commun pour 4 applications SaaS : audit de 974 composants, −80 % de composants (Atomic Design)
-- 2 Design Systems livrés, 195 variants, 175 variables en 5 collections
+- 2 Design Systems livrés, 195 variants, 198 variables en 5 collections, adopté par 100 % des designers et développeurs, co-construit en 5 mois
 - Founding Designer IA sur un nouveau produit SaaS B2B ; process « IA Ready » avec Figma Make, 100 % des prototypes conformes au DS
 - UX Research : benchmark, entretiens POs et équipes métier, tests utilisateurs
 - Stack : Figma, Figma Make, Zeroheight, Storybook
@@ -109,7 +109,7 @@ MÉTHODOLOGIE IA (4 étapes, appliquée au quotidien)
 LANGUES : français (natif), anglais (professionnel)
 
 RECOMMANDATIONS
-- Alexis Vaysse (Co-CEO, Pepyte) : « Une augmentation importante de la satisfaction des utilisateurs et de l'efficacité des processus de recrutement. »
+- Alexis Vaysse (Co-CEO, Pepyte) : « Une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement. »
 - Antoine Girard (Co-CEO, Pepyte) : « Une capacité de travail impressionnante à une positivité contagieuse. »
 - Donia Ben Ghorbal (Lead Product Designer, Weborama) : « Faire de l'IA un véritable allié stratégique. »`;
 

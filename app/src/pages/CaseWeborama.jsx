@@ -33,15 +33,15 @@ export default function CaseWeborama() {
           ['Outils', 'Figma, Zeroheight, Storybook, Figma Make'],
         ]}
         stats={[
-          ["2", "Design Systems livrés"],
+          ["100%", "des designers et développeurs l'ont adopté"],
           ["−80%", "de composants après rationalisation"],
-          ["195", "variants créés pour les 4 applications"],
+          ["5 mois", "de co-construction avec les équipes"],
           ["100%", "prototypes IA conformes au Design System"],
         ]}
         summary={{
           challenge: '4 outils SaaS sans Design System commun : composants dupliqués, nommages divergents, livraison ralentie.',
           solution: "Audit de 974 composants, ateliers avec designers et devs, un DS en Atomic Design, puis un process IA Ready avec Figma Make.",
-          result: '2 Design Systems livrés, −80 % de composants, 100 % des prototypes IA conformes au DS.',
+          result: 'Adopté par 100 % des designers et développeurs, −80 % de composants (de 974 à 195), 100 % des prototypes IA conformes au DS.',
         }}
       />
 
@@ -65,7 +65,7 @@ export default function CaseWeborama() {
             <p>En ateliers, <strong>3 designers et 3 développeurs</strong> ont statué sur chaque composant : garder, fusionner ou supprimer. Ces sessions ont aussi aligné les équipes sur l'Atomic Design et les variables.</p>
             <ul className="result-list">
               <li>974 composants audités sur 4 applications</li>
-              <li>−80 % de composants après rationalisation</li>
+              <li>−80 % de composants après rationalisation : de 974 composants à 195 variants</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
               <IllustrationItem src="/images/weborama-audit-1.webp" caption="Atelier de co-construction — unification des composants Badge et Tag"/>
@@ -79,7 +79,7 @@ export default function CaseWeborama() {
             <h2>Une source de vérité pour les 4 applications</h2>
             <p>J'ai conçu le Design System de zéro, en Atomic Design : des variables avec un mode de couleur par application, des composants connectés à ces variables, et des templates pour concevoir vite.</p>
             <ul className="result-list">
-              <li>175 variables en 5 collections · 4 modes de couleur</li>
+              <li>198 variables en 5 collections · 4 modes de couleur</li>
               <li>24 composants · 195 variants</li>
               <li>7 templates réutilisables</li>
               <li>Documenté dans Zeroheight (design) et Storybook (développement)</li>
@@ -92,7 +92,7 @@ export default function CaseWeborama() {
           </div>
         </div>
 
-        <MissionBanner label="Mission 02" title="Une nouvelle application SaaS" desc="Recherche UX, puis un Design System que l'IA lit pour prototyper vite."/>
+        <MissionBanner label="Mission 02" title="Une nouvelle application SaaS" desc="Un outil de génération d'audience par IA : recherche UX avec les équipes Produit et Commerciales, puis un Design System que l'IA lit pour prototyper vite."/>
 
         <div className="case-section" id="ux-design">
           <div className="sec-label"><span className="sec-label-num">01</span><span className="sec-label-step">UX Research</span></div>

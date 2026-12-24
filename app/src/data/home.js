@@ -16,7 +16,7 @@ export const HERO_POINTS = [
 ];
 
 export const HERO_STATS = [
-  { num: '5', label: "ans d'expérience" },
+  { num: '4', label: "ans d'expérience" }, // source : travail/chiffres-cles.md
   { num: '+10', label: 'produits SaaS, e‑commerce & retail' },
   { num: '3', label: "entreprises accompagnées vers l'IA" },
 ];
@@ -36,7 +36,7 @@ export const PROJECTS = [
     href: '/case/pepyte', thumb: '/images/card-pepyte.webp', logo: '/images/logo-pepyte.svg',
     role: 'Product Designer', roleVariant: 'purple', duration: '26 mois', dates: 'déc.\u00a02022 – janv.\u00a02025', readingTime: '4 min', name: 'Pepyte',
     title: '12 critères de matching définis avec 15 recruteurs',
-    desc: '10 entretiens, des formulaires plus rapides à remplir, puis un parcours de matching testé avec les recruteurs.',
+    desc: '10 entretiens, des formulaires plus simples à remplir, puis un parcours de matching testé avec les recruteurs.',
     tags: ['UX Research', 'Design System', 'Design IA'],
   },
 ];
@@ -142,14 +142,14 @@ export const TESTIMONIALS = [
   {
     logo: '/images/logo-pepyte.svg', company: 'Pepyte',
     keyquote: '« Une capacité de travail impressionnante à une positivité contagieuse. »',
-    quote: "Thomas est un Product Designer motivé, combinant **une capacité de travail impressionnante à une positivité contagieuse**. Son dévouement et son optimisme inspirent toute l'équipe. Fortement recommandé !",
+    quote: "Thomas est un Product Designer motivé, combinant **une capacité de travail impressionnante à une positivité contagieuse**. Son dévouement et son optimisme inspirent toute l'équipe, rendant chaque projet non seulement réalisable, mais aussi agréable. Fortement recommandé !",
     caseHref: '/case/pepyte', caseLabel: "Voir l'étude Pepyte",
     avatar: '/images/avatar-antoine.png', name: 'Antoine Girard', role: 'Co-CEO & Co-Founder · Pepyte', li: 'https://www.linkedin.com/in/antoine-girard-202561143/',
   },
   {
     logo: '/images/logo-weborama.svg', company: 'Weborama',
     keyquote: "« Faire de l'IA un véritable allié stratégique. »",
-    quote: "Thomas a su **faire de l'IA un véritable allié stratégique**, l'intégrant avec maîtrise dans ses méthodes de conception pour créer des produits plus intelligents et optimiser les parcours utilisateurs.",
+    quote: "En tant que Product Designer, Thomas a su **faire de l'IA un véritable allié stratégique**, l'intégrant avec maîtrise dans ses méthodes de conception pour créer des produits plus intelligents, optimiser les parcours utilisateurs et renforcer durablement la performance des produits Weborama.",
     caseHref: '/case/weborama', caseLabel: "Voir l'étude Weborama",
     avatar: '/images/avatar-donia.png', name: 'Donia Ben Ghorbal', role: 'Lead Product Designer · Weborama', li: 'https://www.linkedin.com/in/donia-benghorbal-750ba1143/',
   },
