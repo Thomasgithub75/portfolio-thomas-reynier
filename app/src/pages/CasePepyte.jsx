@@ -27,6 +27,7 @@ export default function CasePepyte() {
         brief={[
           ['Rôle', 'Product Designer'],
           ['Recherche', '10 entretiens, 15 recruteurs impliqués'],
+          ['Équipe', 'Les co-fondateurs et l\'équipe de développement'],
           ['Durée', '26 mois'],
           ['Outils', 'Figma, Notion, Supernova, Jira'],
         ]}
@@ -34,12 +35,12 @@ export default function CasePepyte() {
           ["15", "recruteurs impliqués en recherche"],
           ["10", "champs prioritaires intégrés aux formulaires"],
           ["12", "critères de matching définis"],
-          ["1", "fonctionnalité conçue de bout en bout"],
+          ["1", "fonctionnalité de matching déployée"],
         ]}
         summary={{
           challenge: "Un matching fait à la main, selon l'expérience de chaque recruteur, et des formulaires incomplets.",
           solution: 'Audit des formulaires, 10 entretiens, ateliers de co-création, puis un parcours de matching testé avec les recruteurs.',
-          result: '10 champs prioritaires intégrés, 12 critères de matching définis, une fonctionnalité conçue de bout en bout.',
+          result: "10 champs prioritaires, 12 critères de matching, une fonctionnalité déployée : « une augmentation importante de la satisfaction des utilisateurs », selon le co-fondateur.",
         }}
       />
 
@@ -72,7 +73,7 @@ export default function CasePepyte() {
         <div className="case-section" id="formulaires">
           <div className="sec-label"><span className="sec-label-num">02</span><span className="sec-label-step">Formulaires</span></div>
           <div className="sec-body">
-            <h2>Des formulaires plus rapides à remplir</h2>
+            <h2>Des formulaires plus complets et plus simples à remplir</h2>
             <p>J'ai intégré les 10 champs prioritaires et revu la saisie :</p>
             <ul className="result-list">
               <li><strong>Une navigation latérale</strong> entre les rubriques, pour suivre sa progression</li>
@@ -137,16 +138,17 @@ export default function CasePepyte() {
         <div className="case-section" id="recommandations">
           <p className="sec-label sec-label-plain">Recommandations</p>
           <div className="sec-body">
+            {/* Textes et auteurs : CONTENT.md (recommandations LinkedIn). Corrigé le 2026-12-24 : les auteurs étaient inversés */}
             <Quote
-              text="« Thomas a grandement amélioré notre plateforme. Il a su comprendre les besoins des utilisateurs et collaborer efficacement avec notre équipe de développement. Nous avons obtenu une augmentation importante de la satisfaction des utilisateurs et de l'efficacité des processus de recrutement. »"
-              avatar="/images/avatar-antoine.png"
-              name="Antoine Girard"
+              text="« Thomas a grandement amélioré notre plateforme de recrutement. Il a su comprendre les besoins des utilisateurs. Il a également collaboré efficacement avec notre équipe de développement. Nous avons obtenu une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement. »"
+              avatar="/images/avatar-alexis.png"
+              name="Alexis Vaysse"
               role="Co-CEO & Co-Founder · Pepyte"
             />
             <Quote
-              text="« Thomas est un Product Designer motivé, combinant une capacité de travail impressionnante à une positivité contagieuse. Son dévouement et son optimisme inspirent toute l'équipe. Fortement recommandé. »"
-              avatar="/images/avatar-alexis.png"
-              name="Alexis Vaysse"
+              text="« Thomas est un Product Designer motivé, combinant une capacité de travail impressionnante à une positivité contagieuse. Son dévouement et son optimisme inspirent toute l'équipe, rendant chaque projet non seulement réalisable, mais aussi agréable. Fortement recommandé ! »"
+              avatar="/images/avatar-antoine.png"
+              name="Antoine Girard"
               role="Co-CEO & Co-Founder · Pepyte"
             />
           </div>

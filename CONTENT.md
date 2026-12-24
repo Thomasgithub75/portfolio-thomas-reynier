@@ -41,7 +41,7 @@
 
 | Chiffre | Label |
 |---------|-------|
-| `5` | ans d'expérience |
+| `4` | ans d'expérience |
 | `+10` | produits SaaS, e-commerce & retail |
 | `3` | entreprises accompagnées vers l'IA |
 
