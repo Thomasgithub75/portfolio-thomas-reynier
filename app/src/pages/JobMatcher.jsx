@@ -211,7 +211,7 @@ export default function JobMatcher() {
                                   <Text size="sm" color="accent">Cette étude de cas se présente uniquement en entretien — c'est précisément l'occasion d'en parler.</Text>
                                 </HStack>
                                 <span className="no-print">
-                                  <Button label="Planifier un échange" variant="secondary" size="sm" href={CONTACT.mailto} target="_blank" icon={<MailOutlined sx={{ fontSize: 14 }} />} />
+                                  <Button label="Planifier un échange" variant="secondary" size="sm" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 14 }} />} />
                                 </span>
                               </div>
                             )}
@@ -232,7 +232,7 @@ export default function JobMatcher() {
                   <Text weight="bold">La suite se passe en entretien</Text>
                   <Text type="supporting">Je présente chaque point de compatibilité en détail lors d'un entretien vidéo. Prenons 30 minutes.</Text>
                 </VStack>
-                <Button label="Planifier un échange" variant="primary" href={CONTACT.mailto} target="_blank" icon={<MailOutlined sx={{ fontSize: 16 }} />} />
+                <Button label="Planifier un échange" variant="primary" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} />
               </div>
             </VStack>
           </div>

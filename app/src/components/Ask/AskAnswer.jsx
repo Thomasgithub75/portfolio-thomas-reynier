@@ -36,7 +36,7 @@ export default function AskAnswer({ text, done, home = '/', onNavigate, onMatchi
           {matching && onMatching && (
             <button type="button" className="ask-btn is-primary" onClick={onMatching}><AutoAwesomeOutlined sx={{ fontSize: 15 }} />Lancer l'analyse complète</button>
           )}
-          <a className="ask-btn" href={CONTACT.mailto} target="_blank" rel="noopener noreferrer"><MailOutlined sx={{ fontSize: 15 }} />Écrire à Thomas</a>
+          <a className="ask-btn" href={CONTACT.mailto}><MailOutlined sx={{ fontSize: 15 }} />Écrire à Thomas</a>
         </div>
       )}
     </div>
@@ -54,7 +54,7 @@ export function AskFallback({ reason, home = '/', onNavigate }) {
           const href = sourceHref(id, home);
           return <a key={id} className="ask-source" href={href} onClick={go(href)}>{SOURCES[id]} <NorthEast sx={{ fontSize: 13 }} /></a>;
         })}
-        <a className="ask-btn" href={CONTACT.mailto} target="_blank" rel="noopener noreferrer"><MailOutlined sx={{ fontSize: 15 }} />Écrire à Thomas</a>
+        <a className="ask-btn" href={CONTACT.mailto}><MailOutlined sx={{ fontSize: 15 }} />Écrire à Thomas</a>
       </div>
     </div>
   );

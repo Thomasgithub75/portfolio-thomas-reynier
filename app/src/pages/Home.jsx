@@ -321,7 +321,6 @@ function Contact() {
               variant="primary"
               size="lg"
               href={CONTACT.mailto}
-              target="_blank"
               icon={<MailOutlined sx={{ fontSize: 16 }} />}
               onClick={() => trackEvent.contactClick('contact_section')}
             />

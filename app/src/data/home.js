@@ -71,10 +71,10 @@ const PROCESS_IA = { logo: '/images/logo-pepyte.svg', name: 'Mon nouveau process
 
 export const SKILL_PROJECTS = {
   'UX Research': [{ ...PEPYTE, desc: '10 entretiens · JTBD · synthèse IA' }, { ...WEBORAMA, desc: 'Audit UX · tests · heatmaps' }],
-  'Product Design': [{ ...PROCESS_IA, desc: 'Feature · Dashboard · Logique métier' }, { ...PEPYTE, desc: 'Refonte onboarding · mobile first' }, { ...WEBORAMA, desc: 'Nouveau SaaS AdTech de 0' }],
-  'Design System': [{ ...ETAM, desc: 'DS commun à 3 marques · tokens multi-marques' }, { ...WEBORAMA, desc: 'DS from scratch · tokens · Storybook' }, { ...PEPYTE, desc: 'Audit & gouvernance DS existant' }],
+  'Product Design': [{ ...ETAM, desc: 'Maquettes du nouveau site · replatforming' }, { ...PROCESS_IA, desc: 'Feature · Dashboard · Logique métier' }, { ...PEPYTE, desc: 'Refonte onboarding · mobile first' }, { ...WEBORAMA, desc: 'Nouveau SaaS AdTech de 0' }],
+  'Design System': [{ ...ETAM, desc: 'DS commun à 3 marques · tokens multi-marques' }, { ...WEBORAMA, desc: 'DS commun à 4 applications SaaS · tokens · Storybook' }, { ...PEPYTE, desc: 'Audit & gouvernance DS existant' }],
   'IA & automatisation': [
-    { ...ETAM, desc: '20+ skills Claude Code · recette design de 2\u00a0h à 10\u00a0min' },
+    { ...ETAM, desc: 'Plateforme design IA · 20+ skills Claude Code · recette design de 2\u00a0h à 10\u00a0min' },
     { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready · 100\u00a0% des prototypes IA conformes au DS' },
     { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Matching IA · codé avec Claude Code' },
   ],
@@ -135,7 +135,7 @@ export const TESTIMONIALS = [
 
 export const CONTACT = {
   email: 'reynier.design@gmail.com',
-  mailto: 'https://mail.google.com/mail/?view=cm&to=reynier.design@gmail.com',
+  mailto: 'mailto:reynier.design@gmail.com',
   linkedin: 'https://www.linkedin.com/in/thomas-reynier-product-design/',
   cv: '/cv/CV_Thomas_Reynier_2026.pdf',
 };

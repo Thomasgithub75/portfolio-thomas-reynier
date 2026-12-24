@@ -71,7 +71,7 @@ export default function AccessGate({ check, onUnlock, title, description, eyebro
                 <Button type="submit" label={submitLabel} variant="primary" size="lg" width="100%" isLoading={busy} />
                 {showContact && (
                   <Text type="supporting" justify="center">
-                    Pas encore de code ? <Link href={CONTACT.mailto} target="_blank">Contactez Thomas</Link>
+                    Pas encore de code ? <Link href={CONTACT.mailto}>Contactez Thomas</Link>
                   </Text>
                 )}
               </VStack>
