@@ -5,7 +5,12 @@
     <!-- Ordre des couches CSS, avant toute feuille de style : en production, la feuille d'Astryx est un fichier à part,
          chargé avant celle du site. Sans cette ligne, la couche « reset » passe au-dessus d'Astryx et efface ses marges. -->
     <style>@layer reset, astryx-base, astryx-theme;</style>
+    <!-- Favicon : le logo de Thomas (glyphe et carré rouge). SVG pour les navigateurs récents (s'inverse en mode sombre),
+         .ico en secours, icône d'écran d'accueil pour iPhone et Android -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Thomas Reynier, Product Designer IA basé à Paris. UX Research, Design System et IA générative — de la discovery à la livraison. Disponible en freelance et CDI."/>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
