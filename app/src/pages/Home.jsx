@@ -213,18 +213,20 @@ function Expertises() {
     <section id="competences" className="ax-container ax-section">
       <VStack gap={6}>
         <SectionTitle eyebrow="Expertises" title="Ce que je fais, et où je l'ai prouvé" />
-        <Grid columns={{ minWidth: 260, max: 3 }} gap={4}>
+        {/* 4 expertises (IA ajoutée le 2026-12-24) : grille 2 × 2 pour rester lisible */}
+        <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
           {CORE_SKILLS.map(skill => (
             <Card key={skill} padding={6} height="100%">
               <VStack gap={4}>
                 <Heading level={3}>{skill}</Heading>
                 <VStack gap={3}>
-                  {(SKILL_PROJECTS[skill] || []).filter(p => !p.locked).map(p => (
-                    <a key={p.name + p.desc} className="d-proof" href={p.url}>
-                      <img src={p.logo} alt="" />
-                      <span><b>{p.name}</b><small>{p.desc}</small></span>
-                    </a>
-                  ))}
+                  {(SKILL_PROJECTS[skill] || []).filter(p => !p.locked).map(p => {
+                    const body = <><img src={p.logo} alt="" /><span><b>{p.name}</b><small>{p.desc}</small></span></>;
+                    // Sans étude publique (Etam), la preuve n'est pas un lien
+                    return p.url
+                      ? <a key={p.name + p.desc} className="d-proof" href={p.url}>{body}</a>
+                      : <div key={p.name + p.desc} className="d-proof is-static">{body}</div>;
+                  })}
                 </VStack>
               </VStack>
             </Card>

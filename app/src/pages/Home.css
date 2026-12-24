@@ -107,6 +107,7 @@
 @media (max-width:700px){.d-match-steps{grid-template-columns:1fr}}
 .d-proof{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:inherit;padding:8px;margin:-8px;border-radius:10px}
 .d-proof:hover{background:var(--color-background-muted)}
+.d-proof.is-static:hover{background:none}
 .d-proof:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .d-proof img{width:28px;height:28px;border-radius:7px;object-fit:contain;flex:none}
 .d-proof span{display:flex;flex-direction:column;gap:2px}
