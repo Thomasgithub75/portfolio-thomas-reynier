@@ -65,12 +65,19 @@ export const MATCHING_STEPS = [
 
 const PEPYTE = { logo: '/images/logo-pepyte.svg', name: 'Pepyte', url: '/case/pepyte' };
 const WEBORAMA = { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '/case/weborama' };
+// Etam : pas d'étude publique, donc aucun lien. Uniquement les faits du CV public.
+const ETAM = { logo: '/images/logo-etam-square.svg', name: 'Etam' };
 const PROCESS_IA = { logo: '/images/logo-pepyte.svg', name: 'Mon nouveau process IA', url: '/case/pepyte-signature', locked: true };
 
 export const SKILL_PROJECTS = {
   'UX Research': [{ ...PEPYTE, desc: '10 entretiens · JTBD · synthèse IA' }, { ...WEBORAMA, desc: 'Audit UX · tests · heatmaps' }],
   'Product Design': [{ ...PROCESS_IA, desc: 'Feature · Dashboard · Logique métier' }, { ...PEPYTE, desc: 'Refonte onboarding · mobile first' }, { ...WEBORAMA, desc: 'Nouveau SaaS AdTech de 0' }],
-  'Design System': [{ ...WEBORAMA, desc: 'DS from scratch · tokens · Storybook' }, { ...PEPYTE, desc: 'Audit & gouvernance DS existant' }],
+  'Design System': [{ ...ETAM, desc: 'DS commun à 3 marques · tokens multi-marques' }, { ...WEBORAMA, desc: 'DS from scratch · tokens · Storybook' }, { ...PEPYTE, desc: 'Audit & gouvernance DS existant' }],
+  'IA & automatisation': [
+    { ...ETAM, desc: '20+ skills Claude Code · recette design de 2\u00a0h à 10\u00a0min' },
+    { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready · 100\u00a0% des prototypes IA conformes au DS' },
+    { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Matching IA · codé avec Claude Code' },
+  ],
   'Prototypage haute fidélité': [{ ...PROCESS_IA, desc: '4 prototypes HTML · itération rapide · IA' }, { ...PEPYTE, desc: 'Prototypes testables · Figma avancé' }],
   'Atomic Design': [{ ...WEBORAMA, desc: 'Architecture composants · Atomic' }],
   'Design to Code': [{ logo: '/images/logo-portfolio.svg', name: 'Portfolio', url: '/', desc: 'React · MUI · Design System' }],
@@ -92,8 +99,8 @@ export const AI_METHOD_PROOFS = [
   { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '#recommandations', desc: "«\u00a0Faire de l'IA un véritable allié stratégique\u00a0» · témoignage, Lead Product Designer" },
 ];
 
-export const CORE_SKILLS = ['UX Research', 'Product Design', 'Design System'];
-export const SEC_SKILLS = ['Prototypage haute fidélité', 'Atomic Design', 'Design to Code', 'IA générative', 'Entretiens utilisateurs', 'Audit UX', 'Tests utilisateurs', 'User flows & zoning'];
+export const CORE_SKILLS = ['UX Research', 'Product Design', 'Design System', 'IA & automatisation'];
+export const SEC_SKILLS = ['Prototypage haute fidélité', 'Atomic Design', 'Design to Code', 'Entretiens utilisateurs', 'Audit UX', 'Tests utilisateurs', 'User flows & zoning'];
 
 // Logos : icônes officielles des outils (favicons), rangées dans public/images/tools/
 export const TOOLS = [
