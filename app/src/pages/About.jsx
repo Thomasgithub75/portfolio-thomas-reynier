@@ -20,13 +20,13 @@ import './About.css';
 // Passages « À compléter » remplis ou retirés le 2026-12-22 (Thomas). La page reste visible en local et sur les aperçus Vercel
 // tant que ABOUT_READY vaut false (utils/env.js).
 
+// Parcours centré sur le design : la licence de marketing n'y figure plus (demande de Thomas, 2026-12-24)
 const TIMELINE = [
   { when: 'Depuis juillet 2026', what: 'Etam', detail: 'Design System Manager : le design system des marques Etam, Undiz et Maison 123.' },
   { when: 'Avril 2026', what: 'Nectar', detail: 'Projet personnel : un produit conçu de A à Z avec l’IA, de la recherche au développement.' },
   { when: '2025 – 2026', what: 'Weborama', detail: 'Design System Manager : un Design System commun pour 4 applications SaaS, puis un nouveau produit IA.' },
   { when: '2022 – 2025', what: 'Pepyte', detail: 'Product Designer : recherche utilisateur et conception de la fonctionnalité de matching.' },
   { when: '2022', what: 'Marcorel', detail: 'Formation Product Design IA : UX, UI, HTML/CSS, web design.' },
-  { when: '2013', what: 'ISIFA', detail: 'Licence Marketing.' },
 ];
 
 const PRINCIPLES = [
@@ -84,7 +84,7 @@ export default function About() {
           <VStack gap={6}>
             <VStack gap={2}>
               <p className="section-label">Parcours</p>
-              <Heading level={2} type="display-3">Du marketing aux design systems</Heading>
+              <Heading level={2} type="display-3">Du product design aux design systems, puis à l'IA</Heading>
             </VStack>
             <ol className="ax-about-timeline">
               {TIMELINE.map(item => (
