@@ -67,25 +67,28 @@ const PEPYTE = { logo: '/images/logo-pepyte.svg', name: 'Pepyte', url: '/case/pe
 const WEBORAMA = { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '/case/weborama' };
 // Etam : pas d'étude publique, donc aucun lien. Uniquement les faits du CV public.
 const ETAM = { logo: '/images/logo-etam-square.svg', name: 'Etam' };
-const PROCESS_IA = { logo: '/images/logo-pepyte.svg', name: 'Mon nouveau process IA', url: '/case/pepyte-signature', locked: true };
 
+// Preuves des 4 expertises (relues le 2026-12-24) : uniquement ce que montrent les études liées ou le CV public. Rien d'inventé.
 export const SKILL_PROJECTS = {
-  'UX Research': [{ ...PEPYTE, desc: '10 entretiens · JTBD · synthèse IA' }, { ...WEBORAMA, desc: 'Audit UX · tests · heatmaps' }],
-  'Product Design': [{ ...ETAM, desc: 'Maquettes du nouveau site · replatforming' }, { ...PROCESS_IA, desc: 'Feature · Dashboard · Logique métier' }, { ...PEPYTE, desc: 'Refonte onboarding · mobile first' }, { ...WEBORAMA, desc: 'Nouveau SaaS AdTech de 0' }],
-  'Design System': [{ ...ETAM, desc: 'DS commun à 3 marques · tokens multi-marques' }, { ...WEBORAMA, desc: 'DS commun à 4 applications SaaS · tokens · Storybook' }, { ...PEPYTE, desc: 'Audit & gouvernance DS existant' }],
+  'UX Research': [
+    { ...PEPYTE, desc: '10 entretiens · 15 recruteurs · ateliers de co-création' },
+    { ...WEBORAMA, desc: 'Analyse des prototypes internes · benchmark des concurrents' },
+  ],
+  'Product Design': [
+    { ...ETAM, desc: 'Maquettes du nouveau site · replatforming' },
+    { ...PEPYTE, desc: 'Parcours de matching en 3 étapes · formulaires repensés' },
+    { ...WEBORAMA, desc: 'Nouvelle application SaaS · 3 écrans supprimés' },
+  ],
+  'Design System': [
+    { ...ETAM, desc: 'DS commun à 3 marques · tokens multi-marques' },
+    { ...WEBORAMA, desc: 'DS commun à 4 applications SaaS · tokens · Storybook' },
+    { ...PEPYTE, desc: 'Création du DS · Atomic Design · variables' },
+  ],
   'IA & automatisation': [
     { ...ETAM, desc: 'Plateforme design IA · 20+ skills Claude Code · recette design de 2\u00a0h à 10\u00a0min' },
     { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready · 100\u00a0% des prototypes IA conformes au DS' },
     { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Matching IA · codé avec Claude Code' },
   ],
-  'Prototypage haute fidélité': [{ ...PROCESS_IA, desc: '4 prototypes HTML · itération rapide · IA' }, { ...PEPYTE, desc: 'Prototypes testables · Figma avancé' }],
-  'Atomic Design': [{ ...WEBORAMA, desc: 'Architecture composants · Atomic' }],
-  'Design to Code': [{ logo: '/images/logo-portfolio.svg', name: 'Portfolio', url: '/', desc: 'React · MUI · Design System' }],
-  'IA générative': [{ ...PEPYTE, desc: 'Synthèse entretiens · research IA' }],
-  'Entretiens utilisateurs': [{ ...PEPYTE, desc: '10 entretiens · JTBD · pain points' }, { ...WEBORAMA, desc: 'Entretiens équipes produit & sales' }],
-  'Audit UX': [{ ...WEBORAMA, desc: 'Audit UX · heatmaps · tests utilisateurs' }, { ...PEPYTE, desc: 'Audit interface existante · quick wins' }],
-  'Tests utilisateurs': [{ ...PEPYTE, desc: 'Tests modérés · validation hypothèses' }, { ...WEBORAMA, desc: 'Tests prototypes · itérations UX' }],
-  'User flows & zoning': [{ ...PROCESS_IA, desc: 'Dashboard redesign · signal unique · pilotage' }, { ...PEPYTE, desc: 'Parcours onboarding complet · zoning' }],
 };
 
 // Méthodologie IA (2026-11-29, simplifiée le 2026-12-22) : les 4 étapes que Thomas applique au quotidien. Rien d'inventé : pas de chiffre ici.
@@ -107,7 +110,7 @@ export const TOOLS = [
   { name: 'Figma', cat: 'design', logo: '/images/tools/figma.png' }, { name: 'Figma Make', cat: 'design', logo: '/images/tools/figma.png' }, { name: 'Lovable', cat: 'design', logo: '/images/tools/lovable.png' },
   { name: 'Zeroheight', cat: 'design', logo: '/images/tools/zeroheight.png' }, { name: 'Supernova', cat: 'design', logo: '/images/tools/supernova.png' }, { name: 'Storybook', cat: 'design', logo: '/images/tools/storybook.png' },
   { name: 'Mobbin', cat: 'design', logo: '/images/tools/mobbin.png' }, { name: 'Astryx', cat: 'design', logo: '/images/tools/astryx.png' }, { name: 'Claude Design', cat: 'design', logo: '/images/tools/claude.png' },
-  { name: 'Replit', cat: 'dev', logo: '/images/tools/replit.png' }, { name: 'VSCode', cat: 'dev', logo: '/images/tools/vscode.png' }, { name: 'Claude Code', cat: 'dev', logo: '/images/tools/claude.png' },
+  { name: 'Replit', cat: 'dev', logo: '/images/tools/replit.png' }, { name: 'VSCode', cat: 'dev', logo: '/images/tools/vscode.png' }, { name: 'Claude Code', cat: 'dev', logo: '/images/tools/claude.png' }, { name: 'Orca', cat: 'dev', logo: '/images/tools/orca.png' }, { name: 'Dia', cat: 'dev', logo: '/images/tools/dia.png' },
   { name: 'Supabase', cat: 'dev', logo: '/images/tools/supabase.png' }, { name: 'Vercel', cat: 'dev', logo: '/images/tools/vercel.png' }, { name: 'Bitbucket', cat: 'dev', logo: '/images/tools/bitbucket.png' },
   { name: 'Jira', cat: 'pm', logo: '/images/tools/jira.png' }, { name: 'Notion', cat: 'pm', logo: '/images/tools/notion.png' },
 ];
