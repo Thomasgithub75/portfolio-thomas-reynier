@@ -165,17 +165,14 @@ function SectionTitle({ eyebrow, title, intro }) {
 }
 
 function Projects() {
-  // Audit du 2026-12-24 : les 2 études en grandes cartes (le premier clic mène à une étude),
-  // puis la mission Etam en bandeau, qui invite à prendre contact au lieu d'être une impasse.
+  // Audit du 2026-12-24 : la mission Etam en cours en bandeau, en premier (demande de Thomas),
+  // qui invite à prendre contact ; puis les 2 études en grandes cartes.
   // L'étude sous code n'est pas sur l'accueil : elle reste accessible par son lien /case/pepyte-signature.
   const e = UPCOMING_PROJECT;
   return (
     <section id="projets" className="ax-container ax-section">
       <VStack gap={6}>
         <SectionTitle eyebrow="Études de cas" title="Mes derniers projets" />
-        <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
-          {PROJECTS.map(p => <ProjectCard key={p.name} project={p} />)}
-        </Grid>
         <div className="d-upcoming">
           <img className="d-upcoming-logo ax-logo-invert" src={e.logo} alt="" />
           <div className="d-upcoming-text">
@@ -190,6 +187,9 @@ function Projects() {
             <Button label="Me contacter" variant="secondary" href="#contact" onClick={() => trackEvent.contactClick('projects_etam')} />
           </div>
         </div>
+        <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
+          {PROJECTS.map(p => <ProjectCard key={p.name} project={p} />)}
+        </Grid>
       </VStack>
     </section>
   );
