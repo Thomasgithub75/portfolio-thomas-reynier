@@ -28,7 +28,7 @@ import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
   HERO_POINTS, HERO_STATS, PROJECTS, UPCOMING_PROJECT, MATCHING_STEPS,
-  SKILL_PROJECTS, CORE_SKILLS, AI_METHOD, AI_METHOD_PROOFS, TOOLS, TOOL_GROUPS, TESTIMONIALS, CONTACT,
+  SKILL_PROJECTS, CORE_SKILLS, AI_METHOD, AI_METHOD_PROOF, TOOLS, TOOL_GROUPS, TESTIMONIALS, CONTACT,
 } from '../data/home';
 import './Home.css';
 
@@ -207,24 +207,33 @@ function Matching() {
 
 // ── Expertises ────────────────────────────────────────────────────────────────
 
+// « **15 recruteurs** impliqués » → le chiffre en gras, le reste en texte courant
+function Emphasis({ text }) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
 function Expertises() {
-  // Les 4 expertises avec leurs preuves, la méthodologie IA, puis les outils (rangés par usage) et les langues.
-  // Ligne « Aussi » retirée le 2026-12-24 : elle répétait les cartes sans preuve.
+  // Les 4 expertises avec leurs preuves, la méthodologie IA, les outils (rangés par usage), les langues,
+  // puis un appel au contact. Audit du 2026-12-24 : chiffres en gras, liens vers la bonne partie de l'étude,
+  // preuves cliquables plus visibles, méthodologie plus compacte, ligne « Aussi » retirée.
   return (
     <section id="competences" className="ax-container ax-section">
       <VStack gap={6}>
         <SectionTitle eyebrow="Expertises" title="Ce que je fais, et où je l'ai prouvé" />
-        {/* 4 expertises (IA ajoutée le 2026-12-24) : grille 2 × 2 pour rester lisible */}
         <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
           {CORE_SKILLS.map(skill => (
             <Card key={skill} padding={6} height="100%">
               <VStack gap={4}>
-                <Heading level={3}>{skill}</Heading>
+                <Heading level={3} className="d-skill-title">{skill}</Heading>
                 <VStack gap={3}>
                   {(SKILL_PROJECTS[skill] || []).filter(p => !p.locked).map(p => {
-                    const body = <><img src={p.logo} alt="" /><span><b>{p.name}</b><small>{p.desc}</small></span></>;
-                    // Sans étude publique (Etam), la preuve n'est pas un lien.
-                    // Une flèche signale les preuves qui mènent à une étude de cas.
+                    const body = (
+                      <>
+                        <img src={p.logo} alt="" className={p.framed ? 'is-framed' : undefined} />
+                        <span><b>{p.name}</b><small><Emphasis text={p.desc} /></small></span>
+                      </>
+                    );
+                    // Sans étude publique (Etam), la preuve n'est pas un lien : pas de flèche, pas de survol.
                     return p.url
                       ? <a key={p.name + p.desc} className="d-proof" href={p.url}>{body}<ArrowForwardRounded className="d-proof-arrow" aria-hidden="true" /></a>
                       : <div key={p.name + p.desc} className="d-proof is-static">{body}</div>;
@@ -234,45 +243,38 @@ function Expertises() {
             </Card>
           ))}
         </Grid>
-        {/* Méthodologie IA (demande du 2026-11-29) : comment Thomas travaille avec l'IA, en 4 étapes, avec ses preuves */}
+        {/* Méthodologie IA : 4 étapes en une bande, puis le témoignage qui la prouve, avec son autrice */}
         <div className="d-method">
           <div className="d-method-head">
-            <Heading level={3}>Méthodologie IA</Heading>
+            <Heading level={3} className="d-skill-title">Méthodologie IA</Heading>
             <p>L'IA accélère, le designer garde la main.</p>
           </div>
           <ol className="d-method-steps">
             {AI_METHOD.map((m, i) => (
               <li key={m.title}>
-                <span className="d-method-num">{String(i + 1).padStart(2, '0')}</span>
-                <b>{m.title}</b>
+                <b><span className="d-method-num">{String(i + 1).padStart(2, '0')}</span>{m.title}</b>
                 <p>{m.text}</p>
               </li>
             ))}
           </ol>
-          <div className="d-method-proofs">
-            {AI_METHOD_PROOFS.map(p => (
-              <a key={p.name} className="d-proof" href={p.url}>
-                <img src={p.logo} alt="" />
-                <span><b>{p.name}</b><small>{p.desc}</small></span>
-                <ArrowForwardRounded className="d-proof-arrow" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
+          <a className="d-method-quote" href={AI_METHOD_PROOF.url}>
+            <img src={AI_METHOD_PROOF.avatar} alt="" />
+            <span>
+              <q>{AI_METHOD_PROOF.quote}</q>
+              <small>{AI_METHOD_PROOF.author}, {AI_METHOD_PROOF.role}</small>
+            </span>
+            <ArrowForwardRounded className="d-proof-arrow" aria-hidden="true" />
+          </a>
         </div>
         <dl className="d-exp-lines">
-          <div>
-            <dt>Outils</dt>
-            <dd className="d-tool-groups">
-              {TOOL_GROUPS.map(g => (
-                <div key={g.cat} className="d-tool-group">
-                  <span className="d-tool-cat">{g.label}</span>
-                  <span className="d-tools">
-                    {TOOLS.filter(t => t.cat === g.cat).map(t => <span key={t.name}>{t.logo && <img className="ax-tool-logo" src={t.logo} alt="" />}{t.name}</span>)}
-                  </span>
-                </div>
-              ))}
-            </dd>
-          </div>
+          {TOOL_GROUPS.map(g => (
+            <div key={g.cat}>
+              <dt>{g.label}</dt>
+              <dd className="d-tools">
+                {TOOLS.filter(t => t.cat === g.cat).map(t => <span key={t.name}>{t.logo && <img className="ax-tool-logo" src={t.logo} alt="" />}{t.name}</span>)}
+              </dd>
+            </div>
+          ))}
           <div>
             <dt>Langues</dt>
             <dd className="d-langs">
@@ -281,6 +283,11 @@ function Expertises() {
             </dd>
           </div>
         </dl>
+        {/* Fin de section : transformer l'intérêt en prise de contact */}
+        <div className="d-exp-cta">
+          <p>Un design system à structurer, ou l'IA à intégrer dans votre équipe design ?</p>
+          <Button label="Parlons-en" variant="primary" href="#contact" onClick={() => trackEvent.contactClick('expertises')} />
+        </div>
       </VStack>
     </section>
   );

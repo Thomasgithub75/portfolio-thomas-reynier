@@ -66,50 +66,54 @@ export const MATCHING_STEPS = [
 const PEPYTE = { logo: '/images/logo-pepyte.svg', name: 'Pepyte', url: '/case/pepyte' };
 const WEBORAMA = { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '/case/weborama' };
 // Etam : pas d'étude publique, donc aucun lien. Uniquement les faits du CV public.
-const ETAM = { logo: '/images/logo-etam-square.svg', name: 'Etam' };
+// framed : logo carré sombre, entouré d'un liseré en mode sombre pour ne pas se fondre dans la carte
+const ETAM = { logo: '/images/logo-etam-square.svg', name: 'Etam', framed: true };
 
 // Preuves des 4 expertises (réécrites le 2026-12-24 selon les règles de rédaction de Thomas) :
 // une phrase courte, le résultat quand il existe, uniquement des faits des études liées ou du CV public.
+// **texte** = chiffre ou résultat mis en gras. url avec #ancre = la partie de l'étude qui le prouve.
 export const SKILL_PROJECTS = {
   'UX Research': [
-    { ...PEPYTE, desc: '10 entretiens et des ateliers : 15 recruteurs impliqués' },
-    { ...WEBORAMA, desc: 'Benchmark et analyse des prototypes : 100\u00a0% des propositions acceptées' },
+    { ...PEPYTE, url: '/case/pepyte#recherche', desc: '**10\u00a0entretiens** et des ateliers : **15\u00a0recruteurs** impliqués' },
+    { ...WEBORAMA, url: '/case/weborama#ux-design', desc: 'Benchmark et analyse des prototypes : **100\u00a0%** des propositions acceptées' },
   ],
   'Product Design': [
-    { ...ETAM, desc: 'Co-conception des maquettes du nouveau site des 3 marques' },
-    { ...PEPYTE, desc: 'Les nouvelles fonctionnalités, des formulaires au matching, testées avec les recruteurs' },
-    { ...WEBORAMA, desc: 'Une nouvelle application SaaS, avec 3 écrans en moins sans perte de fonction' },
+    { ...ETAM, desc: 'Co-conception des maquettes du nouveau site des **3\u00a0marques**' },
+    { ...PEPYTE, url: '/case/pepyte#formulaires', desc: 'Les nouvelles fonctionnalités, des formulaires au matching, testées avec les recruteurs' },
+    { ...WEBORAMA, url: '/case/weborama#ux-design', desc: 'Une nouvelle application SaaS, avec **3\u00a0écrans\u00a0en\u00a0moins** sans perte de fonction' },
   ],
   'Design System': [
-    { ...ETAM, desc: 'Un design system commun aux 3 marques, et sa gouvernance' },
-    { ...WEBORAMA, desc: "Un design system commun à 4 applications SaaS, puis un second, connecté à l'IA, pour un nouveau produit" },
-    { ...PEPYTE, desc: 'Création du design system, en Atomic Design' },
+    { ...ETAM, desc: 'Un design system commun aux **3\u00a0marques**, et sa gouvernance' },
+    { ...WEBORAMA, url: '/case/weborama#design-system-unifie', desc: "Un design system commun à **4\u00a0applications\u00a0SaaS**, puis un second, connecté à l'IA, pour un nouveau produit" },
+    { ...PEPYTE, desc: 'Création du design system, en Atomic Design', url: '/case/pepyte' },
   ],
   'IA & automatisation': [
-    { ...ETAM, desc: "Un process IA de 20+ skills et une plateforme IA pour l'équipe design" },
-    { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready : 100\u00a0% des prototypes générés conformes au design system' },
-    { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Un matching IA qui relie une offre à mes preuves, codé avec Claude Code' },
+    { ...ETAM, desc: "Un process IA de **20+\u00a0skills** et une plateforme IA pour l'équipe design" },
+    { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready : **100\u00a0%** des prototypes générés conformes au design system' },
+    { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', framed: true, url: '/fonctionnalite-ia', desc: 'Un matching IA qui relie une offre à mes preuves, codé avec Claude Code' },
   ],
 };
 
-// Méthodologie IA (2026-11-29, simplifiée le 2026-12-22) : les 4 étapes que Thomas applique au quotidien. Rien d'inventé : pas de chiffre ici.
 export const AI_METHOD = [
   { title: 'Cadrer', text: "J'écris l'objectif et les contraintes avant de solliciter l'IA." },
   { title: 'Documenter', text: "L'IA lit le design system et ses règles, au lieu de deviner." },
   { title: 'Proposer à côté', text: "L'IA travaille sur des copies : rien ne change sans ma validation." },
   { title: 'Vérifier', text: "Je contrôle chaque résultat, et je dis ce qui n'a pas été vérifié." },
 ];
-export const AI_METHOD_PROOFS = [
-  { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '#recommandations', desc: "«\u00a0Faire de l'IA un véritable allié stratégique\u00a0» · témoignage, Lead Product Designer" },
-];
+// Preuve de la méthode : le témoignage de Weborama, avec son autrice (lien vers la section Recommandations)
+export const AI_METHOD_PROOF = {
+  avatar: '/images/avatar-donia.png', url: '#recommandations',
+  quote: "«\u00a0Faire de l'IA un véritable allié stratégique\u00a0»",
+  author: 'Donia Ben Ghorbal', role: 'Lead Product Designer · Weborama',
+};
 
 export const CORE_SKILLS = ['UX Research', 'Product Design', 'Design System', 'IA & automatisation'];
 
 // Outils affichés par usage, dans cet ordre
 export const TOOL_GROUPS = [
-  { cat: 'design', label: 'Design' },
-  { cat: 'dev', label: 'Code et IA' },
-  { cat: 'pm', label: 'Gestion de projet' },
+  { cat: 'design', label: 'Outils design' },
+  { cat: 'dev', label: 'Outils code et IA' },
+  { cat: 'pm', label: 'Outils de gestion' },
 ];
 
 // Logos : icônes officielles des outils (favicons), rangées dans public/images/tools/
