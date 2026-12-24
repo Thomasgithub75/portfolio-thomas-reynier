@@ -19,7 +19,7 @@ export default function CasePepyte() {
         tags={['UX Research','Entretiens','Questionnaires','Prototypage','UX/UI Design','Matching']}
         logo="/images/logo-pepyte.svg"
         headline="12 critères de matching définis avec 15 recruteurs, de la recherche à l'interface"
-        cover="/images/pepyte-screen-3.jpg"
+        cover="/images/pepyte-screen-3.webp"
         coverAlt="Fonctionnalité de matching de Pepyte"
         title="Pepyte"
         readingTime="~4 min"
@@ -47,9 +47,9 @@ export default function CasePepyte() {
         <div className="illustrations-section">
           <p className="illustrations-label">Maquettes finales</p>
           <div className="illustrations-grid">
-            <IllustrationItem src="/images/pepyte-screen-1.jpg" caption="Nouveau formulaire candidat"/>
-            <IllustrationItem src="/images/pepyte-screen-2.jpg" caption="Nouveau menu de personnalisation"/>
-            <IllustrationItem src="/images/pepyte-screen-3.jpg" caption="Nouvelle fonctionnalité de matching"/>
+            <IllustrationItem src="/images/pepyte-screen-1.webp" caption="Nouveau formulaire candidat"/>
+            <IllustrationItem src="/images/pepyte-screen-2.webp" caption="Nouveau menu de personnalisation"/>
+            <IllustrationItem src="/images/pepyte-screen-3.webp" caption="Nouvelle fonctionnalité de matching"/>
           </div>
         </div>
 
@@ -72,8 +72,8 @@ export default function CasePepyte() {
               <li>10 champs prioritaires retenus, sur la base des réponses, pas d'hypothèses internes</li>
             </ul>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
-              <IllustrationItem src="/images/pepyte-audit-1.jpg" caption="Analyse de l'existant"/>
-              <IllustrationItem src="/images/pepyte-recherche-1.jpg" caption="Entretien individuel" bg="#111"/>
+              <IllustrationItem src="/images/pepyte-audit-1.webp" caption="Analyse de l'existant"/>
+              <IllustrationItem src="/images/pepyte-recherche-1.webp" caption="Entretien individuel" bg="#111"/>
             </div>
           </div>
         </div>
@@ -90,8 +90,8 @@ export default function CasePepyte() {
               <li><strong>Un menu de personnalisation</strong> : chaque recruteur affiche les champs utiles à son process</li>
             </ul>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
-              <IllustrationItem src="/images/pepyte-formulaire-1.jpg" caption="Nouveau formulaire candidat"/>
-              <IllustrationItem src="/images/pepyte-formulaire-2.jpg" caption="Menu de personnalisation"/>
+              <IllustrationItem src="/images/pepyte-formulaire-1.webp" caption="Nouveau formulaire candidat"/>
+              <IllustrationItem src="/images/pepyte-formulaire-2.webp" caption="Menu de personnalisation"/>
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function CasePepyte() {
               <li>Un seuil minimal de correspondance, défini avec les équipes</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
-              <IllustrationItem src="/images/pepyte-atelier-1.jpg" caption="Atelier d'identification et de hiérarchisation des critères" noZoom/>
+              <IllustrationItem src="/images/pepyte-atelier-1.webp" caption="Atelier d'identification et de hiérarchisation des critères" noZoom/>
             </div>
           </div>
         </div>
@@ -124,13 +124,13 @@ export default function CasePepyte() {
               <li><strong>Une liste plus lisible</strong> : critères non remplis grisés et placés en fin de liste</li>
             </ul>
             <div className="illustrations-grid" style={{marginTop:24}}>
-              <IllustrationItem src="/images/pepyte-matching-1.jpg" caption="1. Sélection de l'offre"/>
-              <IllustrationItem src="/images/pepyte-matching-2.jpg" caption="2. Résultats triés par score"/>
-              <IllustrationItem src="/images/pepyte-matching-3.jpg" caption="3. Profil du candidat"/>
+              <IllustrationItem src="/images/pepyte-matching-1.webp" caption="1. Sélection de l'offre"/>
+              <IllustrationItem src="/images/pepyte-matching-2.webp" caption="2. Résultats triés par score"/>
+              <IllustrationItem src="/images/pepyte-matching-3.webp" caption="3. Profil du candidat"/>
             </div>
             <div className="illustrations-grid-2" style={{marginTop:16}}>
-              <IllustrationItem src="/images/pepyte-avant.jpg" caption="Avant les tests"/>
-              <IllustrationItem src="/images/pepyte-apres.jpg" caption="Après les tests"/>
+              <IllustrationItem src="/images/pepyte-avant.webp" caption="Avant les tests"/>
+              <IllustrationItem src="/images/pepyte-apres.webp" caption="Après les tests"/>
             </div>
           </div>
         </div>

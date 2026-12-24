@@ -116,13 +116,14 @@ function Lightbox({ src, alt, from, onClose }) {
 export function Img({ src, alt, noZoom }) {
   const [from, setFrom] = useState(null);
   const close = useCallback(() => setFrom(null), []);
-  if (noZoom) return <img src={src} alt={alt || ''} style={{ width: '100%', display: 'block' }}/>;
+  // Images des études : chargées à l'approche (loading lazy), décodées sans bloquer la page
+  if (noZoom) return <img src={src} alt={alt || ''} loading="lazy" decoding="async" style={{ width: '100%', display: 'block' }}/>;
   // Un vrai bouton autour de l'image : utilisable au clavier et annoncé « Agrandir » (audit axe du 2026-11-29)
   return (
     <>
       <button type="button" className="img-zoom" aria-label={`Agrandir${alt ? ' : ' + alt : " l'image"}`}
         onClick={e => setFrom(e.currentTarget.getBoundingClientRect())}>
-        <img src={src} alt=""/>
+        <img src={src} alt="" loading="lazy" decoding="async"/>
       </button>
       {from && <Lightbox src={src} alt={alt} from={from} onClose={close}/>}
     </>

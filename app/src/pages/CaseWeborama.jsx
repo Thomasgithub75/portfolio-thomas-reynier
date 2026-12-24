@@ -21,7 +21,7 @@ export default function CaseWeborama() {
         tags={['Design System','Atomic Design','Variables & Tokens','Figma Make','AI Ready','UX Design']}
         logo="/images/logo-weborama.svg"
         headline="−80 % de composants : un Design System commun pour 4 applications SaaS"
-        cover="/images/weborama-final-1.jpg"
+        cover="/images/weborama-final-1.webp"
         coverAlt="Design System unifié de Weborama"
         title="Weborama"
         readingTime="~4 min"
@@ -49,9 +49,9 @@ export default function CaseWeborama() {
         <div className="illustrations-section">
           <p className="illustrations-label">Livrables</p>
           <div className="illustrations-grid">
-            <IllustrationItem src="/images/weborama-final-1.jpg" caption="Design System unifié — 4 applications SaaS"/>
-            <IllustrationItem src="/images/weborama-final-3.jpg" caption="Template créé dans le Design System"/>
-            <IllustrationItem src="/images/weborama-final-2.jpg" caption="Génération d'audience par IA"/>
+            <IllustrationItem src="/images/weborama-final-1.webp" caption="Design System unifié — 4 applications SaaS"/>
+            <IllustrationItem src="/images/weborama-final-3.webp" caption="Template créé dans le Design System"/>
+            <IllustrationItem src="/images/weborama-final-2.webp" caption="Génération d'audience par IA"/>
           </div>
         </div>
 
@@ -77,7 +77,7 @@ export default function CaseWeborama() {
               <li>−80 % de composants après rationalisation</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
-              <IllustrationItem src="/images/weborama-audit-1.jpg" caption="Atelier de co-construction — unification des composants Badge et Tag"/>
+              <IllustrationItem src="/images/weborama-audit-1.webp" caption="Atelier de co-construction — unification des composants Badge et Tag"/>
             </div>
           </div>
         </div>
@@ -95,8 +95,8 @@ export default function CaseWeborama() {
             </ul>
             <p style={{marginTop:16}}><strong>Exemple</strong> : un parcours pour exporter des données vers des destinations externes (S3, Yandex…), conçu en 2 étapes avec les templates du DS, sans brique à recréer.</p>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
-              <IllustrationItem src="/images/weborama-ds-avant.jpg" caption="Bibliothèque de composants — avant"/>
-              <IllustrationItem src="/images/weborama-ds-unifie-1.jpg" caption="Design System unifié — après"/>
+              <IllustrationItem src="/images/weborama-ds-avant.webp" caption="Bibliothèque de composants — avant"/>
+              <IllustrationItem src="/images/weborama-ds-unifie-1.webp" caption="Design System unifié — après"/>
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function CaseWeborama() {
               <li>3 écrans supprimés, sans perte de fonctionnalité</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
-              <IllustrationItem src="/images/weborama-ux-1.jpg" caption="Analyse des parcours et des frictions"/>
+              <IllustrationItem src="/images/weborama-ux-1.webp" caption="Analyse des parcours et des frictions"/>
             </div>
           </div>
         </div>
@@ -130,8 +130,8 @@ export default function CaseWeborama() {
             </ul>
             <p style={{marginTop:16}}><strong>Exemple</strong> : la génération d'audience à partir d'un brief en langage naturel. L'IA produit une persona, estime le volume et écrit les règles de segmentation, sans outil tiers.</p>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
-              <IllustrationItem src="/images/weborama-ideation-2.jpg" caption="Génération d'audience par IA — saisie du brief" noZoom/>
-              <IllustrationItem src="/images/weborama-ideation-3.jpg" caption="Résultat de la génération d'audience" noZoom/>
+              <IllustrationItem src="/images/weborama-ideation-2.webp" caption="Génération d'audience par IA — saisie du brief" noZoom/>
+              <IllustrationItem src="/images/weborama-ideation-3.webp" caption="Résultat de la génération d'audience" noZoom/>
             </div>
           </div>
         </div>
