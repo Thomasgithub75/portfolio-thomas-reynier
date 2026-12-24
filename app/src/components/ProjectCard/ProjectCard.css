@@ -23,5 +23,13 @@
 
 /* Date ou durée : toujours sur une ligne (« En cours » se coupait sur petit mobile) */
 .ax-card-date{white-space:nowrap;flex:none}
-/* Ligne logo + rôle + date : la date passe à la ligne s'il manque de place */
-.ax-card-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px}
+/* Légende : logo, entreprise · rôle */
+.ax-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ax-card-company{font-size:14px;color:var(--color-text-secondary)}
+.ax-card-company b{font-weight:600;color:var(--color-text-primary)}
+.ax-project-body{display:flex;flex-direction:column;gap:12px;padding:20px 20px 22px;flex:1}
+/* Le résultat en titre */
+.ax-project-title{font-size:22px!important;line-height:1.25!important;letter-spacing:-.01em;text-wrap:balance}
+@media (max-width:560px){.ax-project-title{font-size:20px!important}}
+/* Pied de carte : lien à gauche, dates à droite (passent à la ligne s'il manque de place) */
+.ax-project-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:auto;padding-top:4px}

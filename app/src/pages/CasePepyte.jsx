@@ -1,4 +1,5 @@
 import CaseLayout, { CaseHeader, IllustrationItem, Quote, CaseCta, OtherProjects } from '../layouts/CaseLayout';
+import { PROJECTS } from '../data/home';
 
 // Version courte (2026-12-22) : 4 parties.
 const TOC = [
@@ -162,9 +163,7 @@ export default function CasePepyte() {
       </div>
 
       <CaseCta/>
-      <OtherProjects projects={[
-        { href:'/case/weborama', thumb:'/images/thumb-weborama.webp', logo:'/images/logo-weborama.svg', role:'Design System Manager', roleClass:'role-weborama', duration:'17 mois', name:'Weborama', desc:"4 applications SaaS, un seul design system : 80 % de composants en moins et des prototypes IA conformes.", tags:['Design System','Figma Make','AI Ready'] },
-      ]}/>
+      <OtherProjects projects={PROJECTS.filter(p => p.name === 'Weborama')} />
     </CaseLayout>
   );
 }

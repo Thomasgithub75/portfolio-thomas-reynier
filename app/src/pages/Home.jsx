@@ -1,5 +1,6 @@
 import { useContext, useEffect } from 'react';
 import { Button } from '@astryxdesign/core/Button';
+import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '@astryxdesign/core/Card';
 import { Section } from '@astryxdesign/core/Section';
 import { Grid } from '@astryxdesign/core/Grid';
@@ -164,16 +165,31 @@ function SectionTitle({ eyebrow, title, intro }) {
 }
 
 function Projects() {
+  // Audit du 2026-12-24 : les 2 études en grandes cartes (le premier clic mène à une étude),
+  // puis la mission Etam en bandeau, qui invite à prendre contact au lieu d'être une impasse.
+  // L'étude sous code n'est pas sur l'accueil : elle reste accessible par son lien /case/pepyte-signature.
+  const e = UPCOMING_PROJECT;
   return (
     <section id="projets" className="ax-container ax-section">
       <VStack gap={6}>
         <SectionTitle eyebrow="Études de cas" title="Mes derniers projets" />
-        {/* Les études publiques, du plus récent au plus ancien, sur une ligne (autant de colonnes que d'études, 3 au plus).
-            L'étude sous code n'est plus sur l'accueil (demande du 2026-11-29) : elle reste accessible par son lien /case/pepyte-signature. */}
-        <Grid columns={{ minWidth: 240, max: Math.min(3, PROJECTS.length + 1) }} gap={4}>
-          <ProjectCard project={UPCOMING_PROJECT} soon />
+        <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
           {PROJECTS.map(p => <ProjectCard key={p.name} project={p} />)}
         </Grid>
+        <div className="d-upcoming">
+          <img className="d-upcoming-logo ax-logo-invert" src={e.logo} alt="" />
+          <div className="d-upcoming-text">
+            <p className="d-upcoming-meta">
+              <Badge label="En cours" variant="neutral" />
+              <span><b>{e.name}</b> · {e.role} · {e.date}</span>
+            </p>
+            <p className="d-upcoming-desc">{e.desc}</p>
+          </div>
+          <div className="d-upcoming-cta">
+            <p>{e.note}</p>
+            <Button label="Me contacter" variant="secondary" href="#contact" onClick={() => trackEvent.contactClick('projects_etam')} />
+          </div>
+        </div>
       </VStack>
     </section>
   );
