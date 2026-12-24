@@ -313,7 +313,7 @@ export function CaseCta() {
           Disponible pour des missions freelance, des opportunités CDI<br />ou des collaborations ponctuelles à Paris.
         </Text>
         <HStack gap={2} wrap="wrap" hAlign="center">
-          <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} target="_blank" icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('case_cta')} />
+          <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('case_cta')} />
           <Button label="Mon profil LinkedIn" variant="secondary" size="lg" href={CONTACT.linkedin} target="_blank" icon={<LinkedIn sx={{ fontSize: 16 }} />} onClick={() => trackEvent.linkedinClick('case_cta')} />
         </HStack>
       </VStack>

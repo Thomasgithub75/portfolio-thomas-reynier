@@ -82,7 +82,7 @@ export default function SiteSpotlight({ children }) {
     ].filter(it => it && matches(it.label, q));
     const tools = [{ id: 'match', label: "Matcher une offre d'emploi", icon: icon(InsightsOutlined), run: () => go('/fonctionnalite-ia') }].filter(it => matches(it.label, q));
     const contact = [
-      { id: 'mail', label: 'Me contacter par e-mail', icon: icon(MailOutlined), hint: 'Écrire', run: () => window.open(CONTACT.mailto, '_blank', 'noopener') },
+      { id: 'mail', label: 'Me contacter par e-mail', icon: icon(MailOutlined), hint: 'Écrire', run: () => { window.location.href = CONTACT.mailto; } },
       { id: 'copy', label: "Copier l'adresse e-mail", icon: icon(ContentCopyOutlined), hint: 'Copier', run: () => copyText(CONTACT.email, 'Adresse copiée') },
       { id: 'li', label: 'LinkedIn', icon: icon(LinkedIn), run: () => window.open(CONTACT.linkedin, '_blank', 'noopener') },
       { id: 'cv', label: 'Mon CV (PDF)', icon: icon(FileDownloadOutlined), run: () => window.open(CONTACT.cv, '_blank', 'noopener') },

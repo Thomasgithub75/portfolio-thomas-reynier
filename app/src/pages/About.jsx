@@ -54,7 +54,7 @@ export default function About() {
               et des outils IA qui aident les équipes à mieux travailler.
             </p>
             <HStack gap={2} wrap="wrap">
-              <Button label="Me contacter" variant="primary" href={CONTACT.mailto} target="_blank" icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('about')} />
+              <Button label="Me contacter" variant="primary" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('about')} />
               <Button label="Mon CV (PDF)" variant="secondary" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.cvDownload?.()} />
             </HStack>
           </VStack>

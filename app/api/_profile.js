@@ -23,6 +23,7 @@ Chantier 1 · Le Design System « Commun » pour le replateforming des 3 marques
 - Co-construction avec les marques, les designers et les PM ; travail étroit avec les développeurs pour l'intégration
 - DAT (recette design : conformité entre les maquettes et la pré-production)
 - Gouvernance : validation des maquettes, contribution, journal du DS publié chaque vendredi
+- Product design : participation à la création des maquettes du nouveau site (replateforming)
 - Nouvelles features et parcours améliorés à partir des A/B tests, par exemple la sélection des tailles
 
 Chantier 2 · Un design system lisible par l'IA

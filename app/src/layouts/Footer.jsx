@@ -17,7 +17,7 @@ export default function Footer() {
       <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
         <Text type="supporting">© 2026 Thomas Reynier · Product Designer · Paris</Text>
         <HStack gap={1}>
-          <IconButton label="Email" tooltip={CONTACT.email} icon={<MailOutlined sx={{ fontSize: 18 }} />} variant="ghost" onClick={() => open(CONTACT.mailto, () => trackEvent.contactClick('footer'))} />
+          <IconButton label="Email" tooltip={CONTACT.email} icon={<MailOutlined sx={{ fontSize: 18 }} />} variant="ghost" onClick={() => { trackEvent.contactClick('footer'); window.location.href = CONTACT.mailto; }} />
           <IconButton label="LinkedIn" tooltip="Voir mon profil LinkedIn" icon={<LinkedIn sx={{ fontSize: 18 }} />} variant="ghost" onClick={() => open(CONTACT.linkedin, () => trackEvent.linkedinClick('footer'))} />
           <IconButton label="Télécharger mon CV (PDF)" tooltip="Télécharger mon CV (PDF)" icon={<FileDownloadOutlined sx={{ fontSize: 18 }} />} variant="ghost" onClick={() => open(CONTACT.cv, trackEvent.cvDownload)} />
         </HStack>

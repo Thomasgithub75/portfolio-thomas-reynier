@@ -23,6 +23,8 @@
 .d-bar .d-bar-link{gap:4px}
 .d-bar .d-bar-cta{background:#fff;color:#0A0A0A;font-weight:600}
 .d-bar .d-bar-cta:hover{background:#fff;color:#0A0A0A;opacity:.9}
+/* Actif (section contact) : le texte reste noir sur le fond blanc */
+.d-bar .d-bar-cta.is-active{color:#0A0A0A}
 @media (max-width:480px){
   .d-top{padding:0 1.25rem}
   .d-bar{bottom:14px;width:calc(100% - 24px);justify-content:space-between}
