@@ -72,7 +72,7 @@ export default function CasePortfolio() {
               <li>Connaissance cumulée et persistante — chaque session repart de l'état exact, chaque décision est traçable</li>
               <li>Réutilisable immédiatement — la feature LM fonctionne parce que le profil existait déjà dans le CLAUDE.md</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/portfolio-brief.png" caption="CLAUDE.md — profil structuré, tone of voice, expériences, résultats · versionné sur GitHub · source de vérité du projet"/>
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function CasePortfolio() {
               <li>4 composants custom — tous les états couverts, documentés, transmissibles à l'IA</li>
               <li>Page /design-system publique — la rigueur du système est vérifiable directement</li>
             </ul>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/portfolio-ds-tokens.png" caption="Palette sémantique — PRIMARY + GRAY scales · chaque couleur a un rôle défini"/>
               <IllustrationItem src="/images/portfolio-ds-components.png" caption="Button component — 3 variantes × 2 tailles × états complets"/>
             </div>
@@ -158,7 +158,7 @@ export default function CasePortfolio() {
               <li>Contexte complémentaire — optionnel, non bloquant, pour les informations candidature-spécifiques</li>
               <li>Export PDF — output directement utilisable, sans étape de reformatage</li>
             </ul>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/portfolio-iteration-1.png" caption="Idéation — chaque décision ancrée dans le besoin, pas dans une inspiration board"/>
               <IllustrationItem src="/images/portfolio-iteration-2.png" caption="Décisions documentées — chaque choix a une raison, traçable dans l'historique"/>
             </div>
@@ -182,7 +182,7 @@ export default function CasePortfolio() {
               <li>Design System appliqué — tokens du portfolio réutilisés sans décision à reprendre</li>
               <li>Output immédiatement utilisable — lettre + KPI block + PDF, sans reformatage</li>
             </ul>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/portfolio-lm-form.png" caption="Form — 4 champs, chacun une décision · le profil remplit le reste"/>
               <IllustrationItem src="/images/portfolio-lm-1.png" caption="Lettre générée — profil croisé avec l'offre · bloc KPI formaté · export PDF A4"/>
             </div>
@@ -208,7 +208,7 @@ export default function CasePortfolio() {
               <li>Streaming SSE — génération temps réel, expérience utilisateur sans latence perçue</li>
               <li>155 commits — chaque décision est traçable dans l'historique Git</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/portfolio-dev-1.png" caption="Build — décisions d'architecture pilotées par les mêmes critères que le design : clarté, robustesse, maintenabilité"/>
             </div>
           </div>

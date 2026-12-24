@@ -66,7 +66,7 @@ export default function CaseNectar() {
               <li>1 journée de travail économisée par entretien grâce à la retranscription automatique</li>
               <li>Comptes rendus générés automatiquement après chaque session</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/nectar-recherche-1.jpg" caption="Compte rendu automatique dans Notion"/>
             </div>
           </div>
@@ -84,8 +84,8 @@ export default function CaseNectar() {
               <li>Scoring transparent — calcul basé sur la fréquence clients, 100% automatique</li>
               <li>15 edge cases documentés — abandon, échec IA, formulaire incomplet…</li>
             </ul>
-            <p style={{marginTop:20}}>Architecture produit : <strong>input → insight brut (IA + rules) → normalisation + détection similarité → output PM → backlog priorisé.</strong></p>
-            <div className="steps" style={{marginTop:24}}>
+            <p>Architecture produit : <strong>input → insight brut (IA + rules) → normalisation + détection similarité → output PM → backlog priorisé.</strong></p>
+            <div className="steps">
               <Step icon={<img src="/images/icon-claude.svg" alt="Claude"/>} stepNum="ÉTAPE 01" title="Cadrer le parcours utilisateur" body="Parcours utilisateur, choix des inputs/outputs et prompt IA générés par Claude à partir des comptes rendus d'entretien."/>
               <Step icon={<img src="/images/icon-claude.svg" alt="Claude"/>} stepNum="ÉTAPE 02" title="Définir les règles de calculs" body="Formule de scoring, contraintes techniques et règles de matching définies et documentées avec l'aide de Claude."/>
               <Step icon={<img src="/images/icon-notion.svg" alt="Notion"/>} stepNum="ÉTAPE 03" title="Préparer l'idéation" body="Zoning des composants, edge cases et compte rendu générés automatiquement pour alimenter la phase d'idéation." isLast/>
@@ -108,7 +108,7 @@ export default function CaseNectar() {
               <li>7 patterns UX sélectionnés et documentés avec points forts et pertinence</li>
               <li>1 compte rendu structuré dans Notion, prêt pour la phase d'idéation</li>
             </ul>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/nectar-benchmark-1.jpg" caption="Patterns sélectionnés dans Mobbin"/>
               <IllustrationItem src="/images/nectar-benchmark-2.jpg" caption="Compte rendu benchmark dans Notion"/>
             </div>
@@ -126,15 +126,15 @@ export default function CaseNectar() {
               <li>IA suggestive, jamais décisive — suggestions de titre proposées, l'utilisateur confirme ou modifie (pattern Linear)</li>
               <li>15 edge cases identifiés et documentés</li>
             </ul>
-            <div className="steps" style={{marginTop:24}}>
+            <div className="steps">
               <Step icon={<img src="/images/icon-claude.svg" alt="Claude"/>} stepNum="ÉTAPE 01" title="Contexte" body="Décisions UX issues des étapes précédentes compilées dans un document structuré."/>
               <Step icon={<img src="/images/icon-claude.svg" alt="Claude"/>} stepNum="ÉTAPE 02" title="Prompt généré par Claude" body="Prompt v1 intégrant le flow, l'anatomie des écrans, les contraintes de style et les edge cases."/>
               <Step icon={<img src="/images/icon-figma-make.svg" alt="Figma Make"/>} stepNum="ÉTAPE 03" title="Écrans générés dans Figma Make" body="Premières pistes produites en quelques minutes." isLast/>
             </div>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/nectar-ideation-1.jpg" caption="Résultat — spécifications UX et prompt dans Figma Make"/>
             </div>
-            <div className="illustrations-grid-2" style={{marginTop:16}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/nectar-screen-2.jpg" caption="Saisie d'un insight"/>
               <IllustrationItem src="/images/nectar-screen-3.jpg" caption="Vue backlog priorisé"/>
             </div>
@@ -152,8 +152,8 @@ export default function CaseNectar() {
               <li>13 composants déclinés en 45 variants, avec états et tokens associés</li>
               <li>Documentation auto-générée dans Notion via workflow Claude + Figma MCP</li>
             </ul>
-            <p style={{marginTop:16}}><strong>Limite identifiée :</strong> certains variants nécessitent encore une intervention manuelle pour les cas les plus complexes.</p>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <p><strong>Limite identifiée :</strong> certains variants nécessitent encore une intervention manuelle pour les cas les plus complexes.</p>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/nectar-ds-1.jpg" caption="Composants & variants dans Figma"/>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function CaseNectar() {
               <li>1 endpoint IA — structuration + détection de similarité</li>
               <li>Process documenté et réplicable — claude.md</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/nectar-dev-1.jpg" caption="Déployé sur Vercel depuis VS Code avec Claude Code"/>
             </div>
           </div>

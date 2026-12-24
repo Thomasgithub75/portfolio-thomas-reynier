@@ -1,8 +1,8 @@
 /* Page Design System */
-.ds-header{padding:120px 0 40px;background:linear-gradient(145deg,var(--color-background-muted) 0%,var(--color-background-body) 55%);border-bottom:1px solid var(--color-border)}
-.ds-body{padding-bottom:40px}
-.ds-section{padding-block:56px;border-bottom:1px solid var(--color-border);scroll-margin-top:80px}
-.ds-usage{display:flex;flex-direction:column;gap:6px;padding-left:18px;margin:0}
+.ds-header{padding:var(--spacing-30) 0 var(--spacing-10);background:linear-gradient(145deg,var(--color-background-muted) 0%,var(--color-background-body) 55%);border-bottom:1px solid var(--color-border)}
+.ds-body{padding-bottom:var(--spacing-10)}
+.ds-section{padding-block:var(--spacing-14);border-bottom:1px solid var(--color-border);scroll-margin-top:80px}
+.ds-usage{display:flex;flex-direction:column;gap:var(--spacing-1-5);padding-left:var(--spacing-4);margin:0}
 .ds-usage li{list-style:disc;color:var(--color-text-secondary)}
 .ds-swatch{border:1px solid var(--color-border);border-radius:var(--radius-container);overflow:hidden;background:var(--color-background-surface)}
 .ds-swatch-color{display:block;height:64px;border-bottom:1px solid var(--color-border)}
@@ -10,3 +10,9 @@
 .ds-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border:1px solid var(--color-border);border-radius:var(--radius-element);color:var(--color-text-primary);transition:border-color .15s,background .15s}
 .ds-icon:hover,.ds-icon:focus-visible{border-color:var(--color-accent);background:var(--color-accent-muted);outline:none}
 .ds-pill{position:static}
+.ds-streaming-demo{font-size:var(--text-3xl);font-weight:600;color:var(--color-text-accent)}
+.ds-scale-name{display:inline-block;width:180px;flex:none}
+.ds-text-sample{font-family:var(--font-family-body);color:var(--color-text-primary);line-height:1.2}
+.ds-spacing-bar{display:block;height:var(--spacing-3);background:var(--color-brand);border-radius:2px}
+.ds-shadow{display:block;height:80px;border-radius:var(--radius-container);background:var(--color-background-card);border:1px solid var(--color-border)}
+.ds-shadow.is-glass{background:var(--color-glass);border-color:var(--color-glass-border)}

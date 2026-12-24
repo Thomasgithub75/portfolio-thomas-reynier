@@ -51,7 +51,7 @@ export default function AskSelection({ onAsk }) {
     askRef.current?.(`Peux-tu m'en dire plus sur ce passage : « ${quote} » ?`);
   };
   return (
-    <button type="button" className="d-ask-sel" style={{ top, left }}
+    <button type="button" className="d-ask-sel" data-ds="AskSelection" style={{ top, left }}
       onMouseDown={e => e.preventDefault()} onClick={ask}>
       <AutoAwesomeOutlined sx={{ fontSize: 16 }} />
       Demander à Thomas

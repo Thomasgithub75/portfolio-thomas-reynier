@@ -139,7 +139,7 @@ export default function Spotlight({ open, onClose, groups, placeholder, inlineAs
 
   return (
     <div className="spot" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) close(); }}>
-      <div className="spot-panel" role="dialog" aria-modal="true" aria-label="Rechercher ou poser une question">
+      <div className="spot-panel" data-ds="Spotlight" role="dialog" aria-modal="true" aria-label="Rechercher ou poser une question">
         {!answering && !failure && !typing && (
           <div className="spot-hero">
             <Logo size={40} className="spot-logo" />

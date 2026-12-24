@@ -5,149 +5,209 @@ import { useInspecting, setInspecting } from '../../hooks/useInspector';
 import './Inspector.css';
 
 // ── Mode inspection ───────────────────────────────────────────────────────────
-// Survol d'un élément → nom du composant, dimensions, padding, typo et couleurs,
-// avec le nom du token du design system (comme le Dev Mode de Figma).
-// Les composants React portent un attribut data-ds ; les blocs de mise en page
-// sont nommés via CLASS_NAMES.
+// Survol d'un élément → nom du composant, dimensions, typo, couleurs, rayon, ombre, padding et gap,
+// chaque valeur avec son token (comme le Dev Mode de Figma). Une valeur sans token est signalée.
+// Tous les tokens viennent du thème Astryx « portfolio » (theme/astryxTheme.js), posé sur <html>.
+// Noms : attribut data-ds des composants maison, classes astryx-* des composants Astryx,
+// sinon CLASS_NAMES pour les motifs éditoriaux.
 
 const CLASS_NAMES = {
-  'nav': 'Navbar',
-  'nav-brand': 'Navbar / logo',
-  'nav-link': 'Navbar / lien',
-  'nav-mode-toggle': 'Button / mode',
-  'btn-brand': 'Button / brand',
-  'cta-btn-primary': 'Button / primary',
-  'cta-btn-ghost': 'Button / ghost',
-  'hero-stat': 'Stat',
-  'hero-point': 'Value point',
-  'hero-status-mobile': 'Status',
-  'home-hero-image': 'Avatar',
-  'section-label': 'Section label',
-  'sec-label': 'Section label',
-  'badge': 'Badge',
-  'home-project-card': 'Project card',
-  'project-card-case': 'Project card / case',
-  'p-tag': 'Tag',
-  'tag': 'Tag',
-  'htag': 'Tag',
-  'contact-link-item': 'Contact link',
-  'footer': 'Footer',
-  'footer-icon': 'Icon button',
-  'divider': 'Divider',
-  'quote': 'Quote',
-  'step': 'Step',
-  'mission-banner': 'Mission banner',
-  'toc': 'Table of contents',
-  'illustration-item': 'Illustration',
-  'stat': 'Stat',
-  'back-link': 'Link / retour',
-  'case-header': 'Case header',
-  'case-cta': 'CTA block',
+  'd-top-search': 'Navbar / recherche',
+  'd-top-mode': 'Navbar / mode',
+  'd-top-inspect': 'Navbar / inspecter',
+  'd-top-brand': 'Navbar / logo',
+  'd-bar-cta': 'Navbar / contact',
+  'd-bar-link': 'Navbar / lien',
+  'd-kicker': 'Kicker',
+  'd-sq': 'Carré de marque',
+  'section-label': 'Eyebrow',
+  'hero-point': 'Hero / point',
+  'hero-stat': 'Hero / chiffre',
+  'ax-status-pill': 'Pastille de statut',
+  'ax-tool-logo': 'Logo d’outil',
+  'sec-label': 'Étude / repère',
+  'result-list': 'Étude / liste de résultats',
+  'stats-row': 'Étude / chiffres',
+  'case-section': 'Étude / section',
+  'toc': 'Sommaire',
 };
 
 const TAG_NAMES = {
-  H1: 'Heading / H1', H2: 'Heading / H2', H3: 'Heading / H3', H4: 'Heading / H4',
-  P: 'Text / paragraph', SPAN: 'Text', STRONG: 'Text / bold', LI: 'List item',
-  IMG: 'Image', svg: 'Icon', A: 'Link', BUTTON: 'Button', INPUT: 'Input',
-  TEXTAREA: 'Textarea', SECTION: 'Section', LABEL: 'Label',
+  H1: 'Titre / H1', H2: 'Titre / H2', H3: 'Titre / H3', H4: 'Titre / H4',
+  P: 'Texte', SPAN: 'Texte', STRONG: 'Texte / gras', LI: 'Élément de liste',
+  IMG: 'Image', svg: 'Icône', A: 'Lien', BUTTON: 'Bouton', INPUT: 'Champ',
+  TEXTAREA: 'Zone de texte', SECTION: 'Section', LABEL: 'Libellé',
 };
 
-// Quand plusieurs tokens partagent la même valeur, on choisit selon le rôle de la couleur
+// Quand plusieurs tokens ont la même valeur, on choisit selon le rôle de la couleur
 const ROLE_HINTS = {
-  text: ['--color-on-accent', '--color-text-primary', '--color-text-secondary', '--color-text-accent',
-    '--on-brand', '--on-accent', '--text', '--muted', '--ink', '--blue', 'fg', 'text'],
-  fill: ['--color-background-surface', '--color-background-card', '--color-background-body', '--color-background-muted',
-    '--color-accent', '--bg', '--surface', '--bg-soft', '--panel', 'background', 'bg', '--blue'],
-  border: ['--color-border', '--color-border-emphasized', '--border', 'border', '--blue'],
+  text: ['--color-text-', '--color-on-', '--color-icon-', '--color-brand', '--color-ai'],
+  fill: ['--color-background-', '--color-accent', '--color-glass', '--color-brand', '--color-paper', '--color-ink', '--color-status-', '--color-ai', '--color-text-'],
+  border: ['--color-border', '--color-glass-border', '--color-text-', '--color-brand'],
 };
+// Alias d'Astryx sans intérêt ici (pastilles colorées ramenées au gris, coloration syntaxique…)
+const DEMOTED = /-(blue|purple|teal|orange|cyan|pink|yellow|green|red|gray)$|syntax|track|skeleton|tint|focus-outline/;
+const TOKEN_PREFIX = /^--(color|radius|spacing|text|shadow|font-family|font-size)-/;
 
 const MAX_DEPTH = 3;
 const UI = '[data-inspector-ui]';
-const PANEL_WIDTH = 260;
-const SAFE_TOP = 84;     // sous la Navbar flottante
-const SAFE_BOTTOM = 70;  // au-dessus du bandeau d'aide
+const PANEL_WIDTH = 320;
+const SAFE_TOP = 84;     // sous la barre du haut
+const SAFE_BOTTOM = 80;  // au-dessus de la barre flottante et du bandeau d'aide
 
 // ── Tokens : valeur calculée → nom ────────────────────────────────────────────
-// Deux design systems cohabitent : les variables du site (:root, global.css) et
-// celles d'Astryx, déclarées sous le conteneur <Theme> (data-astryx-theme).
 
+let tokenNames = null;
 const tokenCache = new Map();
-let varNames = null;
+function clearTokens() {
+  tokenCache.forEach(t => t.probe.remove());
+  tokenCache.clear();
+}
 
-// Toutes les variables CSS déclarées, triées par origine (site ou Astryx)
-function collectVarNames() {
-  if (varNames) return varNames;
-  const site = new Set();
-  const astryx = new Set();
+// Noms des tokens déclarés dans les feuilles de style (le thème Astryx les pose dans un @scope)
+function collectTokenNames() {
+  if (tokenNames) return tokenNames;
+  const names = new Set();
   const walk = rules => {
     for (const rule of rules) {
-      if (rule.cssRules) walk(rule.cssRules); // @layer, @media, @scope
+      if (rule.cssRules) walk(rule.cssRules);
       if (!rule.style) continue;
-      const selector = rule.selectorText || '';
-      const isSite = selector === ':root' || selector.startsWith(':root[');
-      for (const prop of rule.style) if (prop.startsWith('--')) (isSite ? site : astryx).add(prop);
+      for (const prop of rule.style) if (TOKEN_PREFIX.test(prop)) names.add(prop);
     }
   };
   for (const sheet of document.styleSheets) {
     try { walk(sheet.cssRules); } catch { /* feuilles externes (Google Fonts) */ }
   }
-  varNames = { site: [...site], astryx: [...astryx] };
-  return varNames;
+  tokenNames = [...names];
+  return tokenNames;
 }
 
-function buildTokens(node) {
-  const astryxRoot = node.closest('[data-astryx-theme]');
-  const theme = document.documentElement.dataset.siteTheme || 'light';
-  const key = astryxRoot ? `astryx|${astryxRoot.dataset.astryxTheme}|${getComputedStyle(astryxRoot).colorScheme}` : `site|${theme}`;
-  if (tokenCache.has(key)) return tokenCache.get(key);
+// ── Tokens réellement écrits : les déclarations CSS qui s'appliquent à l'élément ──
+// Pour chaque propriété, on relève les var(--token) des règles qui correspondent à l'élément (et de son
+// attribut style) ; on garde celui dont la valeur résolue est la valeur affichée. Exact, sans deviner,
+// même quand deux tokens ont la même valeur (--color-paper et --color-background-surface en clair).
 
-  // La sonde est placée dans le bon contexte : var() et light-dark() s'y résolvent comme sur l'élément
-  const context = astryxRoot || document.body;
+let flatRules = null;
+function collectRules() {
+  if (flatRules) return flatRules;
+  flatRules = [];
+  const walk = (rules, media) => {
+    for (const rule of rules) {
+      if (rule.media && rule.conditionText !== undefined) { walk(rule.cssRules, rule.media.mediaText); continue; }
+      if (rule.cssRules && !rule.selectorText) { walk(rule.cssRules, media); continue; }
+      // :scope (règles du thème Astryx) correspondrait à tous les éléments : ignoré
+      if (rule.selectorText && rule.selectorText !== ':scope' && rule.style?.cssText.includes('var(--')) flatRules.push({ rule, media });
+    }
+  };
+  for (const sheet of document.styleSheets) {
+    try { walk(sheet.cssRules, null); } catch { /* feuilles externes */ }
+  }
+  return flatRules;
+}
+
+const PROPS = {
+  text: ['color'],
+  fill: ['background-color', 'background'],
+  border: ['border-top-color', 'border-color', 'border-top', 'border'],
+  radius: ['border-top-left-radius', 'border-radius'],
+  size: ['font-size', 'font'],
+  family: ['font-family', 'font'],
+  padding: ['padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'padding-inline', 'padding-block'],
+  gap: ['gap', 'column-gap', 'row-gap'],
+  shadow: ['box-shadow'],
+};
+
+// Tokens cités par les déclarations qui touchent l'élément, de la dernière à la première
+function authoredTokens(el, kind) {
+  const found = [];
+  const take = style => {
+    for (const prop of PROPS[kind]) {
+      const value = style.getPropertyValue(prop);
+      if (value) for (const m of value.matchAll(/var\((--[\w-]+)/g)) found.unshift(m[1]);
+    }
+  };
+  for (const { rule, media } of collectRules()) {
+    if (media && !window.matchMedia(media).matches) continue;
+    let hit = false;
+    try { hit = el.matches(rule.selectorText); } catch { /* sélecteur propre à @scope */ }
+    if (hit) take(rule.style);
+  }
+  if (el.style) take(el.style);
+  return [...new Set(found)];
+}
+
+const addTo = (map, key, name) => map.set(key, [...(map.get(key) || []), name]);
+const firstFamily = value => value.split(',')[0].replace(/['"]/g, '').trim();
+
+// Table valeur → tokens, résolue dans le contexte de l'élément : light-dark() dépend de son color-scheme
+// (la feuille de la lettre reste claire, l'écran d'arrivée reste sombre…)
+function buildTokens(node) {
+  const scheme = getComputedStyle(node).colorScheme;
+  if (tokenCache.has(scheme)) return tokenCache.get(scheme);
+
   const probe = document.createElement('div');
-  probe.style.display = 'none';
-  context.appendChild(probe);
+  probe.setAttribute('data-inspector-ui', '');
+  probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;border-style:solid;color-scheme:${scheme}`;
+  // Sonde hors de la page (les tokens sont posés sur <html>) : elle ne perturbe ni :last-child ni la mise en page
+  document.body.appendChild(probe);
   const resolve = (prop, value) => {
     probe.style[prop] = '';
     probe.style[prop] = value;
     return probe.style[prop] ? getComputedStyle(probe)[prop] : null;
   };
 
-  const contextStyle = getComputedStyle(context);
-  const colors = new Map(); // rgb → [noms de tokens]
-  const radii = new Map();
-  const gradients = new Map();
-  const addColor = (rgb, name) => colors.set(rgb, [...(colors.get(rgb) || []), name]);
-  const names = collectVarNames();
-
-  // Côté Astryx, les dégradés du site restent visibles : le thème réutilise --brand-gradient
-  for (const name of astryxRoot ? [...names.astryx, ...names.site] : names.site) {
-    const raw = contextStyle.getPropertyValue(name).trim();
-    if (!raw) continue;
-    if (astryxRoot && names.site.includes(name) && !raw.includes('gradient')) continue;
-    if (raw.includes('gradient')) { const g = resolve('backgroundImage', `var(${name})`); if (g) gradients.set(g.replace(/\s+/g, ''), name); continue; }
-    if (name.includes('radius')) { const r = resolve('borderTopLeftRadius', `var(${name})`); if (r && !radii.has(r)) radii.set(r, name); continue; }
-    if (!/^(#|rgb|hsl|oklch|color|light-dark|var\(|transparent|[a-z]+$)/i.test(raw)) continue;
-    const rgb = resolve('color', `var(${name})`);
-    if (rgb) addColor(rgb, name);
+  const tokens = { colors: new Map(), spacing: new Map(), radii: new Map(), sizes: new Map(), families: new Map(), shadows: new Map() };
+  for (const name of collectTokenNames()) {
+    const ref = `var(${name})`;
+    if (name.startsWith('--color-')) {
+      const rgb = resolve('color', ref);
+      if (rgb) addTo(tokens.colors, rgb, name);
+    } else if (name.startsWith('--spacing-')) {
+      const v = resolve('paddingTop', ref);
+      if (v) addTo(tokens.spacing, v, name);
+    } else if (name.startsWith('--radius-')) {
+      const v = resolve('borderTopLeftRadius', ref);
+      if (v) addTo(tokens.radii, v, name);
+    } else if (name.startsWith('--text-') || name.startsWith('--font-size-')) {
+      const v = resolve('fontSize', ref);
+      if (v) addTo(tokens.sizes, v, name);
+    } else if (name.startsWith('--font-family-')) {
+      const v = resolve('fontFamily', ref);
+      if (v) addTo(tokens.families, firstFamily(v), name);
+    } else if (name.startsWith('--shadow-')) {
+      const v = resolve('boxShadow', ref);
+      if (v && v !== 'none') addTo(tokens.shadows, v, name);
+    }
   }
-
-  probe.remove();
-  const tokens = { source: astryxRoot ? 'Astryx' : 'Portfolio', colors, radii, gradients };
-  tokenCache.set(key, tokens);
+  // La sonde reste en place pour vérifier les tokens écrits (retirée quand le cache est vidé)
+  tokens.resolve = resolve;
+  tokens.probe = probe;
+  tokenCache.set(scheme, tokens);
   return tokens;
 }
 
 // Token dont le nom correspond le mieux au rôle
-function tokenFor(names, role) {
+function pickColor(names, role) {
   if (!names?.length) return null;
-  const css = names.filter(n => n.startsWith('--'));
-  const pool = css.length ? css : names;
+  const pool = names.filter(n => !DEMOTED.test(n));
+  const list = pool.length ? pool : names;
   for (const hint of ROLE_HINTS[role]) {
-    const match = pool.find(n => (hint.startsWith('--') ? n === hint : n.toLowerCase().includes(hint)));
+    const match = list.find(n => n.startsWith(hint));
     if (match) return match;
   }
-  return pool[0];
+  return list[0];
 }
+
+// Taille de texte : l'échelle du CSS maison (--text-*) d'abord, celle d'Astryx dans ses composants
+function pickSize(names, inAstryx) {
+  if (!names?.length) return null;
+  const own = names.find(n => /^--text-(2xs|xs|sm|md|base|lg|xl|[2-6]xl)$/.test(n));
+  const astryx = names.find(n => n.startsWith('--font-size-'));
+  return inAstryx ? (astryx || own) : (own || astryx);
+}
+
+// Les pas d'Astryx (--spacing-1-5) passent avant les alias éventuels
+const pickSpacing = names => names?.slice().sort((a, b) => a.length - b.length)[0] || null;
 
 // ── Lecture d'un élément ──────────────────────────────────────────────────────
 
@@ -157,7 +217,7 @@ function isTransparent(color) {
 
 // « astryx-toggle-button » → « ToggleButton »
 function astryxName(node) {
-  const cls = [...(node.classList || [])].filter(c => c.startsWith('astryx-')).pop();
+  const cls = [...(node.classList || [])].filter(c => /^astryx-[a-z-]+$/.test(c)).pop();
   if (!cls) return null;
   const name = cls.slice(7).split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('');
   const variant = node.dataset.variant || node.dataset.type;
@@ -167,14 +227,14 @@ function astryxName(node) {
 function nameFor(el) {
   let node = el;
   for (let depth = 0; node && node !== document.body && depth <= MAX_DEPTH; depth++) {
-    if (node.dataset?.ds) return { node, name: node.dataset.ds };
+    if (node.dataset?.ds) return { node, name: node.dataset.ds, source: 'Maison' };
     const astryx = astryxName(node);
-    if (astryx) return { node, name: astryx };
+    if (astryx) return { node, name: astryx, source: 'Astryx' };
     const cls = [...(node.classList || [])].find(c => CLASS_NAMES[c]);
-    if (cls) return { node, name: CLASS_NAMES[cls] };
+    if (cls) return { node, name: CLASS_NAMES[cls], source: 'Maison' };
     node = node.parentElement;
   }
-  return { node: el, name: TAG_NAMES[el.tagName] || el.tagName.toLowerCase() };
+  return { node: el, name: TAG_NAMES[el.tagName] || el.tagName.toLowerCase(), source: 'HTML' };
 }
 
 function px(value) {
@@ -182,35 +242,45 @@ function px(value) {
   return Number.isFinite(n) ? Math.round(n * 10) / 10 : 0;
 }
 
-function shorthand([t, r, b, l]) {
-  if (t === r && r === b && b === l) return `${t}`;
-  if (t === b && r === l) return `${t} · ${r}`;
-  return `${t} · ${r} · ${b} · ${l}`;
+const short = token => token?.replace(/^--/, '');
+
+function shorthand(values) {
+  const [t, r, b, l] = values;
+  if (t === r && r === b && b === l) return [t];
+  if (t === b && r === l) return [t, r];
+  return values;
 }
 
 function describe(leaf) {
   // Les morceaux d'un SVG remontent à l'icône entière
   const el = leaf.closest('svg') || leaf;
-  const { node, name } = nameFor(el);
+  const { node, name, source } = nameFor(el);
   const tk = buildTokens(node);
   const box = getComputedStyle(node);
   const text = getComputedStyle(el);
-  const color = (value, role) => ({ value, token: tokenFor(tk.colors.get(value), role) });
+  const inAstryx = source === 'Astryx' || !!el.closest('[class*="astryx-"]');
+  // Token écrit dont la valeur résolue est la valeur affichée ; sinon, recherche par valeur
+  // Valeur du token là où il est déclaré (certains, comme la coloration syntaxique, sont posés sur le composant)
+  const at = (target, t) => getComputedStyle(target).getPropertyValue(t).trim() || `var(${t})`;
+  const written = (target, kind, prop, value) => authoredTokens(target, kind).find(t => tk.resolve(prop, at(target, t)) === value);
+  const color = (value, role, target = node) => ({
+    value,
+    token: written(target, role, 'color', value) || pickColor(tk.colors.get(value), role),
+  });
 
   const rows = [];
-  const hasText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+  const hasText = !isTransparent(text.color) && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
   if (hasText) {
-    const family = text.fontFamily.split(',')[0].replace(/['"]/g, '');
-    const size = px(text.fontSize);
+    const family = firstFamily(text.fontFamily);
     const lh = text.lineHeight === 'normal' ? 'auto' : px(text.lineHeight);
-    rows.push({ label: 'Typo', text: `${family} · ${text.fontWeight} · ${size} / ${lh}` });
-    rows.push({ label: 'Texte', swatch: color(text.color, 'text') });
+    const familyToken = authoredTokens(el, 'family').find(t => firstFamily(tk.resolve('fontFamily', at(el, t)) || '') === family);
+    rows.push({ label: 'Police', text: `${family} · ${text.fontWeight}`, token: familyToken || tk.families.get(family)?.[0] });
+    rows.push({ label: 'Taille', text: `${px(text.fontSize)} / ${lh}`, token: written(el, 'size', 'fontSize', text.fontSize) || pickSize(tk.sizes.get(text.fontSize), inAstryx) });
+    rows.push({ label: 'Texte', swatch: color(text.color, 'text', el) });
   }
 
-  const gradientToken = tk.gradients.get(box.backgroundImage.replace(/\s+/g, ''));
-  // Un dégradé sans token sur une couleur de fond = calque d'état (survol) : on montre la couleur
-  if (box.backgroundImage.includes('gradient') && (gradientToken || isTransparent(box.backgroundColor))) {
-    rows.push({ label: 'Fond', text: gradientToken || 'Dégradé', gradient: box.backgroundImage });
+  if (box.backgroundImage.includes('gradient') && isTransparent(box.backgroundColor)) {
+    rows.push({ label: 'Fond', text: 'Dégradé', gradient: box.backgroundImage, decorative: true });
   } else if (!isTransparent(box.backgroundColor)) {
     rows.push({ label: 'Fond', swatch: color(box.backgroundColor, 'fill') });
   }
@@ -221,20 +291,53 @@ function describe(leaf) {
   }
 
   const radius = box.borderTopLeftRadius;
-  if (px(radius)) {
-    const token = tk.radii.get(radius) || (px(radius) > 999 ? (tk.source === 'Astryx' ? '--radius-full' : '--radius-pill') : null);
-    rows.push({ label: 'Rayon', text: token ? `${token} · ${px(radius) > 999 ? 'pill' : px(radius)}` : `${px(radius)}` });
+  if (px(radius) && !radius.includes('%')) {
+    const token = written(node, 'radius', 'borderTopLeftRadius', radius) || tk.radii.get(radius)?.[0] || (px(radius) > 999 ? '--radius-full' : null);
+    rows.push({ label: 'Rayon', text: px(radius) > 999 ? 'pilule' : `${px(radius)}`, token });
+  } else if (radius.includes('%')) {
+    rows.push({ label: 'Rayon', text: radius, decorative: true });
   }
 
-  const padding = ['Top', 'Right', 'Bottom', 'Left'].map(s => px(box[`padding${s}`]));
-  if (padding.some(Boolean)) rows.push({ label: 'Padding', text: shorthand(padding) });
-
-  if ((box.display.includes('flex') || box.display.includes('grid')) && px(box.rowGap || box.gap)) {
-    rows.push({ label: 'Gap', text: `${px(box.columnGap || box.gap)}` });
+  // Les anneaux (ombres sans flou : contour de photo, focus) sont des contours, pas des ombres du système
+  const isRing = box.boxShadow.split(/,(?![^(]*\))/).every(s => /\b0px 0px 0px\b/.test(s) || /inset/.test(s));
+  if (box.boxShadow && box.boxShadow !== 'none' && isRing) {
+    rows.push({ label: 'Contour', text: 'anneau', decorative: true });
+  } else if (box.boxShadow && box.boxShadow !== 'none') {
+    const token = written(node, 'shadow', 'boxShadow', box.boxShadow) || tk.shadows.get(box.boxShadow)?.[0];
+    // Les ombres composées (contour + ombre) sont des combinaisons de tokens : on affiche celle qui correspond
+    const part = token || [...tk.shadows.entries()].find(([v]) => box.boxShadow.includes(v))?.[1][0];
+    rows.push({ label: 'Ombre', text: token || part ? '' : 'composée', token: token || part, decorative: !token && !part });
   }
+
+  const border = px(box.borderTopStyle !== 'none' ? box.borderTopWidth : 0);
+  const spacingRow = (label, values, withBorder) => {
+    const shown = shorthand(values);
+    // 0 et 1 px (filet) n'ont pas de token ; une Card Astryx retire sa bordure du padding (24 − 1 = 23)
+    const mine = authoredTokens(node, label === 'Gap' ? 'gap' : 'padding');
+    const lookup = v => {
+      const w = mine.find(t => tk.resolve('paddingTop', at(node, t)) === v);
+      if (w) return [w];
+      return tk.spacing.get(v) || (withBorder && border ? tk.spacing.get(`${px(v) + border}px`) : null);
+    };
+    const tokens = shown.map(v => (px(v) <= 1 ? `${px(v)}` : short(pickSpacing(lookup(v)))));
+    rows.push({
+      label,
+      text: shown.map(px).join(' · '),
+      token: tokens.every(Boolean) ? tokens.join(' · ') : null,
+      raw: true,
+    });
+  };
+  const padding = ['Top', 'Right', 'Bottom', 'Left'].map(s => box[`padding${s}`]);
+  if (padding.some(v => px(v))) spacingRow('Padding', padding, true);
+
+  const gap = box.columnGap !== 'normal' ? box.columnGap : box.rowGap;
+  if ((box.display.includes('flex') || box.display.includes('grid')) && px(gap)) spacingRow('Gap', [gap, gap, gap, gap]);
 
   const rect = node.getBoundingClientRect();
-  return { node, name, rect, padding, rows, source: tk.source };
+  const offGrid = rows.filter(r => !(r.swatch ? r.swatch.token : r.token) && !r.decorative).length;
+  // Composant maison qui contient l'élément (ex. une Card Astryx dans ProjectCard)
+  const parent = node.parentElement?.closest('[data-ds]')?.dataset.ds;
+  return { node, name, parent: parent !== name ? parent : null, rect, padding: padding.map(px), rows, source, offGrid };
 }
 
 // ── Composant ─────────────────────────────────────────────────────────────────
@@ -272,21 +375,28 @@ export default function Inspector() {
       if (!pinnedRef.current) inspect(document.elementFromPoint(e.clientX, e.clientY));
     };
     const onKey = e => { if (e.key === 'Escape') setInspecting(false); };
+    // Le mode clair/sombre change les valeurs : on relit les tokens
+    const onTheme = new MutationObserver(() => { clearTokens(); onScroll(); });
+    onTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-site-theme'] });
 
     document.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', onKey);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    // Les tailles fluides (--text-display-*) dépendent de la largeur : on relit les tokens
+    const onResize = () => { clearTokens(); onScroll(); };
+    window.addEventListener('resize', onResize);
 
     return () => {
       cancelAnimationFrame(frame);
+      onTheme.disconnect();
+      clearTokens();
       document.documentElement.classList.remove('is-inspecting');
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
       pinnedRef.current = false;
       lastLeaf.current = null;
       setPinned(false);
@@ -328,9 +438,9 @@ function placePanel(rect, height) {
 }
 
 function Overlay({ info, pinned }) {
-  const { rect, padding: [pt, pr, pb, pl], name, rows, source } = info;
+  const { rect, padding: [pt, pr, pb, pl], name, parent, rows, source, offGrid } = info;
   const panelRef = useRef(null);
-  const strip = (style) => <div className="inspector-pad" style={style} />;
+  const strip = style => <div className="inspector-pad" style={style} />;
 
   // Positionné après rendu : la hauteur de la fiche dépend de ses lignes
   useLayoutEffect(() => {
@@ -350,29 +460,39 @@ function Overlay({ info, pinned }) {
         {pr > 0 && strip({ top: pt, bottom: pb, right: 0, width: pr })}
         <span className="inspector-size">{Math.round(rect.width)} × {Math.round(rect.height)}</span>
       </div>
-      <div ref={panelRef} className="inspector-panel" style={{ width: PANEL_WIDTH }}>
+      <div ref={panelRef} className="inspector-panel">
         <div className="inspector-panel-head">
-          <span className="inspector-name">{name}</span>
+          <span className="inspector-name">
+            {parent && <span className="inspector-parent">{parent} ›</span>}
+            {name}
+          </span>
           <span className="inspector-head-end">
             {pinned && <PushPinOutlined sx={{ fontSize: 14 }} />}
             <span className={`inspector-source inspector-source--${source.toLowerCase()}`}>{source}</span>
           </span>
         </div>
-        {rows.map(row => (
-          <div key={row.label} className="inspector-row">
-            <span className="inspector-label">{row.label}</span>
-            <span className="inspector-value">
-              {row.prefix && <span>{row.prefix}</span>}
-              {row.swatch && <>
-                <span className="inspector-swatch" style={{ background: row.swatch.value }} />
-                <code>{row.swatch.token || row.swatch.value}</code>
-              </>}
-              {row.gradient && <span className="inspector-swatch" style={{ background: row.gradient }} />}
-              {row.text && <code>{row.text}</code>}
-            </span>
-          </div>
-        ))}
+        {rows.map(row => {
+          const token = row.swatch ? row.swatch.token : row.token;
+          const missing = !token && !row.decorative;
+          return (
+            <div key={row.label} className="inspector-row">
+              <span className="inspector-label">{row.label}</span>
+              <span className="inspector-value">
+                {row.prefix && <span>{row.prefix}</span>}
+                {row.swatch && <span className="inspector-swatch" style={{ background: row.swatch.value }} />}
+                {row.gradient && <span className="inspector-swatch" style={{ background: row.gradient }} />}
+                {token
+                  ? <code className="inspector-token">{row.raw ? token : short(token)}</code>
+                  : <code className={missing ? 'inspector-off' : undefined}>{row.swatch ? row.swatch.value : row.text}</code>}
+                {token && row.text && !row.swatch && <span className="inspector-raw">{row.text}</span>}
+              </span>
+            </div>
+          );
+        })}
         {!rows.length && <div className="inspector-row inspector-empty">Aucun style propre</div>}
+        <div className={`inspector-foot${offGrid ? ' is-off' : ''}`}>
+          {offGrid ? `${offGrid} valeur${offGrid > 1 ? 's' : ''} hors token` : 'Toutes les valeurs viennent des tokens'}
+        </div>
       </div>
     </>
   );

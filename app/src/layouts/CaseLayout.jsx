@@ -119,7 +119,7 @@ export function Img({ src, alt, noZoom }) {
   const [from, setFrom] = useState(null);
   const close = useCallback(() => setFrom(null), []);
   // Images des études : chargées à l'approche (loading lazy), décodées sans bloquer la page
-  if (noZoom) return <img src={src} alt={alt || ''} loading="lazy" decoding="async" style={{ width: '100%', display: 'block' }}/>;
+  if (noZoom) return <img src={src} alt={alt || ''} loading="lazy" decoding="async" className="case-img"/>;
   // Un vrai bouton autour de l'image : utilisable au clavier et annoncé « Agrandir » (audit axe du 2026-11-29)
   return (
     <>
@@ -134,7 +134,7 @@ export function Img({ src, alt, noZoom }) {
 
 export function IllustrationItem({ src, alt, caption, noZoom, bg }) {
   return (
-    <figure className="illustration-item">
+    <figure className="illustration-item" data-ds="IllustrationItem">
       <div className="illustration-item-inner" style={bg ? {backgroundColor: bg} : {}}>
         <Img src={src} alt={alt} noZoom={noZoom}/>
       </div>
@@ -145,12 +145,12 @@ export function IllustrationItem({ src, alt, caption, noZoom, bg }) {
 
 export function Step({ icon, stepNum, title, body, isLast }) {
   return (
-    <div className="step">
+    <div className={`step${isLast ? ' is-last' : ''}`} data-ds="Step">
       <div className="step-icon-col">
         <div className="step-icon">{icon}</div>
         {!isLast && <div className="step-line"/>}
       </div>
-      <div className="step-content" style={isLast ? { paddingBottom: 0 } : {}}>
+      <div className="step-content">
         <p className="step-num">{stepNum}</p>
         <p className="step-title">{title}</p>
         <p className="step-body">{body}</p>
@@ -161,7 +161,7 @@ export function Step({ icon, stepNum, title, body, isLast }) {
 
 export function MissionBanner({ label, title, desc }) {
   return (
-    <div className="mission-banner">
+    <div className="mission-banner" data-ds="MissionBanner">
       <p className="mission-banner-label">{label}</p>
       <p className="mission-banner-title">{title}</p>
       <p className="mission-banner-desc">{desc}</p>
@@ -171,7 +171,7 @@ export function MissionBanner({ label, title, desc }) {
 
 export function Quote({ text, avatar, name, role }) {
   return (
-    <div className="quote">
+    <div className="quote" data-ds="Quote">
       <p className="quote-text">{text}</p>
       <div className="quote-author">
         <img className="quote-avatar" src={avatar} alt={name}/>
@@ -245,7 +245,7 @@ export function CaseHeader({ logo, title, headline, cover, coverAlt, readingTime
   const { home } = useContext(SiteContext);
   usePageMeta(`${title} · Étude de cas · Thomas Reynier`, headline ? `${headline}. ${intro || ''}`.trim() : intro);
   return (
-    <div className="case-header ax-case-head d-ambiance d-ambiance-case">
+    <div className="case-header ax-case-head d-ambiance d-ambiance-case" data-ds="CaseHeader">
       <div className="container">
         <div className="ax-case-back ax-case-topbar">
           <Link as={RouterAnchor} href={`${home}#projets`} color="secondary" isStandalone>
@@ -284,7 +284,7 @@ export function CaseHeader({ logo, title, headline, cover, coverAlt, readingTime
             </figure>
           )}
         </div>
-        <div className="stats-row">
+        <div className="stats-row" data-ds="CaseHeader / chiffres">
           {stats.map(([val, label]) => (
             <div key={label} className="stat">
               <span className="ax-stat-val"><Text type="inherit" color="accent"><CountUp value={val} /></Text></span>
@@ -309,7 +309,7 @@ export function CaseHeader({ logo, title, headline, cover, coverAlt, readingTime
 
 export function CaseCta() {
   return (
-    <div className="ax-case-cta">
+    <div className="ax-case-cta" data-ds="CaseCta">
       <VStack gap={3} hAlign="center">
         <p className="section-label">Vous avez aimé ce projet ?</p>
         <Heading level={2} type="display-3">Travaillons ensemble</Heading>
@@ -331,7 +331,7 @@ const ROLE_VARIANTS = { pepyte: 'purple', weborama: 'teal', nectar: 'orange', po
 
 export function OtherProjects({ projects }) {
   return (
-    <div className="next-section" id="autres-projets">
+    <div className="next-section" id="autres-projets" data-ds="OtherProjects">
       <div className="container">
         <VStack gap={5}>
           <p className="section-label">Autres projets</p>
@@ -373,7 +373,7 @@ export default function CaseLayout({ tocItems, children }) {
       {/* Sommaire après le contenu dans le code : au clavier, on arrive d'abord à l'étude (audit UX du 2026-11-29).
           Pas rendu sous 1200 px : un élément fixe hors écran provoque un défilement horizontal parasite sur iOS Safari. */}
       {showToc && (
-        <aside className="toc" style={{ opacity: tocVisible ? 1 : 0, pointerEvents: tocVisible ? 'auto' : 'none' }}>
+        <aside className={`toc${tocVisible ? ' is-visible' : ''}`} data-ds="Sommaire">
           <p className="toc-title">Sommaire</p>
           {tocItems.map((item, i) =>
             item.mission

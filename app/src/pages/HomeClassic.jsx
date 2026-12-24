@@ -5,6 +5,7 @@ import Navbar from '../layouts/Navbar';
 import Footer from '../layouts/Footer';
 import { trackEvent } from '../utils/analytics';
 import StreamingText from '../components/StreamingText/StreamingText';
+import './HomeClassic.css';
 
 // Hero subtitle, typed like an LLM answer
 const HERO_SEGMENTS = [
@@ -35,7 +36,7 @@ const SKILL_PROJS = {
     { logo:'/images/logo-weborama.svg', bg:'#EFF8FF', name:'Weborama', desc:'Architecture composants · Atomic', type:'Case study', url:'/case/weborama' }
   ],
   'Design to Code': [
-    { initials:'PF', color:'var(--p500)', name:'Portfolio', desc:'React · MUI · Design System', type:'Personnel', url:'/' }
+    { initials:'PF', color:'var(--color-text-primary)', name:'Portfolio', desc:'React · MUI · Design System', type:'Personnel', url:'/' }
   ],
   'IA générative': [
     { logo:'/images/logo-pepyte.svg', bg:'#F5F3FF', name:'Pepyte', desc:'Synthèse entretiens · research IA', type:'Case study', url:'/case/pepyte' }
@@ -75,9 +76,9 @@ const TOOLS = [
 // Reads CSS custom properties (see styles/global.css) so tool tags follow the
 // active site theme (light, or the violet dark-mode test) instead of fixed pastel colors.
 const TOOL_STYLE = {
-  design: { background:'var(--tag-design-bg, #EEEDFE)', color:'var(--tag-design-fg, #534AB7)' },
-  dev:    { background:'var(--tag-dev-bg, #E1F5EE)',    color:'var(--tag-dev-fg, #0F6E56)' },
-  pm:     { background:'var(--tag-pm-bg, #FAEEDA)',     color:'var(--tag-pm-fg, #854F0B)' },
+  design: { background:'var(--color-background-muted, #EEEDFE)', color:'var(--color-text-primary, #534AB7)' },
+  dev:    { background:'var(--color-background-muted, #E1F5EE)',    color:'var(--color-text-primary, #0F6E56)' },
+  pm:     { background:'var(--color-background-muted, #FAEEDA)',     color:'var(--color-text-primary, #854F0B)' },
 };
 
 function getUniqueProjects(skills) {
@@ -127,50 +128,50 @@ export default function Home() {
     return (
       <>
         {!panelOpen && (
-          <div style={{border:'0.5px dashed var(--p200)',borderRadius:12,padding:'28px 20px',display:'flex',flexDirection:'column',alignItems:'center',gap:10,textAlign:'center'}}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue-border)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
-            <p style={{fontSize:12,color:'var(--muted)',lineHeight:1.5,maxWidth:190}}>Sélectionner une compétence pour voir les projets associés</p>
+          <div style={{border:'0.5px dashed var(--color-border-emphasized)',borderRadius:12,padding:'28px 20px',display:'flex',flexDirection:'column',alignItems:'center',gap:10,textAlign:'center'}}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-border-emphasized)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            <p style={{fontSize:12,color:'var(--color-text-secondary)',lineHeight:1.5,maxWidth:190}}>Sélectionner une compétence pour voir les projets associés</p>
           </div>
         )}
         {panelOpen && (
-          <div style={{border:'0.5px solid var(--p200)',borderRadius:12,overflow:'hidden'}}>
-            <div style={{padding:'14px 16px 12px',borderBottom:'0.5px solid var(--border-soft)',position:'relative'}}>
-              <span style={{fontSize:10,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--p500)',display:'block',marginBottom:4}}>Projets associés</span>
-              <p style={{fontSize:14,fontWeight:700,color:'var(--text)',lineHeight:1.3,paddingRight:32}}>{panelLabel}</p>
-              <button onClick={closePanel} style={{position:'absolute',top:12,right:12,width:24,height:24,borderRadius:6,background:'var(--p50)',border:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',color:'var(--p500)',fontSize:16,fontFamily:'inherit'}}>×</button>
+          <div style={{border:'0.5px solid var(--color-border-emphasized)',borderRadius:12,overflow:'hidden'}}>
+            <div style={{padding:'14px 16px 12px',borderBottom:'0.5px solid var(--color-border)',position:'relative'}}>
+              <span style={{fontSize:10,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--color-text-primary)',display:'block',marginBottom:4}}>Projets associés</span>
+              <p style={{fontSize:14,fontWeight:700,color:'var(--color-text-primary)',lineHeight:1.3,paddingRight:32}}>{panelLabel}</p>
+              <button onClick={closePanel} style={{position:'absolute',top:12,right:12,width:24,height:24,borderRadius:6,background:'var(--color-background-muted)',border:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',color:'var(--color-text-primary)',fontSize:16,fontFamily:'inherit'}}>×</button>
             </div>
             <div>
               {panelProjects.map(p => p.locked ? (
-                <div key={p.name} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'10px 16px',borderBottom:'0.5px solid var(--border-soft)',position:'relative',background:'var(--n-faint)',cursor:'default'}}>
+                <div key={p.name} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'10px 16px',borderBottom:'0.5px solid var(--color-border)',position:'relative',background:'var(--color-background-muted)',cursor:'default'}}>
                   <div style={{width:34,height:34,borderRadius:7,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',background:p.bg,opacity:.7}}>
                     <img loading="lazy" src={p.logo} alt={p.name} style={{width:'100%',height:'100%',objectFit:'contain',padding:5}}/>
                   </div>
                   <div style={{flex:1,minWidth:0,paddingRight:24}}>
-                    <div style={{fontSize:13,fontWeight:500,color:'var(--muted)',lineHeight:1.2,marginBottom:2}}>{p.name}</div>
-                    <div style={{fontSize:11,color:'var(--muted)',lineHeight:1.4,marginBottom:4,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',opacity:.7}}>{p.desc}</div>
-                    <span style={{fontSize:10,padding:'2px 7px',borderRadius:5,fontWeight:600,display:'inline-flex',alignItems:'center',gap:4,background:'var(--n-soft)',color:'var(--n-muted)',border:'1px solid var(--border)'}}>
+                    <div style={{fontSize:13,fontWeight:500,color:'var(--color-text-secondary)',lineHeight:1.2,marginBottom:2}}>{p.name}</div>
+                    <div style={{fontSize:11,color:'var(--color-text-secondary)',lineHeight:1.4,marginBottom:4,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',opacity:.7}}>{p.desc}</div>
+                    <span style={{fontSize:10,padding:'2px 7px',borderRadius:5,fontWeight:600,display:'inline-flex',alignItems:'center',gap:4,background:'var(--color-background-muted)',color:'var(--color-text-secondary)',border:'1px solid var(--color-border)'}}>
                       <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                       En entretien
                     </span>
                   </div>
                 </div>
               ) : (
-                <Link key={p.name} to={p.url} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'10px 16px',textDecoration:'none',color:'inherit',borderBottom:'0.5px solid var(--border-soft)',transition:'background 0.15s',position:'relative'}} onMouseEnter={e=>e.currentTarget.style.background='var(--panel)'} onMouseLeave={e=>e.currentTarget.style.background=''}>
-                  <div style={{width:34,height:34,borderRadius:7,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,color:'var(--on-accent)',overflow:'hidden',background:p.logo?p.bg:p.color}}>
+                <Link key={p.name} to={p.url} style={{display:'flex',alignItems:'flex-start',gap:10,padding:'10px 16px',textDecoration:'none',color:'inherit',borderBottom:'0.5px solid var(--color-border)',transition:'background 0.15s',position:'relative'}} onMouseEnter={e=>e.currentTarget.style.background='var(--color-background-muted)'} onMouseLeave={e=>e.currentTarget.style.background=''}>
+                  <div style={{width:34,height:34,borderRadius:7,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,color:'var(--color-on-accent)',overflow:'hidden',background:p.logo?p.bg:p.color}}>
                     {p.logo ? <img loading="lazy" src={p.logo} alt={p.name} style={{width:'100%',height:'100%',objectFit:'contain',padding:5}}/> : p.initials}
                   </div>
                   <div style={{flex:1,minWidth:0,paddingRight:20}}>
-                    <div style={{fontSize:13,fontWeight:500,color:'var(--text)',lineHeight:1.2,marginBottom:2}}>{p.name}</div>
-                    <div style={{fontSize:11,color:'var(--muted)',lineHeight:1.4,marginBottom:4,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{p.desc}</div>
-                    <span style={{fontSize:10,padding:'2px 7px',borderRadius:5,fontWeight:500,display:'inline-block',background:p.type==='Case study'?'var(--p50)':p.type==='Side project'?'#FAEEDA':'#EAF3DE',color:p.type==='Case study'?'var(--p600)':p.type==='Side project'?'#854F0B':'#3B6D11'}}>{p.type}</span>
+                    <div style={{fontSize:13,fontWeight:500,color:'var(--color-text-primary)',lineHeight:1.2,marginBottom:2}}>{p.name}</div>
+                    <div style={{fontSize:11,color:'var(--color-text-secondary)',lineHeight:1.4,marginBottom:4,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{p.desc}</div>
+                    <span style={{fontSize:10,padding:'2px 7px',borderRadius:5,fontWeight:500,display:'inline-block',background:p.type==='Case study'?'var(--color-background-muted)':p.type==='Side project'?'#FAEEDA':'#EAF3DE',color:p.type==='Case study'?'var(--color-text-primary)':p.type==='Side project'?'#854F0B':'#3B6D11'}}>{p.type}</span>
                   </div>
-                  <span style={{position:'absolute',right:14,top:'50%',transform:'translateY(-50%)',color:'var(--p500)',display:'flex',alignItems:'center'}}>
+                  <span style={{position:'absolute',right:14,top:'50%',transform:'translateY(-50%)',color:'var(--color-text-primary)',display:'flex',alignItems:'center'}}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                   </span>
                 </Link>
               ))}
             </div>
-            <div style={{background:'var(--panel)',borderTop:'0.5px solid var(--p200)',padding:'9px 16px',display:'flex',alignItems:'center',gap:5,fontSize:11,color:'var(--p600)'}}>
+            <div style={{background:'var(--color-background-muted)',borderTop:'0.5px solid var(--color-border-emphasized)',padding:'9px 16px',display:'flex',alignItems:'center',gap:5,fontSize:11,color:'var(--color-text-primary)'}}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
               {panelProjects.length} projet{panelProjects.length>1?'s':''} trouvé{panelProjects.length>1?'s':''}
             </div>
@@ -185,7 +186,7 @@ export default function Home() {
       <Navbar />
 
       {/* HERO */}
-      <section id="hero" className="home-hero" style={{background:'linear-gradient(145deg,var(--p50) 0%,var(--bg) 55%)'}}>
+      <section id="hero" className="home-hero" style={{background:'linear-gradient(145deg,var(--color-background-muted) 0%,var(--color-background-body) 55%)'}}>
         <div className="container">
           <div className="home-hero-grid">
             <div className="hero-copy">
@@ -195,23 +196,23 @@ export default function Home() {
                   <img src="/images/profile-cutout.png" alt="" />
                 </div>
                 <div>
-                  <p style={{display:'flex',alignItems:'center',gap:10,fontSize:12,fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--text)'}}>
-                    <span style={{width:28,height:2,background:'var(--blue)',borderRadius:2,flexShrink:0,display:'inline-block'}}/>
+                  <p style={{display:'flex',alignItems:'center',gap:10,fontSize:12,fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--color-text-primary)'}}>
+                    <span style={{width:28,height:2,background:'var(--color-accent)',borderRadius:2,flexShrink:0,display:'inline-block'}}/>
                     Thomas Reynier
                   </p>
                   <p className="hero-status-mobile"><span className="hero-status-dot"/>À l'écoute · Freelance &amp; CDI</p>
                 </div>
               </div>
-              <h1 style={{fontSize:'clamp(30px,8vw,56px)',fontWeight:700,color:'var(--text)',lineHeight:1.08,letterSpacing:'-0.03em',marginBottom:12,whiteSpace:'nowrap'}}>
+              <h1 style={{fontSize:'clamp(30px,8vw,56px)',fontWeight:700,color:'var(--color-text-primary)',lineHeight:1.08,letterSpacing:'-0.03em',marginBottom:12,whiteSpace:'nowrap'}}>
                 Product Designer <span className="text-brand-gradient">IA</span>
               </h1>
               <StreamingText
                 variant="type"
                 segments={HERO_SEGMENTS}
                 typos={HERO_TYPOS}
-                style={{fontSize:'clamp(16px,4.4vw,20px)',fontWeight:600,color:'var(--blue)',letterSpacing:'-0.01em',marginBottom:28}}
+                style={{fontSize:'clamp(16px,4.4vw,20px)',fontWeight:600,color:'var(--color-text-primary)',letterSpacing:'-0.01em',marginBottom:28}}
               />
-              <p style={{fontSize:17,color:'var(--muted)',lineHeight:1.7,maxWidth:580,marginBottom:16,fontWeight:300}}>
+              <p style={{fontSize:17,color:'var(--color-text-secondary)',lineHeight:1.7,maxWidth:580,marginBottom:16,fontWeight:300}}>
                 La recherche oriente mes décisions, le Design System structure mes livrables, l'IA accélère la livraison.
               </p>
               <div className="hero-points">
@@ -231,12 +232,12 @@ export default function Home() {
                   const hasPlus = num[0]==='+';
                   const digits = hasPlus ? num.slice(1) : num;
                   return (
-                    <div key={lbl} className="hero-stat" style={{paddingLeft:i===0?0:undefined,borderRight:i<2?'1px solid var(--g200)':'none'}}>
+                    <div key={lbl} className="hero-stat" style={{paddingLeft:i===0?0:undefined,borderRight:i<2?'1px solid var(--color-border)':'none'}}>
                       <span className="hero-stat-num">
-                        {hasPlus && <span style={{color:'var(--text)'}}>+</span>}
-                        <span style={{color:'var(--blue)'}}>{digits}</span>
+                        {hasPlus && <span style={{color:'var(--color-text-primary)'}}>+</span>}
+                        <span style={{color:'var(--color-text-primary)'}}>{digits}</span>
                       </span>
-                      <span style={{display:'block',fontSize:12,color:'var(--muted)',fontWeight:400,marginTop:4}}>{lbl}</span>
+                      <span style={{display:'block',fontSize:12,color:'var(--color-text-secondary)',fontWeight:400,marginTop:4}}>{lbl}</span>
                     </div>
                   );
                 })}
@@ -253,10 +254,10 @@ export default function Home() {
               </div>
             </div>
             <div className="home-hero-image">
-              <div style={{width:'100%',aspectRatio:'1/1',borderRadius:'50%',overflow:'hidden',background:'var(--photo-bg)',boxShadow:'0 0 0 4px var(--bg),0 0 0 6px var(--photo-ring),0 10px 40px rgba(79,70,229,0.12)'}}>
+              <div style={{width:'100%',aspectRatio:'1/1',borderRadius:'50%',overflow:'hidden',background:'var(--color-background-muted)',boxShadow:'0 0 0 4px var(--color-background-body),0 0 0 6px var(--color-text-primary),0 10px 40px rgba(79,70,229,0.12)'}}>
                 <img src="/images/profile-cutout.png" alt="Thomas Reynier" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center top'}}/>
               </div>
-              <div style={{position:'absolute',bottom:24,right:-4,background:'var(--surface)',border:'1px solid var(--border)',borderRadius:20,padding:'6px 14px',display:'flex',alignItems:'center',gap:7,fontSize:13,fontWeight:500,color:'var(--text)',boxShadow:'0 2px 12px rgba(0,0,0,0.08)',whiteSpace:'nowrap'}}>
+              <div style={{position:'absolute',bottom:24,right:-4,background:'var(--color-background-card)',border:'1px solid var(--color-border)',borderRadius:20,padding:'6px 14px',display:'flex',alignItems:'center',gap:7,fontSize:13,fontWeight:500,color:'var(--color-text-primary)',boxShadow:'0 2px 12px rgba(0,0,0,0.08)',whiteSpace:'nowrap'}}>
                 <span style={{position:'relative',width:10,height:10,flexShrink:0,display:'inline-flex',alignItems:'center',justifyContent:'center'}}>
                   <span style={{position:'absolute',inset:0,background:'#22C55E',borderRadius:'50%',animation:'dotPulse 2s ease-out infinite'}}/>
                   <span style={{position:'absolute',width:8,height:8,background:'#22C55E',borderRadius:'50%',zIndex:1}}/>
@@ -287,18 +288,18 @@ export default function Home() {
       </section>
 
       {/* IA FEATURE ─────────────────────────────────────────────────── */}
-      <section id="fonctionnalite-ia" style={{background:'var(--p50)',borderTop:'1px solid var(--p100)',position:'relative',overflow:'hidden'}}>
-        <div style={{position:'absolute',top:-60,right:-60,width:280,height:280,background:'radial-gradient(circle,var(--p100) 0%,transparent 70%)',pointerEvents:'none'}}/>
+      <section id="fonctionnalite-ia" style={{background:'var(--color-background-muted)',borderTop:'1px solid var(--color-background-muted)',position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',top:-60,right:-60,width:280,height:280,background:'radial-gradient(circle,var(--color-background-muted) 0%,transparent 70%)',pointerEvents:'none'}}/>
         <div className="container" style={{position:'relative',zIndex:1}}>
           <div style={{display:'flex',alignItems:'center',gap:48,flexWrap:'wrap'}}>
 
             {/* Gauche — timeline */}
             <div style={{flex:'1 1 320px',minWidth:0}}>
               <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:16}}>
-                <span style={{fontSize:11,fontWeight:700,letterSpacing:'.08em',textTransform:'uppercase',color:'var(--blue)',background:'var(--bg)',border:'1px solid var(--blue-border)',padding:'3px 10px',borderRadius:20}}>Matching IA</span>
-                <span style={{fontSize:11,fontWeight:600,color:'var(--muted)',letterSpacing:'.04em'}}>· Exclusif</span>
+                <span style={{fontSize:11,fontWeight:700,letterSpacing:'.08em',textTransform:'uppercase',color:'var(--color-text-primary)',background:'var(--color-background-body)',border:'1px solid var(--color-border-emphasized)',padding:'3px 10px',borderRadius:20}}>Matching IA</span>
+                <span style={{fontSize:11,fontWeight:600,color:'var(--color-text-secondary)',letterSpacing:'.04em'}}>· Exclusif</span>
               </div>
-              <h2 style={{fontSize:isMobile?26:32,fontWeight:800,color:'var(--text)',letterSpacing:'-.03em',lineHeight:1.15,marginBottom:32}}>
+              <h2 style={{fontSize:isMobile?26:32,fontWeight:800,color:'var(--color-text-primary)',letterSpacing:'-.03em',lineHeight:1.15,marginBottom:32}}>
                 Testez notre compatibilité.
               </h2>
 
@@ -314,20 +315,20 @@ export default function Home() {
                     <div style={{display:'flex',flexDirection:'column',alignItems:'center',flexShrink:0,width:36}}>
                       <div style={{
                         width:36,height:36,borderRadius:'50%',
-                        background:'var(--blue-light)',color:'var(--blue)',
-                        border:'1.5px solid var(--blue-border)',
+                        background:'var(--color-background-muted)',color:'var(--color-text-primary)',
+                        border:'1.5px solid var(--color-border-emphasized)',
                         fontSize:13,fontWeight:800,
                         display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,
                       }}>
                         {String(i+1).padStart(2,'0')}
                       </div>
                       {i < arr.length - 1 && (
-                        <div style={{width:2,flex:1,minHeight:28,background:'var(--blue-border)',margin:'6px 0',borderRadius:2}}/>
+                        <div style={{width:2,flex:1,minHeight:28,background:'var(--color-border-emphasized)',margin:'6px 0',borderRadius:2}}/>
                       )}
                     </div>
                     {/* Label */}
                     <div style={{paddingBottom: i < arr.length - 1 ? 28 : 0, paddingTop:7}}>
-                      <p style={{fontSize:16,fontWeight:700,color:'var(--text)',letterSpacing:'-.02em',lineHeight:1.3}}>
+                      <p style={{fontSize:16,fontWeight:700,color:'var(--color-text-primary)',letterSpacing:'-.02em',lineHeight:1.3}}>
                         {label}
                       </p>
                     </div>
@@ -338,7 +339,7 @@ export default function Home() {
               <Link
                 to="/fonctionnalite-ia"
                 className="btn-brand"
-                style={{display:'inline-flex',alignItems:'center',gap:8,fontSize:14,fontWeight:600,padding:'11px 22px',borderRadius:'var(--radius-sm)',textDecoration:'none',marginTop:32}}
+                style={{display:'inline-flex',alignItems:'center',gap:8,fontSize:14,fontWeight:600,padding:'11px 22px',borderRadius:'var(--radius-element)',textDecoration:'none',marginTop:32}}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9l-1.26-2.74L15 5l2.74-1.26L19 1l1.26 2.74L23 5l-2.74 1.26L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.26 2.74L15 19l2.74 1.26L19 23l1.26-2.74L23 19l-2.74-1.26L19 15z"/></svg>
                 Tester le matching IA
@@ -348,25 +349,25 @@ export default function Home() {
             {/* Droite — teaser preview */}
             {!isMobile && (
               <div style={{flex:'1 1 320px',minWidth:0}}>
-                <div style={{background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'var(--radius-md)',overflow:'hidden',boxShadow:'0 8px 32px rgba(79,70,229,.1)'}}>
+                <div style={{background:'var(--color-background-body)',border:'1px solid var(--color-border)',borderRadius:'var(--radius-container)',overflow:'hidden',boxShadow:'0 8px 32px rgba(79,70,229,.1)'}}>
 
                   {/* Mini header entreprise × Thomas */}
-                  <div style={{padding:'14px 16px',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',gap:12,background:'var(--bg-soft)'}}>
-                    <div style={{width:36,height:36,borderRadius:8,background:'var(--blue-light)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" strokeWidth="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <div style={{padding:'14px 16px',borderBottom:'1px solid var(--color-border)',display:'flex',alignItems:'center',gap:12,background:'var(--color-background-muted)'}}>
+                    <div style={{width:36,height:36,borderRadius:8,background:'var(--color-background-muted)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-primary)" strokeWidth="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     </div>
                     <div style={{flex:1}}>
-                      <p style={{fontSize:10,color:'var(--muted)',marginBottom:3}}>Votre entreprise</p>
-                      <div style={{height:8,width:80,background:'var(--border)',borderRadius:3}}/>
+                      <p style={{fontSize:10,color:'var(--color-text-secondary)',marginBottom:3}}>Votre entreprise</p>
+                      <div style={{height:8,width:80,background:'var(--color-border)',borderRadius:3}}/>
                     </div>
-                    <span style={{fontSize:16,color:'var(--border)',margin:'0 4px'}}>×</span>
-                    <img loading="lazy" src="/images/profile-thumb.jpg" alt="Thomas" style={{width:36,height:36,borderRadius:8,objectFit:'cover',border:'1.5px solid var(--border)',flexShrink:0}}/>
+                    <span style={{fontSize:16,color:'var(--color-border)',margin:'0 4px'}}>×</span>
+                    <img loading="lazy" src="/images/profile-thumb.jpg" alt="Thomas" style={{width:36,height:36,borderRadius:8,objectFit:'cover',border:'1.5px solid var(--color-border)',flexShrink:0}}/>
                   </div>
 
                   {/* Titre résultat */}
-                  <div style={{padding:'10px 16px 8px',borderBottom:'1px solid var(--border)'}}>
-                    <p style={{fontSize:10,color:'var(--muted)',marginBottom:2}}>4 points de compatibilité</p>
-                    <p style={{fontSize:13,fontWeight:700,color:'var(--text)'}}>Analyse de compatibilité</p>
+                  <div style={{padding:'10px 16px 8px',borderBottom:'1px solid var(--color-border)'}}>
+                    <p style={{fontSize:10,color:'var(--color-text-secondary)',marginBottom:2}}>4 points de compatibilité</p>
+                    <p style={{fontSize:13,fontWeight:700,color:'var(--color-text-primary)'}}>Analyse de compatibilité</p>
                   </div>
 
                   {/* Faux résultats */}
@@ -375,21 +376,21 @@ export default function Home() {
                     {logo:'/images/logo-weborama.svg',label:'Design System',w:140},
                     {logo:'/images/logo-nectar.svg',label:"Utilisation de l'IA",w:110},
                   ].map((row,i) => (
-                    <div key={i} style={{padding:'10px 16px',borderBottom:'1px solid var(--border)',display:'flex',flexDirection:'column',gap:5}}>
+                    <div key={i} style={{padding:'10px 16px',borderBottom:'1px solid var(--color-border)',display:'flex',flexDirection:'column',gap:5}}>
                       <div style={{display:'flex',alignItems:'center',gap:7}}>
                         <img loading="lazy" src={row.logo} alt="" style={{width:13,height:13,objectFit:'contain'}}/>
-                        <span style={{fontSize:11.5,fontWeight:600,color:'var(--text)'}}>{row.label}</span>
+                        <span style={{fontSize:11.5,fontWeight:600,color:'var(--color-text-primary)'}}>{row.label}</span>
                       </div>
                       <div style={{display:'flex',flexDirection:'column',gap:3}}>
-                        <div style={{height:6,background:'var(--bg-soft)',borderRadius:3,width:'100%',border:'1px solid var(--border)'}}/>
-                        <div style={{height:6,background:'var(--bg-soft)',borderRadius:3,width:row.w,border:'1px solid var(--border)'}}/>
+                        <div style={{height:6,background:'var(--color-background-muted)',borderRadius:3,width:'100%',border:'1px solid var(--color-border)'}}/>
+                        <div style={{height:6,background:'var(--color-background-muted)',borderRadius:3,width:row.w,border:'1px solid var(--color-border)'}}/>
                       </div>
                     </div>
                   ))}
 
                   {/* CTA overlay */}
-                  <div style={{padding:'12px 16px',background:'var(--blue-light)',borderTop:'1px solid var(--blue-border)',display:'flex',justifyContent:'center'}}>
-                    <span style={{fontSize:11.5,fontWeight:600,color:'var(--blue)',display:'flex',alignItems:'center',gap:6}}>
+                  <div style={{padding:'12px 16px',background:'var(--color-background-muted)',borderTop:'1px solid var(--color-border-emphasized)',display:'flex',justifyContent:'center'}}>
+                    <span style={{fontSize:11.5,fontWeight:600,color:'var(--color-text-primary)',display:'flex',alignItems:'center',gap:6}}>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                       Votre résultat personnalisé vous attend
                     </span>
@@ -408,22 +409,22 @@ export default function Home() {
         <div className="container">
           <p className="section-label">Expertise</p>
           <h2>Mes expertises</h2>
-          <p style={{fontSize:14,color:'var(--muted)',fontWeight:300,marginBottom:32,marginTop:-24}}>Sélectionnez une compétence pour voir les projets associés.</p>
+          <p style={{fontSize:14,color:'var(--color-text-secondary)',fontWeight:300,marginBottom:32,marginTop:-24}}>Sélectionnez une compétence pour voir les projets associés.</p>
           <div className="home-exp-grid">
             <div>
               {/* COMPÉTENCES */}
-              <div className="home-exp-row" style={{padding:'24px 0',borderBottom:'0.5px solid var(--border-soft)'}}>
+              <div className="home-exp-row" style={{padding:'24px 0',borderBottom:'0.5px solid var(--color-border)'}}>
                 <div style={{display:'flex',flexDirection:'column',gap:10,paddingTop:4}}>
-                  <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--text)'}}>Compétences</span>
+                  <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--color-text-primary)'}}>Compétences</span>
                   <div style={{display:'flex',flexDirection:'column',gap:5}}>
-                    {[{bg:'var(--p500)',label:'Core'},{bg:'var(--p50)',label:'Secondaire'}].map(s=>(
-                      <div key={s.label} style={{display:'flex',alignItems:'center',gap:6,fontSize:11,color:'var(--muted)'}}>
+                    {[{bg:'var(--color-accent)',label:'Core'},{bg:'var(--color-background-muted)',label:'Secondaire'}].map(s=>(
+                      <div key={s.label} style={{display:'flex',alignItems:'center',gap:6,fontSize:11,color:'var(--color-text-secondary)'}}>
                         <span style={{width:12,height:12,borderRadius:3,flexShrink:0,background:s.bg,display:'inline-block'}}/>
                         {s.label}
                       </div>
                     ))}
                   </div>
-                  <div style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:11,background:'var(--p50)',color:'var(--p500)',borderRadius:6,padding:'3px 7px',marginTop:2,width:'fit-content'}}>
+                  <div style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:11,background:'var(--color-background-muted)',color:'var(--color-text-primary)',borderRadius:6,padding:'3px 7px',marginTop:2,width:'fit-content'}}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12V6.5a1.5 1.5 0 013 0V12"/><path d="M12 12a1.5 1.5 0 013 0v1.5a1.5 1.5 0 013 0V17a5 5 0 01-5 5H9a5 5 0 01-5-5v-1a1.5 1.5 0 013 0"/></svg>
                     Cliquable
                   </div>
@@ -441,12 +442,12 @@ export default function Home() {
               {isStacked && panelOpen && <div style={{marginTop:16}}>{renderPanel()}</div>}
 
               {/* OUTILS */}
-              <div className="home-exp-row" style={{padding:'24px 0',borderBottom:'0.5px solid var(--border-soft)'}}>
+              <div className="home-exp-row" style={{padding:'24px 0',borderBottom:'0.5px solid var(--color-border)'}}>
                 <div style={{display:'flex',flexDirection:'column',gap:10,paddingTop:4}}>
-                  <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--text)'}}>Outils</span>
+                  <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--color-text-primary)'}}>Outils</span>
                   <div style={{display:'flex',flexDirection:'column',gap:5}}>
                     {[{cat:'design',label:'Design'},{cat:'dev',label:'Dev'},{cat:'pm',label:'PM'}].map(s=>(
-                      <div key={s.label} style={{display:'flex',alignItems:'center',gap:6,fontSize:11,color:'var(--muted)'}}>
+                      <div key={s.label} style={{display:'flex',alignItems:'center',gap:6,fontSize:11,color:'var(--color-text-secondary)'}}>
                         <span style={{width:12,height:12,borderRadius:3,flexShrink:0,background:`var(--tag-${s.cat}-bg)`,border:`0.5px solid var(--tag-${s.cat}-border)`,display:'inline-block'}}/>
                         {s.label}
                       </div>
@@ -462,10 +463,10 @@ export default function Home() {
 
               {/* LANGUES */}
               <div className="home-exp-row" style={{padding:'24px 0'}}>
-                <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--text)',paddingTop:4}}>Langues</span>
+                <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',color:'var(--color-text-primary)',paddingTop:4}}>Langues</span>
                 <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
-                  <span className="badge" style={{background:'var(--p500)',color:'var(--on-accent)',fontWeight:500}}>Français — Natif</span>
-                  <span className="badge" style={{background:'var(--p50)',color:'var(--p600)'}}>Anglais — Professionnel</span>
+                  <span className="badge" style={{background:'var(--color-accent)',color:'var(--color-on-accent)',fontWeight:500}}>Français — Natif</span>
+                  <span className="badge" style={{background:'var(--color-background-muted)',color:'var(--color-text-primary)'}}>Anglais — Professionnel</span>
                 </div>
               </div>
             </div>
@@ -489,31 +490,31 @@ export default function Home() {
           <h2>Témoignages de mes collaborateurs</h2>
           <div style={{display:'flex',flexDirection:'column',gap:16}}>
             {/* Featured */}
-            <div style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--radius-md)',padding:32}}>
+            <div style={{background:'var(--color-background-card)',border:'1px solid var(--color-border)',borderRadius:'var(--radius-container)',padding:32}}>
               <div className="home-rec-featured-grid">
                 <div style={{display:'flex',flexDirection:'column',gap:14}}>
                   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
                     <div style={{display:'flex',gap:2}}>{[0,1,2,3,4].map(i=><span key={i} style={{color:'#F59E0B',fontSize:15}}>★</span>)}</div>
                     <img loading="lazy" src="/images/logo-pepyte.svg" alt="Pepyte" style={{height:22,width:'auto',objectFit:'contain',opacity:.85,flexShrink:0}}/>
                   </div>
-                  <p style={{fontSize:17,fontWeight:700,color:'var(--text)',lineHeight:1.45,letterSpacing:'-.015em'}}>« Une augmentation importante de la satisfaction des utilisateurs et de l'efficacité des processus de recrutement. »</p>
-                  <hr style={{border:'none',borderTop:'1px solid var(--border)'}}/>
+                  <p style={{fontSize:17,fontWeight:700,color:'var(--color-text-primary)',lineHeight:1.45,letterSpacing:'-.015em'}}>« Une augmentation importante de la satisfaction des utilisateurs et de l'efficacité des processus de recrutement. »</p>
+                  <hr style={{border:'none',borderTop:'1px solid var(--color-border)'}}/>
                   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
                     <div style={{display:'flex',alignItems:'center',gap:10}}>
-                      <img loading="lazy" src="/images/avatar-alexis.png" alt="Alexis Vaysse" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',flexShrink:0,border:'2px solid var(--border)'}}/>
+                      <img loading="lazy" src="/images/avatar-alexis.png" alt="Alexis Vaysse" style={{width:44,height:44,borderRadius:'50%',objectFit:'cover',flexShrink:0,border:'2px solid var(--color-border)'}}/>
                       <div>
-                        <p style={{fontSize:14,fontWeight:600,color:'var(--text)',lineHeight:1.2}}>Alexis Vaysse</p>
-                        <p style={{fontSize:11,color:'var(--muted)',fontWeight:300,marginTop:2}}>Co-CEO & Co-Founder · Pepyte</p>
+                        <p style={{fontSize:14,fontWeight:600,color:'var(--color-text-primary)',lineHeight:1.2}}>Alexis Vaysse</p>
+                        <p style={{fontSize:11,color:'var(--color-text-secondary)',fontWeight:300,marginTop:2}}>Co-CEO & Co-Founder · Pepyte</p>
                       </div>
                     </div>
-                    <a href="https://fr.linkedin.com/in/alexis-vaysse" target="_blank" rel="noopener" style={{display:'inline-flex',alignItems:'center',gap:5,fontSize:11,fontWeight:600,color:'var(--li-fg)',background:'var(--li-bg)',border:'1px solid var(--li-border)',borderRadius:'var(--radius-pill)',padding:'5px 10px',textDecoration:'none',whiteSpace:'nowrap',flexShrink:0}}>
+                    <a href="https://fr.linkedin.com/in/alexis-vaysse" target="_blank" rel="noopener" style={{display:'inline-flex',alignItems:'center',gap:5,fontSize:11,fontWeight:600,color:'var(--color-text-primary)',background:'var(--color-background-muted)',border:'1px solid var(--color-border)',borderRadius:'var(--radius-full)',padding:'5px 10px',textDecoration:'none',whiteSpace:'nowrap',flexShrink:0}}>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                       LinkedIn
                     </a>
                   </div>
                 </div>
                 <div className="home-rec-right">
-                  <p style={{fontSize:14,color:'var(--muted)',lineHeight:1.75,fontWeight:300,fontStyle:'italic'}}>Thomas a grandement amélioré notre plateforme de recrutement. Il a su comprendre les besoins des utilisateurs. Il a également collaboré efficacement avec notre équipe de développement. Nous avons obtenu une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement.</p>
+                  <p style={{fontSize:14,color:'var(--color-text-secondary)',lineHeight:1.75,fontWeight:300,fontStyle:'italic'}}>Thomas a grandement amélioré notre plateforme de recrutement. Il a su comprendre les besoins des utilisateurs. Il a également collaboré efficacement avec notre équipe de développement. Nous avons obtenu une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement.</p>
                 </div>
               </div>
             </div>
@@ -523,23 +524,23 @@ export default function Home() {
                 { logo:'/images/logo-pepyte.svg', logoAlt:'Pepyte', keyquote:'« Une capacité de travail impressionnante à une positivité contagieuse. »', quote:"Thomas est un Product Designer motivé, combinant une capacité de travail impressionnante à une positivité contagieuse. Son dévouement et son optimisme inspirent toute l'équipe. Fortement recommandé !", avatar:'/images/avatar-antoine.png', name:'Antoine Girard', role:'Co-CEO & Co-Founder · Pepyte', li:'https://www.linkedin.com/in/antoine-girard-202561143/' },
                 { logo:'/images/logo-weborama.svg', logoAlt:'Weborama', keyquote:'« Faire de l\'IA un véritable allié stratégique. »', quote:"Thomas a su faire de l'IA un véritable allié stratégique, l'intégrant avec maîtrise dans ses méthodes de conception pour créer des produits plus intelligents et optimiser les parcours utilisateurs.", avatar:'/images/avatar-donia.png', name:'Donia Ben Ghorbal', role:'Lead Product Designer · Weborama', li:'https://www.linkedin.com/in/donia-benghorbal-750ba1143/' },
               ].map(r => (
-                <div key={r.name} style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--radius-md)',padding:24,display:'flex',flexDirection:'column',gap:14}}>
+                <div key={r.name} style={{background:'var(--color-background-card)',border:'1px solid var(--color-border)',borderRadius:'var(--radius-container)',padding:24,display:'flex',flexDirection:'column',gap:14}}>
                   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
                     <div style={{display:'flex',gap:2}}>{[0,1,2,3,4].map(i=><span key={i} style={{color:'#F59E0B',fontSize:14}}>★</span>)}</div>
                     <img loading="lazy" src={r.logo} alt={r.logoAlt} style={{height:20,width:'auto',objectFit:'contain',opacity:.85,flexShrink:0}}/>
                   </div>
-                  <p style={{fontSize:15,fontWeight:700,color:'var(--text)',lineHeight:1.45,letterSpacing:'-.015em'}}>{r.keyquote}</p>
-                  <p style={{fontSize:13,color:'var(--muted)',lineHeight:1.75,fontWeight:300,fontStyle:'italic'}}>{r.quote}</p>
-                  <hr style={{border:'none',borderTop:'1px solid var(--border)'}}/>
+                  <p style={{fontSize:15,fontWeight:700,color:'var(--color-text-primary)',lineHeight:1.45,letterSpacing:'-.015em'}}>{r.keyquote}</p>
+                  <p style={{fontSize:13,color:'var(--color-text-secondary)',lineHeight:1.75,fontWeight:300,fontStyle:'italic'}}>{r.quote}</p>
+                  <hr style={{border:'none',borderTop:'1px solid var(--color-border)'}}/>
                   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
                     <div style={{display:'flex',alignItems:'center',gap:10}}>
-                      <img loading="lazy" src={r.avatar} alt={r.name} style={{width:38,height:38,borderRadius:'50%',objectFit:'cover',flexShrink:0,border:'2px solid var(--border)'}}/>
+                      <img loading="lazy" src={r.avatar} alt={r.name} style={{width:38,height:38,borderRadius:'50%',objectFit:'cover',flexShrink:0,border:'2px solid var(--color-border)'}}/>
                       <div>
-                        <p style={{fontSize:14,fontWeight:600,color:'var(--text)',lineHeight:1.2}}>{r.name}</p>
-                        <p style={{fontSize:11,color:'var(--muted)',fontWeight:300,marginTop:2}}>{r.role}</p>
+                        <p style={{fontSize:14,fontWeight:600,color:'var(--color-text-primary)',lineHeight:1.2}}>{r.name}</p>
+                        <p style={{fontSize:11,color:'var(--color-text-secondary)',fontWeight:300,marginTop:2}}>{r.role}</p>
                       </div>
                     </div>
-                    <a href={r.li} target="_blank" rel="noopener" style={{display:'inline-flex',alignItems:'center',gap:5,fontSize:11,fontWeight:600,color:'var(--li-fg)',background:'var(--li-bg)',border:'1px solid var(--li-border)',borderRadius:'var(--radius-pill)',padding:'5px 10px',textDecoration:'none',whiteSpace:'nowrap',flexShrink:0}}>
+                    <a href={r.li} target="_blank" rel="noopener" style={{display:'inline-flex',alignItems:'center',gap:5,fontSize:11,fontWeight:600,color:'var(--color-text-primary)',background:'var(--color-background-muted)',border:'1px solid var(--color-border)',borderRadius:'var(--radius-full)',padding:'5px 10px',textDecoration:'none',whiteSpace:'nowrap',flexShrink:0}}>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                       LinkedIn
                     </a>
@@ -554,23 +555,23 @@ export default function Home() {
       <hr className="divider"/>
 
       {/* CONTACT */}
-      <section id="contact" style={{background:'var(--p50)',borderTop:'1px solid var(--p100)',position:'relative',overflow:'hidden'}}>
-        <div style={{position:'absolute',top:-60,right:-60,width:280,height:280,background:'radial-gradient(circle,var(--p100) 0%,transparent 70%)',pointerEvents:'none'}}/>
+      <section id="contact" style={{background:'var(--color-background-muted)',borderTop:'1px solid var(--color-background-muted)',position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',top:-60,right:-60,width:280,height:280,background:'radial-gradient(circle,var(--color-background-muted) 0%,transparent 70%)',pointerEvents:'none'}}/>
         <div className="container">
           <div style={{maxWidth:480}}>
             <p className="section-label">Contact</p>
             <h2>Travaillons ensemble</h2>
-            <p style={{color:'var(--muted)',fontSize:16,marginBottom:32,fontWeight:300}}>Disponible pour des missions freelance, des opportunités CDI ou des collaborations ponctuelles à Paris.</p>
+            <p style={{color:'var(--color-text-secondary)',fontSize:16,marginBottom:32,fontWeight:300}}>Disponible pour des missions freelance, des opportunités CDI ou des collaborations ponctuelles à Paris.</p>
             <div style={{display:'flex',flexDirection:'column',gap:12}}>
               <a href="https://mail.google.com/mail/?view=cm&to=reynier.design@gmail.com" target="_blank" rel="noopener" className="contact-link-item" onClick={() => trackEvent.contactClick('contact_section')}>
                 <svg viewBox="0 0 24 24" style={{width:18,height:18,stroke:'currentColor',fill:'none',strokeWidth:1.8,flexShrink:0}}><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
                 <span style={{flex:1}}>reynier.design@gmail.com</span>
-                <small style={{fontSize:12,color:'var(--muted)'}}>Email</small>
+                <small style={{fontSize:12,color:'var(--color-text-secondary)'}}>Email</small>
               </a>
               <a href="https://www.linkedin.com/in/thomas-reynier-product-design/" target="_blank" rel="noopener" className="contact-link-item" onClick={() => trackEvent.linkedinClick('contact_section')}>
                 <svg viewBox="0 0 24 24" style={{width:18,height:18,stroke:'currentColor',fill:'none',strokeWidth:1.8,flexShrink:0}}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
                 <span style={{flex:1}}>LinkedIn</span>
-                <small style={{fontSize:12,color:'var(--muted)'}}>Réseau professionnel</small>
+                <small style={{fontSize:12,color:'var(--color-text-secondary)'}}>Réseau professionnel</small>
               </a>
             </div>
           </div>
@@ -583,15 +584,15 @@ export default function Home() {
 }
 
 const ROLE_STYLES = {
-  'project-role-pepyte': { background:'var(--role-pepyte-bg)', color:'var(--role-pepyte-fg)', border:'1px solid var(--role-pepyte-border)' },
-  'project-role-weborama': { background:'var(--role-weborama-bg)', color:'var(--role-weborama-fg)', border:'1px solid var(--role-weborama-border)' },
-  'project-role-nectar': { background:'var(--role-nectar-bg)', color:'var(--role-nectar-fg)', border:'1px solid var(--role-nectar-border)' },
-  'project-role-portfolio': { background:'var(--role-portfolio-bg)', color:'var(--role-portfolio-fg)', border:'1px solid var(--role-portfolio-border)' },
+  'project-role-pepyte': { background:'var(--color-background-muted)', color:'var(--color-text-primary)', border:'1px solid var(--color-border)' },
+  'project-role-weborama': { background:'var(--color-background-muted)', color:'var(--color-text-primary)', border:'1px solid var(--color-border)' },
+  'project-role-nectar': { background:'var(--color-background-muted)', color:'var(--color-text-primary)', border:'1px solid var(--color-border)' },
+  'project-role-portfolio': { background:'var(--color-background-muted)', color:'var(--color-text-primary)', border:'1px solid var(--color-border)' },
 };
 
 function HeroBtn({ onClick, primary, href, target, rel, children }) {
   const [pressed, setPressed] = useState(false);
-  const base = { display:'inline-flex', alignItems:'center', gap:8, padding:'11px 22px', borderRadius:'var(--radius-sm)', fontSize:15, fontWeight:500, border:'none', cursor:'pointer', fontFamily:'inherit', textDecoration:'none', transition:'background 0.15s,color 0.15s,transform 0.1s', transform: pressed ? 'scale(0.97)' : 'scale(1)' };
+  const base = { display:'inline-flex', alignItems:'center', gap:8, padding:'11px 22px', borderRadius:'var(--radius-element)', fontSize:15, fontWeight:500, border:'none', cursor:'pointer', fontFamily:'inherit', textDecoration:'none', transition:'background 0.15s,color 0.15s,transform 0.1s', transform: pressed ? 'scale(0.97)' : 'scale(1)' };
   const style = primary
     ? { ...base, border:'1px solid transparent' }
     : (({ border, ...rest }) => rest)(base);
@@ -654,9 +655,9 @@ function LockedCaseCard() {
         onClick={() => setShowModal(true)}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setShowModal(true); } }}
         style={{
-          background:'var(--bg)', display:'flex', flexDirection:'column',
-          borderRadius:'var(--radius-md)',
-          border: hovered ? '1px solid var(--blue)' : '1px solid var(--border)',
+          background:'var(--color-background-body)', display:'flex', flexDirection:'column',
+          borderRadius:'var(--radius-container)',
+          border: hovered ? '1px solid var(--color-text-primary)' : '1px solid var(--color-border)',
           overflow:'hidden', cursor:'pointer',
           transition:'border-color 0.2s,box-shadow 0.2s,transform 0.2s',
           boxShadow: hovered ? '0 8px 32px rgba(79,70,229,0.12)' : 'none',
@@ -668,11 +669,11 @@ function LockedCaseCard() {
         onMouseUp={() => setPressed(false)}
       >
         {/* Blurred thumbnail */}
-        <div style={{ width:'100%', height:200, background:'var(--bg-soft)', borderBottom:'1px solid var(--border)', overflow:'hidden', flexShrink:0, position:'relative' }}>
+        <div style={{ width:'100%', height:200, background:'var(--color-background-muted)', borderBottom:'1px solid var(--color-border)', overflow:'hidden', flexShrink:0, position:'relative' }}>
           <img loading="lazy"
             src="/images/pepyte-sig-apres.jpg"
             alt=""
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top left', filter: 'var(--locked-thumb-filter)', transform: 'scale(1.08)', display: 'block' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top left', filter: 'blur(10px) brightness(.55)', transform: 'scale(1.08)', display: 'block' }}
           />
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
             <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,.15)', backdropFilter: 'blur(4px)', border: '1.5px solid rgba(255,255,255,.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -689,22 +690,22 @@ function LockedCaseCard() {
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:8 }}>
             <div style={{ display:'flex', alignItems:'center', gap:8, flex:1, minWidth:0 }}>
               <img loading="lazy" src="/images/logo-pepyte.svg" alt="Pepyte" style={{ width:22, height:22, borderRadius:5, objectFit:'contain', flexShrink:0 }}/>
-              <span style={{ fontSize:11, fontWeight:600, padding:'3px 10px', borderRadius:20, whiteSpace:'nowrap', background:'var(--n-soft)', color:'var(--n-muted)', border:'1px solid var(--border)' }}>Présentée en entretien</span>
+              <span style={{ fontSize:11, fontWeight:600, padding:'3px 10px', borderRadius:20, whiteSpace:'nowrap', background:'var(--color-background-muted)', color:'var(--color-text-secondary)', border:'1px solid var(--color-border)' }}>Présentée en entretien</span>
             </div>
-            <span style={{ fontSize:12, color:'var(--muted)', fontWeight:400, whiteSpace:'nowrap', flexShrink:0 }}>Juin 2026</span>
+            <span style={{ fontSize:12, color:'var(--color-text-secondary)', fontWeight:400, whiteSpace:'nowrap', flexShrink:0 }}>Juin 2026</span>
           </div>
-          <p style={{ fontSize:18, fontWeight:600, color:'var(--text)', letterSpacing:'-0.025em', lineHeight:1.2 }}>Mon nouveau process IA</p>
-          <p style={{ fontSize:13, color:'var(--muted)', lineHeight:1.6, fontWeight:300 }}>
+          <p style={{ fontSize:18, fontWeight:600, color:'var(--color-text-primary)', letterSpacing:'-0.025em', lineHeight:1.2 }}>Mon nouveau process IA</p>
+          <p style={{ fontSize:13, color:'var(--color-text-secondary)', lineHeight:1.6, fontWeight:300 }}>
             Comment transformer un dashboard de pilotage aveugle en outil de décision — feature conçue de A à Z, de l'insight à la mise en production.
           </p>
           <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginTop:4 }}>
             {['Product Design', 'Logique métier', 'Prototypage'].map(t => (
-              <span key={t} className="badge" style={{ background: 'var(--blue-light)', color: 'var(--badge-fg)' }}>{t}</span>
+              <span key={t} className="badge" style={{ background: 'var(--color-background-muted)', color: 'var(--color-text-primary)' }}>{t}</span>
             ))}
           </div>
         </div>
         <div style={{ padding:'0 20px 20px' }}>
-          <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:14, fontWeight:500, color:'var(--blue)' }}>
+          <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:14, fontWeight:500, color:'var(--color-text-primary)' }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
@@ -721,20 +722,20 @@ function LockedCaseCard() {
         >
           <div
             style={{
-              background:'var(--surface)', borderRadius: 16, padding: isMobile ? '28px 20px' : '36px 32px', width: '100%', maxWidth: 380,
+              background:'var(--color-background-card)', borderRadius: 16, padding: isMobile ? '28px 20px' : '36px 32px', width: '100%', maxWidth: 380,
               boxShadow: '0 24px 80px rgba(0,0,0,.2)',
               animation: shake ? 'shake .4s ease' : 'none',
             }}
           >
             <style>{`@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}`}</style>
             <div style={{ textAlign: 'center', marginBottom: 24 }}>
-              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--n-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--color-background-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#374151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
               </div>
-              <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink)', marginBottom: 6 }}>Accès sur demande</p>
-              <p style={{ fontSize: 13, color: 'var(--n-muted)', lineHeight: 1.6 }}>Cette étude de cas se présente uniquement en entretien. Si vous avez un code d'accès, entrez-le ci-dessous.</p>
+              <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 6 }}>Accès sur demande</p>
+              <p style={{ fontSize: 13, color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Cette étude de cas se présente uniquement en entretien. Si vous avez un code d'accès, entrez-le ci-dessous.</p>
             </div>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <input
@@ -745,7 +746,7 @@ function LockedCaseCard() {
                 placeholder="Code d'accès"
                 style={{
                   width: '100%', padding: '11px 14px', borderRadius: 8, fontSize: 15,
-                  border: error ? '1.5px solid #EF4444' : '1.5px solid var(--border)',
+                  border: error ? '1.5px solid #EF4444' : '1.5px solid var(--color-border)',
                   outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box',
                   background: error ? '#FEF2F2' : '#fff',
                   transition: 'border-color .15s, background .15s',
@@ -756,16 +757,16 @@ function LockedCaseCard() {
                 type="submit"
                 style={{
                   width: '100%', padding: '11px', borderRadius: 8, fontSize: 14, fontWeight: 600,
-                  background: 'var(--ink)', color:'var(--on-accent)', border: 'none', cursor: 'pointer',
+                  background: 'var(--color-accent)', color:'var(--color-on-accent)', border: 'none', cursor: 'pointer',
                   fontFamily: 'inherit', marginTop: 4,
                 }}
               >
                 Accéder à l'étude de cas
               </button>
             </form>
-            <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--n-subtle)', marginTop: 16 }}>
+            <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--color-text-secondary)', marginTop: 16 }}>
               Pas encore de code ?{' '}
-              <a href="https://mail.google.com/mail/?view=cm&to=reynier.design@gmail.com" target="_blank" rel="noopener" style={{ color: 'var(--p500)', textDecoration: 'none', fontWeight: 500 }}>
+              <a href="https://mail.google.com/mail/?view=cm&to=reynier.design@gmail.com" target="_blank" rel="noopener" style={{ color: 'var(--color-text-primary)', textDecoration: 'none', fontWeight: 500 }}>
                 Contactez Thomas
               </a>
             </p>
@@ -789,16 +790,16 @@ function ProjectCard({ p }) {
       onMouseDown={() => setPressed(true)}
       onMouseUp={() => setPressed(false)}
       style={{
-        background:'var(--bg)', display:'flex', flexDirection:'column',
-        borderRadius:'var(--radius-md)',
-        border: hovered ? '1px solid var(--blue)' : '1px solid var(--border)',
+        background:'var(--color-background-body)', display:'flex', flexDirection:'column',
+        borderRadius:'var(--radius-container)',
+        border: hovered ? '1px solid var(--color-text-primary)' : '1px solid var(--color-border)',
         overflow:'hidden', textDecoration:'none', color:'inherit',
         transition:'border-color 0.2s,box-shadow 0.2s,transform 0.2s',
         boxShadow: hovered ? '0 8px 32px rgba(79,70,229,0.12)' : 'none',
         transform: pressed ? 'scale(0.98)' : hovered ? 'translateY(-4px)' : 'none',
       }}
     >
-      <div style={{width:'100%',height:200,background:'var(--bg-soft)',borderBottom:'1px solid var(--border)',overflow:'hidden',flexShrink:0}}>
+      <div style={{width:'100%',height:200,background:'var(--color-background-muted)',borderBottom:'1px solid var(--color-border)',overflow:'hidden',flexShrink:0}}>
         <img loading="lazy" src={p.thumb} alt={p.name} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',display:'block',transition:'transform 0.4s ease',transform:hovered?'scale(1.04)':'scale(1)'}}/>
       </div>
       <div style={{padding:20,display:'flex',flexDirection:'column',gap:10,flex:1}}>
@@ -807,16 +808,16 @@ function ProjectCard({ p }) {
             <img loading="lazy" src={p.logo} alt={p.name} style={{width:22,height:22,borderRadius:5,objectFit:'contain',flexShrink:0}}/>
             <span style={{fontSize:11,fontWeight:600,padding:'3px 10px',borderRadius:20,whiteSpace:'nowrap',...ROLE_STYLES[p.roleClass]}}>{p.role}</span>
           </div>
-          <span style={{fontSize:12,color:'var(--muted)',fontWeight:400,whiteSpace:'nowrap',flexShrink:0}}>{p.duration}</span>
+          <span style={{fontSize:12,color:'var(--color-text-secondary)',fontWeight:400,whiteSpace:'nowrap',flexShrink:0}}>{p.duration}</span>
         </div>
-        <p style={{fontSize:18,fontWeight:600,color:'var(--text)',letterSpacing:'-0.025em',lineHeight:1.2}}>{p.name}</p>
-        <p style={{fontSize:13,color:'var(--muted)',lineHeight:1.6,fontWeight:300}}>{p.desc}</p>
+        <p style={{fontSize:18,fontWeight:600,color:'var(--color-text-primary)',letterSpacing:'-0.025em',lineHeight:1.2}}>{p.name}</p>
+        <p style={{fontSize:13,color:'var(--color-text-secondary)',lineHeight:1.6,fontWeight:300}}>{p.desc}</p>
         <div style={{display:'flex',flexWrap:'wrap',gap:6,marginTop:4}}>
-          {p.tags.map(t => <span key={t} className="badge" style={{background:'var(--blue-light)',color:'var(--badge-fg)'}}>{t}</span>)}
+          {p.tags.map(t => <span key={t} className="badge" style={{background:'var(--color-background-muted)',color:'var(--color-text-primary)'}}>{t}</span>)}
         </div>
       </div>
       <div style={{padding:'0 20px 20px'}}>
-        <span style={{display:'inline-flex',alignItems:'center',gap:6,fontSize:14,fontWeight:500,color:'var(--blue)'}}>
+        <span style={{display:'inline-flex',alignItems:'center',gap:6,fontSize:14,fontWeight:500,color:'var(--color-text-primary)'}}>
           Voir le projet
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{transition:'transform 0.2s',transform:hovered?'translateX(4px)':'none'}}><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
@@ -833,12 +834,12 @@ function SkillTag({ skill, active, isCore, onToggle }) {
 
   // Tokens: p500=#4F46E5 · p600=#4338CA · p700=#3730A3 · p50=#EEF2FF · p100=#E0E7FF · p200=#C7D2FE
   const coreStyle = active
-    ? { ...base, background: pressed ? 'var(--p700)' : hovered ? 'var(--p600)' : 'var(--p600)', color:'var(--on-accent)', borderColor:'var(--p500)' }
-    : { ...base, background: pressed ? 'var(--p700)' : hovered ? 'var(--p600)' : 'var(--p500)', color:'var(--on-accent)', borderColor:'var(--p500)' };
+    ? { ...base, background: pressed ? 'var(--color-text-primary)' : hovered ? 'var(--color-text-primary)' : 'var(--color-text-primary)', color:'var(--color-on-accent)', borderColor:'var(--color-text-primary)' }
+    : { ...base, background: pressed ? 'var(--color-text-primary)' : hovered ? 'var(--color-text-primary)' : 'var(--color-text-primary)', color:'var(--color-on-accent)', borderColor:'var(--color-text-primary)' };
 
   const secStyle = active
-    ? { ...base, background: pressed ? 'var(--p200)' : hovered ? 'var(--p100)' : 'var(--p100)', color: pressed ? 'var(--p700)' : 'var(--p600)', borderColor:'var(--p200)' }
-    : { ...base, background: pressed ? 'var(--p200)' : hovered ? 'var(--p100)' : 'var(--p50)', color: pressed || hovered ? 'var(--p700)' : 'var(--p600)', borderColor:'var(--p200)' };
+    ? { ...base, background: pressed ? 'var(--color-border-emphasized)' : hovered ? 'var(--color-background-muted)' : 'var(--color-background-muted)', color: pressed ? 'var(--color-text-primary)' : 'var(--color-text-primary)', borderColor:'var(--color-border-emphasized)' }
+    : { ...base, background: pressed ? 'var(--color-border-emphasized)' : hovered ? 'var(--color-background-muted)' : 'var(--color-background-muted)', color: pressed || hovered ? 'var(--color-text-primary)' : 'var(--color-text-primary)', borderColor:'var(--color-border-emphasized)' };
 
   return (
     <button

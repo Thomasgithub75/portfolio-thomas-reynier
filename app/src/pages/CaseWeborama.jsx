@@ -67,7 +67,7 @@ export default function CaseWeborama() {
               <li>974 composants audités sur 4 applications</li>
               <li>−80 % de composants après rationalisation : de 974 composants à 195 variants</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/weborama-audit-1.webp" caption="Atelier de co-construction — unification des composants Badge et Tag"/>
             </div>
           </div>
@@ -84,8 +84,8 @@ export default function CaseWeborama() {
               <li>7 templates réutilisables</li>
               <li>Documenté dans Zeroheight (design) et Storybook (développement)</li>
             </ul>
-            <p style={{marginTop:16}}><strong>Exemple</strong> : un parcours pour exporter des données vers des destinations externes (S3, Yandex…), conçu en 2 étapes avec les templates du DS, sans brique à recréer.</p>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <p><strong>Exemple</strong> : un parcours pour exporter des données vers des destinations externes (S3, Yandex…), conçu en 2 étapes avec les templates du DS, sans brique à recréer.</p>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/weborama-ds-avant.webp" caption="Bibliothèque de composants — avant"/>
               <IllustrationItem src="/images/weborama-ds-unifie-1.webp" caption="Design System unifié — après"/>
             </div>
@@ -103,7 +103,7 @@ export default function CaseWeborama() {
               <li>100 % des propositions acceptées par les équipes Produit et Commerciale</li>
               <li>3 écrans supprimés, sans perte de fonctionnalité</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/weborama-ux-1.webp" caption="Analyse des parcours et des frictions"/>
             </div>
           </div>
@@ -119,8 +119,8 @@ export default function CaseWeborama() {
               <li>100 % des prototypes générés conformes au Design System</li>
               <li>De plusieurs jours à quelques heures pour un prototype</li>
             </ul>
-            <p style={{marginTop:16}}><strong>Exemple</strong> : la génération d'audience à partir d'un brief en langage naturel. L'IA produit une persona, estime le volume et écrit les règles de segmentation, sans outil tiers.</p>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <p><strong>Exemple</strong> : la génération d'audience à partir d'un brief en langage naturel. L'IA produit une persona, estime le volume et écrit les règles de segmentation, sans outil tiers.</p>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/weborama-ideation-2.webp" caption="Génération d'audience par IA — saisie du brief"/>
               <IllustrationItem src="/images/weborama-ideation-3.webp" caption="Résultat de la génération d'audience"/>
             </div>

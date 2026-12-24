@@ -106,12 +106,17 @@ function Usage({ items, code }) {
 // ── Tokens ───────────────────────────────────────────────────────────────────
 
 const COLOR_GROUPS = [
-  { label: 'Surfaces', tokens: ['--color-background-body', '--color-background-surface', '--color-background-muted', '--color-background-inverted'] },
+  { label: 'Surfaces', tokens: ['--color-background-body', '--color-background-card', '--color-background-muted', '--color-background-inverted'] },
   { label: 'Texte & icônes', tokens: ['--color-text-primary', '--color-text-secondary', '--color-text-accent', '--color-on-accent'] },
-  { label: 'Accent & bordures', tokens: ['--color-accent', '--color-accent-muted', '--color-border', '--color-border-emphasized'] },
+  { label: 'Accent & bordures', tokens: ['--color-accent', '--color-accent-muted', '--color-border', '--color-border-emphasized', '--color-border-accent'] },
+  { label: 'Marque', tokens: ['--color-brand', '--color-ink', '--color-paper', '--color-status-online'] },
+  { label: 'Verre & voiles', tokens: ['--color-glass', '--color-glass-border', '--color-on-glass', '--color-on-glass-secondary', '--color-scrim', '--color-scrim-soft'] },
   { label: 'Catégories (badges)', tokens: ['--color-background-blue', '--color-background-purple', '--color-background-teal', '--color-background-orange'] },
 ];
-const RADII = ['--radius-inner', '--radius-element', '--radius-container', '--radius-full'];
+const RADII = ['--radius-inner', '--radius-element', '--radius-container', '--radius-page', '--radius-full'];
+const SPACING = ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-2-5', '--spacing-3', '--spacing-3-5', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8', '--spacing-10', '--spacing-12', '--spacing-14', '--spacing-16', '--spacing-20', '--spacing-24', '--spacing-30', '--spacing-36'];
+const TEXT_SIZES = ['--text-2xs', '--text-xs', '--text-sm', '--text-md', '--text-base', '--text-lg', '--text-xl', '--text-2xl', '--text-3xl', '--text-4xl', '--text-5xl', '--text-6xl'];
+const SHADOWS = ['--shadow-soft', '--shadow-raised', '--shadow-raised-hover', '--shadow-overlay', '--shadow-glass'];
 
 // Valeur résolue d'un token dans le thème courant (clair ou sombre)
 function useTokenValues(names) {
@@ -125,7 +130,10 @@ function useTokenValues(names) {
       const next = {};
       for (const name of names) {
         probe.style.color = `var(${name})`;
-        next[name] = name.startsWith('--radius') ? getComputedStyle(root).getPropertyValue(name).trim() : getComputedStyle(probe).color;
+        if (name.startsWith('--color-')) next[name] = getComputedStyle(probe).color;
+        else if (name.startsWith('--spacing-')) { probe.style.width = `var(${name})`; next[name] = getComputedStyle(probe).width; }
+        else if (name.startsWith('--text-')) { probe.style.fontSize = `var(${name})`; next[name] = getComputedStyle(probe).fontSize; }
+        else next[name] = getComputedStyle(root).getPropertyValue(name).trim();
       }
       probe.remove();
       setValues(next);
@@ -162,9 +170,11 @@ function Colors() {
       ))}
       <Usage
         items={[
-          'Toujours passer par un token (var(--color-…)) : jamais de couleur en dur dans une page.',
-          'Les valeurs se règlent dans theme/astryxTheme.js, en paires [clair, sombre].',
-          'Le dégradé de marque (--brand-gradient) est réservé au bouton primary et au mot « IA » du titre.',
+          'Toujours passer par un token (var(--color-…)) : jamais de couleur en dur, ni dans le CSS ni dans une page.',
+          'Une seule source : theme/astryxTheme.js, en paires [clair, sombre]. Le CSS maison utilise les mêmes tokens que les composants Astryx.',
+          'Le rouge du logo (--color-brand) est réservé au carré : puces, fin des titres, bouton principal, contour de focus. Jamais en fond ni en texte courant.',
+          'Encre et papier (--color-ink, --color-paper) ne s\'inversent pas avec le mode : bouton blanc de la barre flottante, fond blanc des captures.',
+          'Le verre sombre (--color-glass) est la seule surface translucide : barre flottante, toast, bulle de sélection, fermeture de la lightbox.',
         ]}
       />
     </DocSection>
@@ -173,7 +183,7 @@ function Colors() {
 
 function Typography() {
   return (
-    <DocSection id="typographie" label="Fondations" title="Typographie" subtitle="Outfit pour tout le site ; Albert Sans uniquement dans l'Intro.">
+    <DocSection id="typographie" label="Fondations" title="Typographie" subtitle="Bricolage Grotesque pour les titres, Instrument Sans pour le texte.">
       <Card padding={6}>
         <VStack gap={4}>
           <VStack gap={0.5}><Text type="supporting">Heading · display-1 — titre du hero</Text><Heading level={3} type="display-1">Product Designer</Heading></VStack>
@@ -188,11 +198,74 @@ function Typography() {
           <VStack gap={0.5}><Text type="supporting">section-label (maison)</Text><p className="section-label">Études de cas</p></VStack>
         </VStack>
       </Card>
+      <TextScale />
       <Usage
         items={[
           'Titres : Heading avec un level (structure du document) et un type display-1/2/3 pour la taille.',
-          'Les tailles display sont celles du site, réglées dans theme/astryxTheme.js (components.heading).',
+          'Les tailles display sont fluides : tokens --text-display-1-size à 3, réglés dans theme/astryxTheme.js.',
           'Texte : Text avec un type sémantique (body, large, label, supporting) plutôt que des tailles à la main.',
+          'CSS maison (hero, études de cas, barres) : l\'échelle --text-* ci-dessus. Une taille hors échelle s\'ajoute au thème, pas à la page.',
+        ]}
+      />
+    </DocSection>
+  );
+}
+
+function TextScale() {
+  const values = useTokenValues(TEXT_SIZES);
+  return (
+    <VStack gap={2}>
+      <Text type="label" color="secondary">Échelle du CSS maison (--text-*)</Text>
+      <VStack gap={1}>
+        {TEXT_SIZES.map(name => (
+          <HStack key={name} gap={4} vAlign="center">
+            <span className="ds-scale-name"><Text type="code" size="xsm" color="secondary">{name.replace('--', '')} · {values[name] || '…'}</Text></span>
+            <span className="ds-text-sample" style={{ fontSize: `var(${name})` }}>Design systems</span>
+          </HStack>
+        ))}
+      </VStack>
+    </VStack>
+  );
+}
+
+function Spacing() {
+  const values = useTokenValues(SPACING);
+  return (
+    <DocSection id="espacements" label="Fondations" title="Espacements" subtitle="La grille de 4 px d'Astryx, complétée des pas dont le site a besoin.">
+      <VStack gap={1}>
+        {SPACING.map(name => (
+          <HStack key={name} gap={4} vAlign="center">
+            <span className="ds-scale-name"><Text type="code" size="xsm" color="secondary">{name.replace('--', '')} · {values[name] || '…'}</Text></span>
+            <span className="ds-spacing-bar" style={{ width: `var(${name})` }} />
+          </HStack>
+        ))}
+      </VStack>
+      <Usage
+        items={[
+          'Le nom suit la règle d\'Astryx : n × 4 px (spacing-4 = 16 px, spacing-2-5 = 10 px).',
+          'Padding, marges et gaps passent tous par un token. Seuls 0 et le filet de 1 px s\'écrivent en dur.',
+          'Une valeur hors grille (7 px, 18 px) s\'arrondit au pas le plus proche plutôt que d\'ajouter un token.',
+        ]}
+      />
+    </DocSection>
+  );
+}
+
+function Shadows() {
+  return (
+    <DocSection id="ombres" label="Fondations" title="Ombres">
+      <Grid columns={{ minWidth: 160, max: 5 }} gap={4}>
+        {SHADOWS.map(name => (
+          <VStack key={name} gap={2}>
+            <span className={`ds-shadow${name === '--shadow-glass' ? ' is-glass' : ''}`} style={{ boxShadow: `var(${name})` }} />
+            <Text size="sm" weight="semibold">{name.replace('--shadow-', '')}</Text>
+          </VStack>
+        ))}
+      </Grid>
+      <Usage
+        items={[
+          'soft : pastille posée sur la photo. raised : carte au repos ; raised-hover : la même au survol.',
+          'overlay : ce qui passe au-dessus de la page (recherche, lightbox). glass : surfaces en verre sombre.',
         ]}
       />
     </DocSection>
@@ -212,7 +285,7 @@ function Radii() {
           </VStack>
         ))}
       </HStack>
-      <Usage items={['element (8px) : boutons, champs, vignettes.', 'container (12px) : cartes.', 'full : badges, pastilles, avatars.']} />
+      <Usage items={['Les coins reprennent ceux du logo (22 % du carré), ramenés à la taille des composants.', 'inner (6 px) : badges, kbd, petites pastilles. element (11 px) : boutons, champs, vignettes.', 'container (16 px) : cartes. page (28 px) : grands panneaux. full : pilules, avatars.']} />
     </DocSection>
   );
 }
@@ -221,7 +294,7 @@ function Radii() {
 
 function Buttons() {
   return (
-    <DocSection id="button" title="Button & IconButton" subtitle="Primary (dégradé de marque) · Secondary (tonal violet) · Ghost.">
+    <DocSection id="button" title="Button & IconButton" subtitle="Primary (aplat d'encre et carré rouge) · Secondary (contour d'encre) · Ghost.">
       <Demo label="Variantes">
         <Button label="Voir mes projets" variant="primary" icon={<GridViewOutlinedIcon sx={{ fontSize: 16 }} />} />
         <Button label="LinkedIn" variant="secondary" icon={<LinkedInIcon sx={{ fontSize: 16 }} />} />
@@ -363,7 +436,7 @@ function HouseComponents() {
       <Divider />
       <VStack gap={2}>
         <Text type="label" color="secondary">StreamingText — sous-titre du hero</Text>
-        <StreamingText variant="type" segments={STREAMING_DEMO} typos={STREAMING_TYPOS} replayKey={replay} style={{ fontSize: 20, fontWeight: 600, color: 'var(--color-text-accent)' }} />
+        <StreamingText variant="type" segments={STREAMING_DEMO} typos={STREAMING_TYPOS} replayKey={replay} className="ds-streaming-demo" />
         <HStack><Button label="Rejouer" variant="secondary" size="sm" onClick={() => setReplay(k => k + 1)} /></HStack>
       </VStack>
       <Divider />
@@ -381,7 +454,8 @@ function HouseComponents() {
       <VStack gap={2}>
         <Text type="label" color="secondary">Autres</Text>
         <ul className="ds-usage">
-          <li><Text><b>Navbar</b> — barre en verre au défilement, menu mobile, bouton clair/sombre (layouts/Navbar.jsx).</Text></li>
+          <li><Text><b>Navbar</b> — barre du haut (recherche, Inspecter, clair/sombre) et barre flottante en verre (layouts/Navbar.jsx).</Text></li>
+          <li><Text><b>Inspector</b> — bouton Inspecter de la barre du haut, sur ordinateur : au survol, le nom du composant et le token de chaque valeur, lus dans les règles CSS qui s'appliquent (components/Inspector).</Text></li>
           <li><Text><b>AccessGate</b> — écran de code des pages privées, en composants Astryx (components/AccessGate).</Text></li>
           <li><Text><b>Styles éditoriaux des études de cas</b> — sections, étapes, citations, illustrations (classes case-* de global.css).</Text></li>
         </ul>
@@ -421,11 +495,12 @@ function Patterns() {
   return (
     <DocSection id="patterns" label="Architecture" title="Patterns de pages">
       <ul className="ds-usage">
-        <li><Text><b>AstryxPage</b> (layouts/AstryxPage.jsx) — gabarit de toutes les pages : Navbar, thème Astryx qui suit le mode clair/sombre, footer.</Text></li>
+        <li><Text><b>AstryxPage</b> (layouts/AstryxPage.jsx) — gabarit de toutes les pages : Navbar, contenu, footer.</Text></li>
         <li><Text><b>CaseLayout + CaseHeader</b> (layouts/CaseLayout.jsx) — études de cas : en-tête commun, sommaire, retour en haut, appel à contact, autres projets.</Text></li>
         <li><Text><b>Contenu</b> — textes de l'accueil dans data/home.js ; CV et étude de cas Etam synchronisés depuis le dépôt « thomas » (app/content).</Text></li>
         <li><Text><b>Couches CSS</b> — styles/layers.css fixe l'ordre reset → astryx-base → astryx-theme.</Text></li>
-        <li><Text><b>Mode clair/sombre</b> — hooks/useColorMode (sombre par défaut), attribut data-site-theme sur &lt;html&gt;.</Text></li>
+        <li><Text><b>Thème</b> — un seul &lt;Theme&gt; Astryx pour tout le site (App.jsx) : ses tokens sont posés sur &lt;html&gt; et servent aussi au CSS maison.</Text></li>
+        <li><Text><b>Mode clair/sombre</b> — hooks/useColorMode (réglage du système à la première visite, puis le choix du visiteur), attribut data-site-theme sur &lt;html&gt;.</Text></li>
       </ul>
       <CodeBlock
         language="jsx"
@@ -443,7 +518,7 @@ export default function NouvellePage() {
   );
 }
 
-const NAV = [['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['rayons', 'Rayons'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['patterns', 'Patterns']];
+const NAV = [['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['espacements', 'Espacements'], ['rayons', 'Rayons'], ['ombres', 'Ombres'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['patterns', 'Patterns']];
 
 function DesignSystemContent() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -466,7 +541,9 @@ function DesignSystemContent() {
       <div className="ax-container ds-body">
         <Colors />
         <Typography />
+        <Spacing />
         <Radii />
+        <Shadows />
         <Icons />
         <Buttons />
         <Badges />

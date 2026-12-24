@@ -10,6 +10,7 @@ export function showToast(text) {
   if (!zone) {
     zone = document.createElement('div');
     zone.className = 'd-toast';
+    zone.dataset.ds = 'Toast';
     zone.setAttribute('role', 'status');
     zone.setAttribute('aria-live', 'polite');
     document.body.appendChild(zone);

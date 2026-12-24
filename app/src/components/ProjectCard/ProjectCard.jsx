@@ -31,7 +31,7 @@ function waitFor(selector, timeout = 1500) {
 // soon : étude annoncée mais pas encore publiée (« Bientôt disponible ») : la carte n'est pas un lien.
 function SoonCard({ project }) {
   return (
-    <div className="ax-project-link ax-project-soon" role="group" aria-label={`${project.name} : étude de cas bientôt disponible`}>
+    <div className="ax-project-link ax-project-soon" data-ds="ProjectCard / bientôt" role="group" aria-label={`${project.name} : étude de cas bientôt disponible`}>
       <Card padding={0} variant="muted" height="100%">
         <div className="ax-thumb">
           <VStack gap={1} hAlign="center"><HourglassEmptyOutlined /><Text type="label" color="secondary">Étude en préparation</Text></VStack>
@@ -74,7 +74,7 @@ export default function ProjectCard({ project, locked, soon }) {
   const when = locked ? project.date : [project.dates, project.duration].filter(Boolean).join(' · ');
   const cta = locked ? 'Entrer le code' : project.readingTime ? `Lire l'étude · ${project.readingTime}` : 'Voir le projet';
   return (
-    <RouterLink to={project.href} className="ax-project-link" onClick={open}>
+    <RouterLink to={project.href} className="ax-project-link" data-ds={locked ? 'ProjectCard / verrouillée' : 'ProjectCard'} onClick={open}>
       <Card padding={0} variant={locked ? 'muted' : 'default'} height="100%">
         <div className="ax-thumb">
           {locked

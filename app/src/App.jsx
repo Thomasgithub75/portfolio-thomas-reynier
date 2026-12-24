@@ -2,10 +2,17 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Theme } from '@astryxdesign/core/theme';
 import Home from './pages/Home';
 import { isPreviewHost, showAbout } from './utils/env';
 import Intro from './components/Intro/Intro';
 import SiteSpotlight from './components/Spotlight/SiteSpotlight';
+import useColorMode from './hooks/useColorMode';
+import { useInspecting } from './hooks/useInspector';
+import { portfolioTheme } from './theme/astryxTheme';
+// Styles des composants Astryx (cloisonnés dans leurs propres classes). Le reset Astryx n'est pas
+// chargé : le site a déjà le sien (ordre des couches : styles/layers.css).
+import '@astryxdesign/core/astryx.css';
 import './styles/global.css';
 
 // Seul l'accueil est chargé d'emblée ; les autres pages arrivent à la demande (audit UX du 2026-11-29 :
@@ -23,9 +30,16 @@ const DesignSystem = lazy(() => import('./pages/DesignSystem'));
 const AstryxSandbox = lazy(() => import('./pages/AstryxSandbox'));
 // Ancienne page d'accueil (MUI), gardée pour revenir en arrière — en local et sur les aperçus Vercel seulement
 const HomeClassic = lazy(() => import('./pages/HomeClassic'));
+// Mode inspection (bouton Inspecter de la Navbar) : chargé au premier usage
+const Inspector = lazy(() => import('./components/Inspector/Inspector'));
 
 export default function App() {
+  const { mode } = useColorMode();
+  const inspecting = useInspecting();
   return (
+    // Un seul thème Astryx pour tout le site : ses tokens (astryxTheme.js) sont posés sur <html> et
+    // servent aussi au CSS maison, à la Navbar et aux fenêtres ouvertes hors de la page (Spotlight, toasts).
+    <Theme theme={portfolioTheme} mode={mode}>
     <BrowserRouter>
       <Intro />
       {/* Recherche centrale (⌘K) et IA des versions A et C ; la version B a la sienne */}
@@ -56,8 +70,10 @@ export default function App() {
           </Routes>
         </Suspense>
       </SiteSpotlight>
+      {inspecting && <Suspense fallback={null}><Inspector /></Suspense>}
       <Analytics />
       <SpeedInsights />
     </BrowserRouter>
+    </Theme>
   );
 }

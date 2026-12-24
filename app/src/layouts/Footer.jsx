@@ -12,7 +12,7 @@ import { CONTACT } from '../data/home';
 export default function Footer() {
   const open = (url, track) => { track?.(); window.open(url, '_blank', 'noopener'); };
   return (
-    <footer className="ax-container ax-footer">
+    <footer className="ax-container ax-footer" data-ds="Footer">
       <Divider />
       <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
         <Text type="supporting">© 2026 Thomas Reynier · Product Designer · Paris</Text>

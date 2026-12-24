@@ -8,7 +8,7 @@
 
 ## Design system : Astryx
 
-Le site est construit avec **Astryx** (`@astryxdesign/core`), thème « portfolio » aux couleurs du site : `app/src/theme/astryxTheme.js` (tokens en paires `[clair, sombre]`, tailles des titres, dégradé de marque sur les boutons primary).
+Le site est construit avec **Astryx** (`@astryxdesign/core`), thème « portfolio » aux couleurs du site : `app/src/theme/astryxTheme.js`. C'est la seule source des tokens : couleurs en paires `[clair, sombre]`, espacements `--spacing-*` (grille de 4 px), tailles du CSS maison `--text-*`, rayons, ombres. Le thème est posé une fois pour tout le site (`App.jsx`) ; le CSS maison utilise les mêmes tokens que les composants Astryx, et aucune couleur, taille ou marge n'y est écrite en dur (seuls 0 et le filet de 1 px).
 
 Documentation d'un composant : `npx astryx component <Nom>` (dans `app/`).
 
@@ -28,16 +28,21 @@ Documentation d'un composant : `npx astryx component <Nom>` (dans `app/`).
 
 | Composant | Fichier | Rôle |
 |---|---|---|
-| AstryxPage | `app/src/layouts/AstryxPage.jsx` | Gabarit de toutes les pages : Navbar + thème Astryx (suit le mode clair/sombre) + Footer |
-| Navbar | `app/src/layouts/Navbar.jsx` | Barre en verre au défilement, menu mobile, bouton clair/sombre |
+| AstryxPage | `app/src/layouts/AstryxPage.jsx` | Gabarit de toutes les pages : Navbar + contenu + Footer |
+| Navbar | `app/src/layouts/Navbar.jsx` | Barre du haut (recherche, Inspecter, clair/sombre) et barre flottante en verre |
 | Footer | `app/src/layouts/Footer.jsx` | Copyright + email, LinkedIn, CV (Astryx) |
 | CaseLayout, CaseHeader, CaseCta, OtherProjects | `app/src/layouts/CaseLayout.jsx` | Gabarit des études de cas ; `Step`, `Quote`, `MissionBanner`, `IllustrationItem` = styles éditoriaux (classes `case-*` de `global.css`) |
 | ProjectCard | `app/src/components/ProjectCard/` | Carte d'étude de cas cliquable avec animation au survol |
 | AccessGate | `app/src/components/AccessGate/` | Écran de code des pages privées |
 | StreamingText | `app/src/components/StreamingText/` | Sous-titre du hero tapé comme une réponse de LLM |
 | Intro | `app/src/components/Intro/` | Écran d'arrivée « prompt → réponse » |
-| Inspector | `app/src/components/Inspector/` | Mode inspection (composants + tokens) — non monté pour l'instant |
+| Inspector | `app/src/components/Inspector/` | Mode inspection (bouton Inspecter, ordinateur seulement) : nom du composant et token de chaque valeur, lus dans les règles CSS qui s'appliquent ; signale une valeur hors token |
+| Logo, Toast, Spotlight, AskSelection, DropOffer | `app/src/components/` | Logo et glyphe, message « Copié », recherche ⌘K, bulle de sélection, dépôt d'offre |
 
 ## Icônes
 
 Uniquement `@mui/icons-material`, import par icône (`import LinkedIn from '@mui/icons-material/LinkedIn'`).
+
+## Nommer un composant pour l'Inspector
+
+Chaque composant maison porte `data-ds="Nom"` sur son élément racine (ex. `data-ds="ProjectCard"`, `data-ds="Navbar / barre flottante"`). Les composants Astryx sont reconnus par leurs classes `astryx-*`. Un motif éditorial sans composant React (ex. `.result-list`) se nomme dans `CLASS_NAMES` (`components/Inspector/Inspector.jsx`).

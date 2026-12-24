@@ -63,7 +63,7 @@ export default function CasePepyte() {
               <li>18 nouveaux champs repérés en entretien, dont 8 absents du benchmark</li>
               <li>10 champs prioritaires retenus, sur la base des réponses, pas d'hypothèses internes</li>
             </ul>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/pepyte-audit-1.webp" caption="Analyse de l'existant"/>
               <IllustrationItem src="/images/pepyte-recherche-1.webp" caption="Entretien individuel"/>
             </div>
@@ -81,7 +81,7 @@ export default function CasePepyte() {
               <li><strong>Des suggestions</strong> sous les listes conservées : les 3 langues les plus renseignées en raccourci</li>
               <li><strong>Un menu de personnalisation</strong> : chaque recruteur affiche les champs utiles à son process</li>
             </ul>
-            <div className="illustrations-grid-2" style={{marginTop:24}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/pepyte-formulaire-1.webp" caption="Nouveau formulaire d'offre"/>
               <IllustrationItem src="/images/pepyte-formulaire-2.webp" caption="Menu de personnalisation"/>
             </div>
@@ -98,7 +98,7 @@ export default function CasePepyte() {
               <li>12 critères hiérarchisés et pondérés, dont 3 d'exclusion automatique</li>
               <li>Un seuil minimal de correspondance, défini avec les équipes</li>
             </ul>
-            <div className="illustrations-grid-1" style={{marginTop:24}}>
+            <div className="illustrations-grid-1">
               <IllustrationItem src="/images/pepyte-atelier-1.webp" caption="Atelier d'identification et de hiérarchisation des critères"/>
             </div>
           </div>
@@ -115,12 +115,12 @@ export default function CasePepyte() {
               <li><strong>Les critères de l'offre affichés</strong> à côté des résultats, pour juger en contexte</li>
               <li><strong>Une liste plus lisible</strong> : critères non remplis grisés et placés en fin de liste</li>
             </ul>
-            <div className="illustrations-grid" style={{marginTop:24}}>
+            <div className="illustrations-grid">
               <IllustrationItem src="/images/pepyte-matching-1.webp" caption="1. Sélection de l'offre"/>
               <IllustrationItem src="/images/pepyte-matching-2.webp" caption="2. Résultats triés par score"/>
               <IllustrationItem src="/images/pepyte-matching-3.webp" caption="3. Profil du candidat"/>
             </div>
-            <div className="illustrations-grid-2" style={{marginTop:16}}>
+            <div className="illustrations-grid-2">
               <IllustrationItem src="/images/pepyte-avant.webp" caption="Avant les tests"/>
               <IllustrationItem src="/images/pepyte-apres.webp" caption="Après les tests"/>
             </div>

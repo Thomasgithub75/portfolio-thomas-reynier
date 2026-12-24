@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Theme } from '@astryxdesign/core/theme';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
@@ -10,10 +9,7 @@ import { Link } from '@astryxdesign/core/Link';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import LockOutlined from '@mui/icons-material/LockOutlined';
 import ArrowBack from '@mui/icons-material/ArrowBack';
-import useColorMode from '../../hooks/useColorMode';
-import { portfolioTheme } from '../../theme/astryxTheme';
 import { CONTACT } from '../../data/home';
-import '@astryxdesign/core/astryx.css';
 import './AccessGate.css';
 
 function RouterAnchor({ href, ...props }) {
@@ -23,7 +19,6 @@ function RouterAnchor({ href, ...props }) {
 // Écran d'accès aux pages privées (étude de cas présentée en entretien, lettre, design system).
 // check(code) → boolean | Promise<boolean> ; onUnlock() est appelé si le code est bon.
 export default function AccessGate({ check, onUnlock, title, description, eyebrow, bgImage, placeholder = "Code d'accès", submitLabel = 'Accéder', errorMessage = 'Code incorrect.', showContact = false }) {
-  const { mode } = useColorMode();
   const [code, setCode] = useState('');
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -38,8 +33,7 @@ export default function AccessGate({ check, onUnlock, title, description, eyebro
   }
 
   return (
-    <Theme theme={portfolioTheme} mode={mode}>
-      <div className="ax-gate">
+      <div className="ax-gate" data-ds="AccessGate">
         {bgImage && <div className="ax-gate-bg" style={{ backgroundImage: `url(${bgImage})` }} />}
         <div className="ax-gate-back">
           <Link as={RouterAnchor} href="/" color="secondary" isStandalone>
@@ -79,6 +73,5 @@ export default function AccessGate({ check, onUnlock, title, description, eyebro
           </Card>
         </div>
       </div>
-    </Theme>
   );
 }

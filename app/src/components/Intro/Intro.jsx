@@ -47,10 +47,6 @@ function prefersReducedMotion() {
     && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Accent IA de l'intro (dégradé de la réponse, halo)
-const AI_VIOLET = '#8B5CF6';
-const AI_VIOLET_LIGHT = '#C084FC';
-
 export default function Intro({
   name = 'Thomas Reynier',
   question = 'Que fait Thomas ?',
@@ -159,9 +155,9 @@ export default function Intro({
   return (
     <div
       className={`intro${leaving ? ' is-leaving' : ''}`}
+      data-ds="Intro"
       aria-hidden="true"
       onClick={() => setLeaving(true)}
-      style={{ '--intro-violet-1': AI_VIOLET, '--intro-violet-2': AI_VIOLET_LIGHT }}
     >
       <div className={`intro-glow${glow ? ' is-on' : ''}`} />
       <div className="intro-inner">

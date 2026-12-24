@@ -157,19 +157,21 @@
 
 ## Design system Astryx
 
-- **Toutes les pages** passent par `layouts/AstryxPage.jsx` (Navbar + `<Theme>` Astryx + Footer). Index des composants : `COMPONENTS.md`.
+- **Un seul `<Theme>` Astryx pour tout le site**, dans `App.jsx` : ses tokens sont posés sur `<html>` et servent aussi au CSS maison, à la Navbar et aux fenêtres hors page. **Toutes les pages** passent par `layouts/AstryxPage.jsx` (Navbar + contenu + Footer). Index des composants : `COMPONENTS.md`.
+- **Tokens : `theme/astryxTheme.js` est la seule source.** Couleurs `--color-*`, espacements `--spacing-*` (grille de 4 px, n × 4 px), tailles du CSS maison `--text-2xs` à `--text-6xl`, rayons `--radius-*`, ombres `--shadow-*`. Aucune valeur en dur dans le CSS ni dans les pages (seuls 0 et le filet de 1 px) ; pas de `style={{…}}` sauf valeur calculée à l'exécution. Une valeur qui manque s'ajoute au thème, pas à la page. Le bouton Inspecter du site affiche « hors token » quand une règle n'est pas respectée.
+- **Un bloc qui doit rester clair ou sombre** quel que soit le mode (feuille de la lettre, écran d'arrivée) pose `color-scheme:light` ou `dark` : les tokens `light-dark()` s'y résolvent dans ce mode.
 - **Restent en code maison :** Navbar (verre + menu mobile), effet de frappe (`StreamingText`), pastille « À l'écoute », mise en page du hero (classes `home-hero` / `hero-*` de `global.css`, qui le font tenir sur un écran de téléphone), styles éditoriaux des études de cas (classes `case-*`), feuille A4 de la lettre.
 - **Couches CSS :** `styles/layers.css` (importé en premier dans `main.jsx`) fixe l'ordre `reset, astryx-base, astryx-theme`. Le reset d'Astryx n'est pas chargé : celui du site suffit.
-- **Mode clair/sombre :** `hooks/useColorMode` (sombre par défaut) écrit `data-site-theme` sur `<html>` — pas `data-theme`, que le `<Theme>` Astryx écrit et efface.
-- **Le thème Astryx pose un reset `:where(p)`** (police + couleur) tant qu'une page Astryx est affichée : un texte maison qui doit garder sa police ou sa couleur les déclare explicitement (ex. `.intro p`).
+- **Mode clair/sombre :** `hooks/useColorMode` (réglage du système à la première visite, puis le choix du visiteur) écrit `data-site-theme` sur `<html>` — pas `data-theme`, que le `<Theme>` Astryx écrit et efface.
+- **Le thème Astryx pose un reset `:where(p)`** (police + couleur) sur tout le site : un texte maison qui doit garder sa police ou sa couleur les déclare explicitement (ex. `.intro p`).
 - **Revenir en arrière :** l'ancienne page d'accueil MUI est dans `pages/HomeClassic.jsx` (visible sur `/ancienne-version` en local et sur les aperçus Vercel) ; le site complet d'avant Astryx est sauvegardé dans la branche `sauvegarde/avant-astryx`.
-- Les nouveaux composants maison s'ajoutent à `/design-system` et à `COMPONENTS.md` ; les composants Astryx sont documentés par `npx astryx component <Nom>`.
+- Les nouveaux composants maison s'ajoutent à `/design-system` et à `COMPONENTS.md`, avec `data-ds="Nom"` sur leur racine (nom affiché par l'Inspector) ; les composants Astryx sont documentés par `npx astryx component <Nom>`.
 
 ## Notes pour Claude
 
 - Thomas est **Product Designer, non développeur** — prendre toutes les décisions techniques
 - Toujours penser à l'objectif de conversion (recruteur qui doit contacter Thomas)
-- Respecter les tokens de couleur Astryx (`var(--color-…)`, définis dans `app/src/theme/astryxTheme.js`) ; jamais de couleur en dur dans une page
+- Respecter les tokens Astryx (`var(--color-…)`, `var(--spacing-…)`, `var(--text-…)`, `var(--radius-…)`, `var(--shadow-…)`, définis dans `app/src/theme/astryxTheme.js`) ; jamais de valeur en dur dans le CSS ni dans une page
 - Chaque nouveau composant doit apparaître dans la page `/design-system`
 - Commits en anglais, courts et descriptifs
 - **Icônes : utiliser exclusivement Material Design Icons (`@mui/icons-material`) sur tout le site — aucune autre bibliothèque d'icônes autorisée**

@@ -1,5 +1,5 @@
 /* Écran d'accès (AccessGate) */
-.ax-gate{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:var(--color-background-body);font-family:var(--font-family-body)}
+.ax-gate{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:var(--spacing-6);overflow:hidden;background:var(--color-background-body);font-family:var(--font-family-body)}
 .ax-gate-bg{position:absolute;inset:0;background-size:cover;background-position:top;filter:blur(16px) brightness(.35);transform:scale(1.05);pointer-events:none}
 .ax-gate-back{position:absolute;top:24px;left:24px;z-index:1}
 .ax-gate-card{position:relative;z-index:1;width:100%;max-width:420px}

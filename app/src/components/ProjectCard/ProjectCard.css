@@ -6,10 +6,10 @@
 /* Animation 5 : la vignette se soulève, le contour passe à l'encre, l'image zoome à peine */
 .ax-project-link:hover{transform:translateY(-6px)}
 .ax-project-link:active{transform:scale(.98)}
-.ax-project-link:hover .astryx-card{border-color:var(--color-text-primary);box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.ax-project-link:hover .astryx-card{border-color:var(--color-text-primary);box-shadow:var(--shadow-raised-hover)}
 .ax-project-link:hover .ax-thumb img{transform:scale(1.04)}
 .ax-project-link:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:2px}
-.ax-project-cta{display:inline-flex;align-items:center;gap:6px;color:var(--color-text-accent)}
+.ax-project-cta{display:inline-flex;align-items:center;gap:var(--spacing-1-5);color:var(--color-text-accent)}
 .ax-project-arrow{transition:transform .2s}
 .ax-project-link:hover .ax-project-arrow{transform:translateX(4px)}
 .ax-logo-sm{height:22px;width:auto}
@@ -24,12 +24,12 @@
 /* Date ou durée : toujours sur une ligne (« En cours » se coupait sur petit mobile) */
 .ax-card-date{white-space:nowrap;flex:none}
 /* Légende : logo, entreprise · rôle */
-.ax-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.ax-card-company{font-size:14px;color:var(--color-text-secondary)}
+.ax-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-1-5) var(--spacing-2-5)}
+.ax-card-company{font-size:var(--text-base);color:var(--color-text-secondary)}
 .ax-card-company b{font-weight:600;color:var(--color-text-primary)}
-.ax-project-body{display:flex;flex-direction:column;gap:12px;padding:20px 20px 22px;flex:1}
+.ax-project-body{display:flex;flex-direction:column;gap:var(--spacing-3);padding:var(--spacing-5) var(--spacing-5) var(--spacing-5);flex:1}
 /* Le résultat en titre */
-.ax-project-title{font-size:22px!important;line-height:1.25!important;letter-spacing:-.01em;text-wrap:balance}
-@media (max-width:560px){.ax-project-title{font-size:20px!important}}
+.ax-project-title{font-size:var(--text-4xl)!important;line-height:1.25!important;letter-spacing:-.01em;text-wrap:balance}
+@media (max-width:560px){.ax-project-title{font-size:var(--text-3xl)!important}}
 /* Pied de carte : lien à gauche, dates à droite (passent à la ligne s'il manque de place) */
-.ax-project-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:auto;padding-top:4px}
+.ax-project-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-1-5) var(--spacing-4);margin-top:auto;padding-top:var(--spacing-1)}

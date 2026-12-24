@@ -1,11 +1,13 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
+import HighlightAltOutlined from '@mui/icons-material/HighlightAltOutlined';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import NorthEast from '@mui/icons-material/NorthEast';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import { SiteContext } from '../components/Spotlight/SiteContext';
 import useColorMode from '../hooks/useColorMode';
+import { useInspecting, setInspecting } from '../hooks/useInspector';
 import Logo from '../components/Logo/Logo';
 import { CONTACT } from '../data/home';
 import { trackEvent } from '../utils/analytics';
@@ -41,6 +43,7 @@ function useActiveSection(isHome) {
 
 export default function Navbar() {
   const { mode, toggleMode } = useColorMode();
+  const inspecting = useInspecting();
   const isDark = mode === 'dark';
   const location = useLocation();
   const navigate = useNavigate();
@@ -79,7 +82,7 @@ export default function Navbar() {
     <>
       {/* Lien d'évitement : au clavier, aller directement au contenu (audit UX du 2026-11-29) */}
       <a className="d-skip" href="#contenu">Aller au contenu</a>
-      <header className="d-top">
+      <header className="d-top" data-ds="Navbar">
         <Link className="d-top-brand" to={home} aria-label="Thomas Reynier, accueil">
           <Logo size={32} />
           <span>Thomas Reynier</span>
@@ -90,6 +93,18 @@ export default function Navbar() {
           <SearchOutlined fontSize="small" />
           <span>Rechercher</span>
           <kbd>⌘K</kbd>
+        </button>
+        {/* Mode inspection : composants et tokens au survol (ordinateur seulement, le survol n'existe pas au doigt) */}
+        <button
+          type="button"
+          className="d-top-mode d-top-inspect"
+          data-inspector-toggle
+          aria-label="Inspecter les composants et leurs tokens"
+          aria-pressed={inspecting}
+          onClick={() => setInspecting(!inspecting)}
+        >
+          <HighlightAltOutlined fontSize="small" />
+          <span>Inspecter</span>
         </button>
         <button
           type="button"
@@ -104,7 +119,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      <nav className="d-bar" aria-label="Navigation principale" ref={barRef}>
+      <nav className="d-bar" data-ds="Navbar / barre flottante" aria-label="Navigation principale" ref={barRef}>
         <span className="d-bar-mark" ref={markRef} aria-hidden="true" />
         {items.map(it => (
           <button key={it.key} data-key={it.key} type="button" className={it.active ? 'is-active' : undefined} aria-current={it.active ? 'page' : undefined} onClick={it.onClick}>

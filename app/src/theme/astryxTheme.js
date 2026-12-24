@@ -6,7 +6,7 @@ import { neutralTheme } from '@astryxdesign/theme-neutral';
 // - le rouge du logo (#D35353) n'est qu'un accent : le carré (puces, fin des titres, page active, bouton principal) ;
 // - coins arrondis du logo (22 %) sur ce qui se clique ; une seule surface en verre : la barre flottante (Navbar) ;
 // - Bricolage Grotesque (titres, épaisse et ronde comme le trait du glyphe) + Instrument Sans (texte).
-// Valeurs : paires [clair, sombre]. Les couleurs maison du site (styles/global.css) reprennent les mêmes valeurs.
+// Valeurs : paires [clair, sombre]. Ce fichier est la seule source des tokens : le CSS maison les utilise aussi.
 
 export const brand = {
   ink: '#0A0A0A',
@@ -63,6 +63,8 @@ export const portfolioTheme = defineTheme({
     // Bordures
     '--color-border': [brand.border, brand.borderDark],
     '--color-border-emphasized': ['#CFCFCF', '#3A3A3A'],
+    // Contour d'encre adouci : la carte « Résultat » des études
+    '--color-border-accent': ['#0A0A0A8C', '#FFFFFF8C'],
 
     // Pastilles : toutes en gris neutre (une seule couleur d'accent sur le site)
     '--color-background-blue': [brand.soft, '#1C1C1C'],
@@ -74,7 +76,76 @@ export const portfolioTheme = defineTheme({
     '--color-background-orange': [brand.soft, '#1C1C1C'],
     '--color-text-orange': [brand.ink, '#E5E5E5'],
 
+    // Rouge du logo : réservé au carré (puces, fin des titres, bouton principal) et au contour de focus
+    '--color-brand': [brand.red, brand.red],
     '--focus-outline-color': [brand.red, brand.red],
+
+    // Encre et papier fixes : ce qui ne s'inverse pas avec le mode (logo sur la barre, fond blanc
+    // des captures et des logos d'outils, bouton blanc de la barre flottante)
+    '--color-ink': [brand.ink, brand.ink],
+    '--color-paper': [brand.paper, brand.paper],
+
+    // Verre sombre : la barre flottante et ce qui s'affiche au-dessus de la page (toast, bulle de
+    // sélection, dépôt d'offre, fermeture de la lightbox). Sombre dans les deux modes.
+    '--color-glass': ['#0A0A0AA8', '#1C1C1CB3'],
+    '--color-glass-border': ['#FFFFFF24', '#FFFFFF29'],
+    '--color-glass-hover': ['#FFFFFF1F', '#FFFFFF1F'],
+    '--color-glass-divider': ['#FFFFFF38', '#FFFFFF38'],
+    '--color-on-glass': [brand.paper, brand.paper],
+    '--color-on-glass-secondary': ['#FFFFFFDB', '#FFFFFFDB'],
+
+    // Voiles posés sur la page : léger (recherche), plein (lightbox, dépôt d'offre)
+    '--color-scrim-soft': ['#0A0A0A2E', '#00000080'],
+    '--color-scrim': ['#0A0A0A6B', '#000000A8'],
+
+    // Pastille « À l'écoute »
+    '--color-status-online': ['#22C55E', '#22C55E'],
+
+    // Accent IA de l'écran d'arrivée (Intro) : violet, hors identité « Glyphe » — à trancher par Thomas
+    '--color-ai': ['#8B5CF6', '#8B5CF6'],
+    '--color-ai-light': ['#C084FC', '#C084FC'],
+
+    // Mode inspection (Inspector) : bleu de sélection façon Figma, distinct de l'encre et du rouge inspectés
+    '--color-inspector': ['#0D99FF', '#0D99FF'],
+    '--color-inspector-padding': ['#50C87838', '#50C87838'],
+
+    // Ombres
+    '--shadow-soft': '0 2px 12px #00000014',
+    '--shadow-raised': '0 12px 32px #0000000F',
+    '--shadow-raised-hover': '0 14px 36px #00000014',
+    '--shadow-overlay': '0 30px 80px #00000047',
+    '--shadow-glass': 'inset 0 1px 0 #FFFFFF29, 0 12px 32px #00000038',
+
+    // Espacements : la grille de 4 px d'Astryx (--spacing-0-5 à --spacing-12), complétée des pas
+    // dont le site a besoin. Le nom suit la règle d'Astryx : n × 4 px (2-5 = 10 px, 36 = 144 px).
+    '--spacing-2-5': '0.625rem',
+    '--spacing-3-5': '0.875rem',
+    '--spacing-14': '3.5rem',
+    '--spacing-16': '4rem',
+    '--spacing-20': '5rem',
+    '--spacing-24': '6rem',
+    '--spacing-28': '7rem',
+    '--spacing-30': '7.5rem',
+    '--spacing-36': '9rem',
+
+    // Tailles de texte du CSS maison (hero, études de cas, barre, recherche…). Les composants
+    // Astryx (Heading, Text) gardent leur propre échelle, réglée par typography.scale ci-dessus.
+    '--text-2xs': '10px',
+    '--text-xs': '11px',
+    '--text-sm': '12px',
+    '--text-md': '13px',
+    '--text-base': '14px',
+    '--text-lg': '15px',
+    '--text-xl': '16px',
+    '--text-2xl': '18px',
+    '--text-3xl': '20px',
+    '--text-4xl': '24px',
+    '--text-5xl': '32px',
+    '--text-6xl': '44px',
+    // Titres d'affichage (Heading type display-1 à 3) : tokens d'Astryx, en tailles fluides selon la largeur d'écran
+    '--text-display-1-size': 'clamp(36px,8vw,64px)',
+    '--text-display-2-size': 'clamp(30px,4.6vw,50px)',
+    '--text-display-3-size': 'clamp(24px,3.4vw,34px)',
 
     // Coins : ceux du logo (22 % d'un carré) ramenés aux tailles des composants
     '--radius-inner': '6px',
@@ -94,9 +165,9 @@ export const portfolioTheme = defineTheme({
       base: { borderRadius: '6px' },
     },
     heading: {
-      'type:display-1': { fontSize: 'clamp(36px,8vw,64px)', fontWeight: '800', lineHeight: '0.98', letterSpacing: '-0.035em' },
-      'type:display-2': { fontSize: 'clamp(30px,4.6vw,50px)', fontWeight: '800', lineHeight: '1.02', letterSpacing: '-0.03em' },
-      'type:display-3': { fontSize: 'clamp(24px,3.4vw,34px)', fontWeight: '700', lineHeight: '1.1', letterSpacing: '-0.025em' },
+      'type:display-1': { fontSize: 'var(--text-display-1-size)', fontWeight: '800', lineHeight: '0.98', letterSpacing: '-0.035em' },
+      'type:display-2': { fontSize: 'var(--text-display-2-size)', fontWeight: '800', lineHeight: '1.02', letterSpacing: '-0.03em' },
+      'type:display-3': { fontSize: 'var(--text-display-3-size)', fontWeight: '700', lineHeight: '1.1', letterSpacing: '-0.025em' },
     },
   },
 });
