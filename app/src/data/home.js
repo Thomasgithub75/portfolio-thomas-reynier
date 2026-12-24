@@ -134,20 +134,23 @@ export const TOOLS = [
 export const TESTIMONIALS = [
   {
     logo: '/images/logo-pepyte.svg', company: 'Pepyte', featured: true,
-    keyquote: "« Une augmentation importante de la satisfaction des utilisateurs et de l'efficacité des processus de recrutement. »",
-    quote: "Thomas a grandement amélioré notre plateforme de recrutement. Il a su comprendre les besoins des utilisateurs. Il a également collaboré efficacement avec notre équipe de développement. Nous avons obtenu une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement.",
+    keyquote: "« Une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement. »",
+    quote: "Thomas a grandement amélioré notre plateforme de recrutement. Il a su comprendre les besoins des utilisateurs. Il a également collaboré efficacement avec notre équipe de développement. Nous avons obtenu **une augmentation importante de la satisfaction des utilisateurs clients et de l'efficacité des processus de recrutement**.",
+    caseHref: '/case/pepyte', caseLabel: "Voir l'étude Pepyte",
     avatar: '/images/avatar-alexis.png', name: 'Alexis Vaysse', role: 'Co-CEO & Co-Founder · Pepyte', li: 'https://fr.linkedin.com/in/alexis-vaysse',
   },
   {
     logo: '/images/logo-pepyte.svg', company: 'Pepyte',
     keyquote: '« Une capacité de travail impressionnante à une positivité contagieuse. »',
-    quote: "Thomas est un Product Designer motivé, combinant une capacité de travail impressionnante à une positivité contagieuse. Son dévouement et son optimisme inspirent toute l'équipe. Fortement recommandé !",
+    quote: "Thomas est un Product Designer motivé, combinant **une capacité de travail impressionnante à une positivité contagieuse**. Son dévouement et son optimisme inspirent toute l'équipe. Fortement recommandé !",
+    caseHref: '/case/pepyte', caseLabel: "Voir l'étude Pepyte",
     avatar: '/images/avatar-antoine.png', name: 'Antoine Girard', role: 'Co-CEO & Co-Founder · Pepyte', li: 'https://www.linkedin.com/in/antoine-girard-202561143/',
   },
   {
     logo: '/images/logo-weborama.svg', company: 'Weborama',
     keyquote: "« Faire de l'IA un véritable allié stratégique. »",
-    quote: "Thomas a su faire de l'IA un véritable allié stratégique, l'intégrant avec maîtrise dans ses méthodes de conception pour créer des produits plus intelligents et optimiser les parcours utilisateurs.",
+    quote: "Thomas a su **faire de l'IA un véritable allié stratégique**, l'intégrant avec maîtrise dans ses méthodes de conception pour créer des produits plus intelligents et optimiser les parcours utilisateurs.",
+    caseHref: '/case/weborama', caseLabel: "Voir l'étude Weborama",
     avatar: '/images/avatar-donia.png', name: 'Donia Ben Ghorbal', role: 'Lead Product Designer · Weborama', li: 'https://www.linkedin.com/in/donia-benghorbal-750ba1143/',
   },
 ];
@@ -156,5 +159,7 @@ export const CONTACT = {
   email: 'reynier.design@gmail.com',
   mailto: 'mailto:reynier.design@gmail.com',
   linkedin: 'https://www.linkedin.com/in/thomas-reynier-product-design/',
+  // Page des recommandations reçues sur LinkedIn (lisible une fois connecté)
+  linkedinRecommendations: 'https://www.linkedin.com/in/thomas-reynier-product-design/details/recommendations/',
   cv: '/cv/CV_Thomas_Reynier_2026.pdf',
 };

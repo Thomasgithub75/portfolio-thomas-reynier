@@ -13,6 +13,7 @@ import AccessTime from '@mui/icons-material/AccessTime';
 import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp';
 import MailOutlined from '@mui/icons-material/MailOutlined';
 import LinkedIn from '@mui/icons-material/LinkedIn';
+import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import SlideshowOutlined from '@mui/icons-material/SlideshowOutlined';
 import useMediaQuery from '../hooks/useMediaQuery';
 import AstryxPage from './AstryxPage';
@@ -116,13 +117,14 @@ function Lightbox({ src, alt, from, onClose }) {
 export function Img({ src, alt, noZoom }) {
   const [from, setFrom] = useState(null);
   const close = useCallback(() => setFrom(null), []);
-  if (noZoom) return <img src={src} alt={alt || ''} style={{ width: '100%', display: 'block' }}/>;
+  // Images des études : chargées à l'approche (loading lazy), décodées sans bloquer la page
+  if (noZoom) return <img src={src} alt={alt || ''} loading="lazy" decoding="async" style={{ width: '100%', display: 'block' }}/>;
   // Un vrai bouton autour de l'image : utilisable au clavier et annoncé « Agrandir » (audit axe du 2026-11-29)
   return (
     <>
       <button type="button" className="img-zoom" aria-label={`Agrandir${alt ? ' : ' + alt : " l'image"}`}
         onClick={e => setFrom(e.currentTarget.getBoundingClientRect())}>
-        <img src={src} alt=""/>
+        <img src={src} alt="" loading="lazy" decoding="async"/>
       </button>
       {from && <Lightbox src={src} alt={alt} from={from} onClose={close}/>}
     </>
@@ -310,11 +312,12 @@ export function CaseCta() {
         <p className="section-label">Vous avez aimé ce projet ?</p>
         <Heading level={2} type="display-3">Travaillons ensemble</Heading>
         <Text color="secondary" justify="center">
-          Disponible pour des missions freelance, des opportunités CDI<br />ou des collaborations ponctuelles à Paris.
+          Disponible pour des missions freelance, des opportunités CDI<br />ou des collaborations ponctuelles, à Paris ou à distance.
         </Text>
         <HStack gap={2} wrap="wrap" hAlign="center">
           <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('case_cta')} />
           <Button label="Mon profil LinkedIn" variant="secondary" size="lg" href={CONTACT.linkedin} target="_blank" icon={<LinkedIn sx={{ fontSize: 16 }} />} onClick={() => trackEvent.linkedinClick('case_cta')} />
+          <Button label="Mon CV" variant="secondary" size="lg" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} />
         </HStack>
       </VStack>
     </div>
