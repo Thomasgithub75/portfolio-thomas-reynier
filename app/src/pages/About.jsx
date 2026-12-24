@@ -130,7 +130,7 @@ export default function About() {
           <div className="ax-about-split">
             <VStack gap={3}>
               <p className="section-label">En dehors du design</p>
-              <p className="ax-about-text">Je pratique la lutte et je suis passionné de sport.</p>
+              <p className="ax-about-text">Je pratique la lutte libre et la lutte gréco-romaine. J’ai même conçu mon appli de suivi de séances.</p>
               <VStack gap={2}>
                 <Text type="label" color="secondary">Langues</Text>
                 <span className="ax-about-langs">
