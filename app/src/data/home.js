@@ -112,7 +112,7 @@ export const TOOLS = [
   { name: 'Zeroheight', cat: 'design', logo: '/images/tools/zeroheight.png' }, { name: 'Supernova', cat: 'design', logo: '/images/tools/supernova.png' }, { name: 'Storybook', cat: 'design', logo: '/images/tools/storybook.png' },
   { name: 'Mobbin', cat: 'design', logo: '/images/tools/mobbin.png' }, { name: 'Astryx', cat: 'design', logo: '/images/tools/astryx.png' }, { name: 'Claude Design', cat: 'design', logo: '/images/tools/claude.png' },
   { name: 'Replit', cat: 'dev', logo: '/images/tools/replit.png' }, { name: 'VSCode', cat: 'dev', logo: '/images/tools/vscode.png' }, { name: 'Claude Code', cat: 'dev', logo: '/images/tools/claude.png' }, { name: 'Orca', cat: 'dev', logo: '/images/tools/orca.png' }, { name: 'Dia', cat: 'dev', logo: '/images/tools/dia.png' },
-  { name: 'Supabase', cat: 'dev', logo: '/images/tools/supabase.png' }, { name: 'Vercel', cat: 'dev', logo: '/images/tools/vercel.png' }, { name: 'Bitbucket', cat: 'dev', logo: '/images/tools/bitbucket.png' },
+  { name: 'Supabase', cat: 'dev', logo: '/images/tools/supabase.png' }, { name: 'Vercel', cat: 'dev', logo: '/images/tools/vercel.png' }, { name: 'GitHub', cat: 'dev', logo: '/images/tools/github.svg' }, { name: 'Bitbucket', cat: 'dev', logo: '/images/tools/bitbucket.png' },
   { name: 'Jira', cat: 'pm', logo: '/images/tools/jira.png' }, { name: 'Notion', cat: 'pm', logo: '/images/tools/notion.png' },
 ];
 
