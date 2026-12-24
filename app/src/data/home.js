@@ -68,26 +68,28 @@ const WEBORAMA = { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '/c
 // Etam : pas d'étude publique, donc aucun lien. Uniquement les faits du CV public.
 const ETAM = { logo: '/images/logo-etam-square.svg', name: 'Etam' };
 
-// Preuves des 4 expertises (relues le 2026-12-24) : uniquement ce que montrent les études liées ou le CV public. Rien d'inventé.
+// Preuves des 4 expertises (réécrites le 2026-12-24 selon les règles de rédaction de Thomas) :
+// une phrase courte, le résultat quand il existe, uniquement des faits des études liées ou du CV public.
 export const SKILL_PROJECTS = {
   'UX Research': [
-    { ...PEPYTE, desc: '10 entretiens · 15 recruteurs · ateliers de co-création' },
-    { ...WEBORAMA, desc: 'Analyse des prototypes internes · benchmark des concurrents' },
+    { ...PEPYTE, desc: '10 entretiens et des ateliers : 15 recruteurs impliqués' },
+    { ...WEBORAMA, desc: 'Benchmark et analyse des prototypes : 100\u00a0% des propositions acceptées' },
   ],
   'Product Design': [
-    { ...ETAM, desc: 'Maquettes du nouveau site · replatforming' },
-    { ...PEPYTE, desc: 'Parcours de matching en 3 étapes · formulaires repensés' },
-    { ...WEBORAMA, desc: 'Nouvelle application SaaS · 3 écrans supprimés' },
+    { ...ETAM, desc: 'Co-conception des maquettes du nouveau site des 3 marques' },
+    { ...PEPYTE, desc: 'Un parcours de matching en 3 étapes, ajusté après les tests' },
+    { ...WEBORAMA, desc: 'Une nouvelle application SaaS, avec 3 écrans en moins sans perte de fonction' },
   ],
   'Design System': [
-    { ...ETAM, desc: 'DS commun à 3 marques · tokens multi-marques' },
-    { ...WEBORAMA, desc: 'DS commun à 4 applications SaaS · tokens · Storybook' },
-    { ...PEPYTE, desc: 'Création du DS · Atomic Design · variables' },
+    { ...ETAM, desc: 'Un design system commun aux 3 marques, et sa gouvernance' },
+    { ...WEBORAMA, desc: "Un design system commun à 4 applications SaaS, après l'audit de 974 composants" },
+    { ...PEPYTE, desc: 'Création du design system, en Atomic Design' },
   ],
   'IA & automatisation': [
-    { ...ETAM, desc: 'Plateforme design IA · 20+ skills Claude Code · recette design de 2\u00a0h à 10\u00a0min' },
-    { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready · 100\u00a0% des prototypes IA conformes au DS' },
-    { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Matching IA · codé avec Claude Code' },
+    { ...ETAM, desc: 'Un process IA de 20+ skills : la recette design passe de 2\u00a0h à 10\u00a0min' },
+    { ...ETAM, desc: "Une plateforme design IA pour l'équipe : design system, règles et skills au même endroit" },
+    { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready : 100\u00a0% des prototypes générés conformes au design system' },
+    { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Un matching IA qui relie une offre à mes preuves, codé avec Claude Code' },
   ],
 };
 
