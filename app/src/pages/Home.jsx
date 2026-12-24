@@ -273,7 +273,13 @@ function Expertises() {
               ))}
             </dd>
           </div>
-          <div><dt>Langues</dt><dd>Français (natif) · Anglais (professionnel)</dd></div>
+          <div>
+            <dt>Langues</dt>
+            <dd className="d-langs">
+              <span><img className="d-flag" src="/images/flags/fr.svg" alt="" />Français <small>natif</small></span>
+              <span><img className="d-flag" src="/images/flags/gb.svg" alt="" />Anglais <small>professionnel</small></span>
+            </dd>
+          </div>
         </dl>
       </VStack>
     </section>
