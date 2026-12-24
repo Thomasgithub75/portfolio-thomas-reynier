@@ -22,25 +22,30 @@ export const HERO_STATS = [
 ];
 
 // Ordre : du plus récent au plus ancien.
+// Études de cas (audit du 2026-12-24) : le résultat en titre (repris du titre de chaque étude), l'entreprise en légende,
+// les dates du CV, la durée de lecture de l'étude. Vignette = visuel de tête de l'étude.
 export const PROJECTS = [
   {
-    href: '/case/weborama', thumb: '/images/thumb-weborama.webp', logo: '/images/logo-weborama.svg',
-    role: 'Design System Manager', roleVariant: 'teal', duration: '17 mois', name: 'Weborama',
-    desc: "4 applications SaaS, un seul design system : 80 % de composants en moins et des prototypes IA conformes.",
+    href: '/case/weborama', thumb: '/images/card-weborama.webp', logo: '/images/logo-weborama.svg',
+    role: 'Design System Manager', roleVariant: 'teal', duration: '17 mois', dates: 'janv.\u00a02025 – mai\u00a02026', readingTime: '4 min', name: 'Weborama',
+    title: '−80\u00a0% de composants pour 4 applications SaaS',
+    desc: 'Audit de 974 composants, un design system en Atomic Design, puis des prototypes IA 100\u00a0% conformes.',
     tags: ['UX Research', 'Design System', 'Design IA'],
   },
   {
-    href: '/case/pepyte', thumb: '/images/thumb-pepyte.webp', logo: '/images/logo-pepyte.svg',
-    role: 'Product Designer', roleVariant: 'purple', duration: '26 mois', name: 'Pepyte',
-    desc: "Un matching candidats conçu avec 15 recruteurs : 12 critères clairs et un score qu’ils comprennent.",
+    href: '/case/pepyte', thumb: '/images/card-pepyte.webp', logo: '/images/logo-pepyte.svg',
+    role: 'Product Designer', roleVariant: 'purple', duration: '26 mois', dates: 'déc.\u00a02022 – janv.\u00a02025', readingTime: '4 min', name: 'Pepyte',
+    title: '12 critères de matching définis avec 15 recruteurs',
+    desc: '10 entretiens, des formulaires plus rapides à remplir, puis un parcours de matching testé avec les recruteurs.',
     tags: ['UX Research', 'Design System', 'Design IA'],
   },
 ];
 
-// Étude Etam annoncée, pas encore publiée : texte du CV public seulement, aucun lien.
+// Mission Etam en cours : bandeau sous les études, sans lien vers une étude. Texte du CV public seulement.
 export const UPCOMING_PROJECT = {
-  logo: '/images/logo-etam.svg', logoInvert: true, role: 'Design System Manager', date: 'En cours', name: 'Etam',
-  desc: "3 marques de mode, un seul design system, et 20+ outils IA pour l’équipe design.",
+  logo: '/images/logo-etam.svg', logoInvert: true, role: 'Design System Manager', date: 'Depuis juil.\u00a02026', name: 'Etam',
+  desc: '3 marques de mode, un seul design system, et 20+ skills IA pour l’équipe design.',
+  note: 'Étude en préparation : je la présente en entretien.',
 };
 
 export const LOCKED_PROJECT = {

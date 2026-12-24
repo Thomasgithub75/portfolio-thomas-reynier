@@ -1,4 +1,5 @@
 import CaseLayout, { CaseHeader, IllustrationItem, MissionBanner, Quote, CaseCta, OtherProjects } from '../layouts/CaseLayout';
+import { PROJECTS } from '../data/home';
 
 // Version courte (2026-12-22) : 2 missions, 2 parties chacune.
 const TOC = [
@@ -157,9 +158,7 @@ export default function CaseWeborama() {
       </div>
 
       <CaseCta/>
-      <OtherProjects projects={[
-        { href:'/case/pepyte', thumb:'/images/thumb-pepyte.webp', logo:'/images/logo-pepyte.svg', role:'Product Designer', roleClass:'', duration:'26 mois', name:'Pepyte', desc:"Un matching candidats conçu avec 15 recruteurs : 12 critères clairs et un score qu’ils comprennent.", tags:['UX Research','Entretiens','Figma'] },
-      ]}/>
+      <OtherProjects projects={PROJECTS.filter(p => p.name === 'Pepyte')} />
     </CaseLayout>
   );
 }

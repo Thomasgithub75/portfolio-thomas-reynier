@@ -31,7 +31,7 @@ function waitFor(selector, timeout = 1500) {
 // soon : étude annoncée mais pas encore publiée (« Bientôt disponible ») : la carte n'est pas un lien.
 function SoonCard({ project }) {
   return (
-    <div className="ax-project-link ax-project-soon" aria-label={`${project.name} : étude de cas bientôt disponible`}>
+    <div className="ax-project-link ax-project-soon" role="group" aria-label={`${project.name} : étude de cas bientôt disponible`}>
       <Card padding={0} variant="muted" height="100%">
         <div className="ax-thumb">
           <VStack gap={1} hAlign="center"><HourglassEmptyOutlined /><Text type="label" color="secondary">Étude en préparation</Text></VStack>
@@ -69,6 +69,10 @@ export default function ProjectCard({ project, locked, soon }) {
       await waitFor('.ax-case-cover');
     });
   };
+  // Audit du 2026-12-24 : le résultat en titre (title), l'entreprise et le rôle en légende,
+  // le lien dit ce qu'on trouve et combien de temps ça prend. Sans title (anciennes cartes) : le nom en titre.
+  const when = locked ? project.date : [project.dates, project.duration].filter(Boolean).join(' · ');
+  const cta = locked ? 'Entrer le code' : project.readingTime ? `Lire l'étude · ${project.readingTime}` : 'Voir le projet';
   return (
     <RouterLink to={project.href} className="ax-project-link" onClick={open}>
       <Card padding={0} variant={locked ? 'muted' : 'default'} height="100%">
@@ -77,21 +81,21 @@ export default function ProjectCard({ project, locked, soon }) {
             ? <VStack gap={1} hAlign="center"><LockOutlined /><Text type="label" color="secondary">Code requis</Text></VStack>
             : <img ref={imgRef} src={project.thumb} alt="" loading="lazy" />}
         </div>
-        <VStack gap={3} padding={5}>
+        <div className="ax-project-body">
           <div className="ax-card-meta">
-            <HStack gap={2} vAlign="center">
-              <img className={`ax-logo-sm${project.logoInvert ? ' ax-logo-invert' : ''}`} src={project.logo} alt="" />
-              <Badge label={project.role} variant={locked ? 'neutral' : project.roleVariant} />
-            </HStack>
-            <span className="ax-card-date"><Text type="supporting">{locked ? project.date : project.duration}</Text></span>
+            <img className={`ax-logo-sm${project.logoInvert ? ' ax-logo-invert' : ''}`} src={project.logo} alt="" />
+            <span className="ax-card-company"><b>{project.name}</b> · {project.role}</span>
           </div>
-          <Heading level={3}>{project.name}</Heading>
+          <Heading level={3} className={project.title ? 'ax-project-title' : undefined}>{project.title || project.name}</Heading>
           <Text color="secondary">{project.desc}</Text>
-          <span className="ax-project-cta">
-            <Text weight="medium" color="accent">{locked ? 'Entrer le code' : 'Voir le projet'}</Text>
-            <ArrowForward className="ax-project-arrow" sx={{ fontSize: 16 }} />
-          </span>
-        </VStack>
+          <div className="ax-project-foot">
+            <span className="ax-project-cta">
+              <Text weight="medium" color="accent">{cta}</Text>
+              <ArrowForward className="ax-project-arrow" sx={{ fontSize: 16 }} />
+            </span>
+            {when && <span className="ax-card-date"><Text type="supporting">{when}</Text></span>}
+          </div>
+        </div>
       </Card>
     </RouterLink>
   );
