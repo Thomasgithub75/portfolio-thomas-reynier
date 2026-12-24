@@ -77,17 +77,16 @@ export const SKILL_PROJECTS = {
   ],
   'Product Design': [
     { ...ETAM, desc: 'Co-conception des maquettes du nouveau site des 3 marques' },
-    { ...PEPYTE, desc: 'Un parcours de matching en 3 étapes, ajusté après les tests' },
+    { ...PEPYTE, desc: 'Les nouvelles fonctionnalités, des formulaires au matching, testées avec les recruteurs' },
     { ...WEBORAMA, desc: 'Une nouvelle application SaaS, avec 3 écrans en moins sans perte de fonction' },
   ],
   'Design System': [
     { ...ETAM, desc: 'Un design system commun aux 3 marques, et sa gouvernance' },
-    { ...WEBORAMA, desc: "Un design system commun à 4 applications SaaS, après l'audit de 974 composants" },
+    { ...WEBORAMA, desc: "Un design system commun à 4 applications SaaS, puis un second, connecté à l'IA, pour un nouveau produit" },
     { ...PEPYTE, desc: 'Création du design system, en Atomic Design' },
   ],
   'IA & automatisation': [
-    { ...ETAM, desc: 'Un process IA de 20+ skills : la recette design passe de 2\u00a0h à 10\u00a0min' },
-    { ...ETAM, desc: "Une plateforme design IA pour l'équipe : design system, règles et skills au même endroit" },
+    { ...ETAM, desc: "Un process IA de 20+ skills et une plateforme IA pour l'équipe design" },
     { ...WEBORAMA, url: '/case/weborama#ia-ready', desc: 'Process IA Ready : 100\u00a0% des prototypes générés conformes au design system' },
     { logo: '/images/logo-portfolio.svg', name: 'Ce portfolio', url: '/fonctionnalite-ia', desc: 'Un matching IA qui relie une offre à mes preuves, codé avec Claude Code' },
   ],
