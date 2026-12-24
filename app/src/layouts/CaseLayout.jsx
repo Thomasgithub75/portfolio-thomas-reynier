@@ -13,6 +13,7 @@ import AccessTime from '@mui/icons-material/AccessTime';
 import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp';
 import MailOutlined from '@mui/icons-material/MailOutlined';
 import LinkedIn from '@mui/icons-material/LinkedIn';
+import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import SlideshowOutlined from '@mui/icons-material/SlideshowOutlined';
 import useMediaQuery from '../hooks/useMediaQuery';
 import AstryxPage from './AstryxPage';
@@ -311,11 +312,12 @@ export function CaseCta() {
         <p className="section-label">Vous avez aimé ce projet ?</p>
         <Heading level={2} type="display-3">Travaillons ensemble</Heading>
         <Text color="secondary" justify="center">
-          Disponible pour des missions freelance, des opportunités CDI<br />ou des collaborations ponctuelles à Paris.
+          Disponible pour des missions freelance, des opportunités CDI<br />ou des collaborations ponctuelles, à Paris ou à distance.
         </Text>
         <HStack gap={2} wrap="wrap" hAlign="center">
           <Button label="Me contacter" variant="primary" size="lg" href={CONTACT.mailto} icon={<MailOutlined sx={{ fontSize: 16 }} />} onClick={() => trackEvent.contactClick('case_cta')} />
           <Button label="Mon profil LinkedIn" variant="secondary" size="lg" href={CONTACT.linkedin} target="_blank" icon={<LinkedIn sx={{ fontSize: 16 }} />} onClick={() => trackEvent.linkedinClick('case_cta')} />
+          <Button label="Mon CV" variant="secondary" size="lg" href={CONTACT.cv} target="_blank" icon={<FileDownloadOutlined sx={{ fontSize: 16 }} />} />
         </HStack>
       </VStack>
     </div>

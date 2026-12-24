@@ -312,6 +312,9 @@ function Expertises() {
 // ── Témoignages ───────────────────────────────────────────────────────────────
 
 function Testimonials() {
+  // Audit du 2026-12-24 : logo à côté de l'auteur (plus de ligne vide), la phrase mise en avant
+  // en gras dans le texte complet (on voit que c'est un extrait exact), un lien vers l'étude liée,
+  // des liens LinkedIn explicites, et des avatars au même traitement (photos en noir et blanc).
   return (
     <section id="recommandations" className="ax-container ax-section">
       <VStack gap={6}>
@@ -320,28 +323,31 @@ function Testimonials() {
           {TESTIMONIALS.map(t => (
             <div key={t.name} className={t.featured ? 'ax-featured' : undefined}>
               <Card padding={6} height="100%">
-                <VStack gap={4}>
+                <div className="d-testi">
                   {/* Pas d'étoiles : c'est une recommandation, pas un avis client (audit du 2026-11-28) */}
-                  <HStack hAlign="end" vAlign="center">
-                    <img className="ax-logo-sm" src={t.logo} alt={t.company} />
-                  </HStack>
-                  <Heading level={3}>{t.keyquote}</Heading>
-                  <Blockquote>{t.quote}</Blockquote>
-                  <HStack gap={3} vAlign="center" hAlign="between">
-                    <HStack gap={2} vAlign="center">
+                  <Heading level={3} className="d-testi-key">{t.keyquote}</Heading>
+                  <Blockquote><Emphasis text={t.quote} /></Blockquote>
+                  <div className="d-testi-foot">
+                    <div className="d-testi-author">
                       <Avatar src={t.avatar} name={t.name} size="md" tooltip={false} />
-                      <VStack gap={0}>
-                        <Text weight="semibold">{t.name}</Text>
-                        <Text type="supporting">{t.role}</Text>
-                      </VStack>
-                    </HStack>
-                    <Link href={t.li} isExternalLink isStandalone>LinkedIn</Link>
-                  </HStack>
-                </VStack>
+                      <span>
+                        <b>{t.name}</b>
+                        <small><img className="d-testi-logo" src={t.logo} alt="" />{t.role}</small>
+                      </span>
+                    </div>
+                    <div className="d-testi-links">
+                      <a href={t.caseHref} className="d-testi-case">{t.caseLabel}<ArrowForwardRounded aria-hidden="true" /></a>
+                      <Link href={t.li} isExternalLink isStandalone>Voir son profil</Link>
+                    </div>
+                  </div>
+                </div>
               </Card>
             </div>
           ))}
         </Grid>
+        <p className="d-testi-more">
+          <Link href={CONTACT.linkedinRecommendations} isExternalLink isStandalone>Toutes mes recommandations sur LinkedIn</Link>
+        </p>
       </VStack>
     </section>
   );

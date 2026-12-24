@@ -172,3 +172,23 @@
 .d-upcoming-cta p{margin:0;font-size:14px;line-height:1.4;color:var(--color-text-secondary);max-width:220px;text-align:right}
 @media (max-width:900px){.d-upcoming{grid-template-columns:auto minmax(0,1fr)}.d-upcoming-cta{grid-column:1 / -1;justify-content:space-between}.d-upcoming-cta p{text-align:left;max-width:none}}
 @media (max-width:560px){.d-upcoming{grid-template-columns:1fr;padding:20px}.d-upcoming-cta{flex-direction:column;align-items:flex-start;gap:12px}}
+
+/* ── Recommandations (audit du 2026-12-24) ── */
+.d-testi{display:flex;flex-direction:column;gap:16px;height:100%}
+.d-testi-key{font-size:19px!important;line-height:1.35!important;text-wrap:pretty}
+.d-testi blockquote strong{font-weight:600;color:var(--color-text-primary)}
+.d-testi-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:auto}
+.d-testi-author{display:flex;align-items:center;gap:12px;min-width:0}
+/* Avatars au même traitement : photos en noir et blanc, comme l'avatar à initiales */
+.d-testi-author img{filter:grayscale(1)}
+.d-testi-author span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.d-testi-author b{font-size:15px;font-weight:600}
+.d-testi-author small{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary)}
+.d-testi-author small .d-testi-logo{width:16px;height:16px;object-fit:contain;filter:none;flex:none}
+.d-testi-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:14px}
+.d-testi-case{display:inline-flex;align-items:center;gap:4px;font-weight:500;color:var(--color-text-primary);text-decoration:none}
+.d-testi-case svg{font-size:16px;transition:transform .15s,color .15s}
+.d-testi-case:hover svg,.d-testi-case:focus-visible svg{transform:translateX(3px);color:var(--red)}
+.d-testi-case:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.d-testi-more{margin:0;font-size:14px}
+.d-testi-links a,.d-testi-more a{font-size:14px!important}

@@ -19,7 +19,7 @@ export default function CasePepyte() {
         tags={['UX Research','Entretiens','Questionnaires','Prototypage','UX/UI Design','Matching']}
         logo="/images/logo-pepyte.svg"
         headline="12 critères de matching définis avec 15 recruteurs, de la recherche à l'interface"
-        cover="/images/pepyte-screen-3.webp"
+        cover="/images/pepyte-cover.webp"
         coverAlt="Fonctionnalité de matching de Pepyte"
         title="Pepyte"
         readingTime="~4 min"
@@ -44,15 +44,6 @@ export default function CasePepyte() {
       />
 
       <div className="container">
-        <div className="illustrations-section">
-          <p className="illustrations-label">Maquettes finales</p>
-          <div className="illustrations-grid">
-            <IllustrationItem src="/images/pepyte-screen-1.webp" caption="Nouveau formulaire candidat"/>
-            <IllustrationItem src="/images/pepyte-screen-2.webp" caption="Nouveau menu de personnalisation"/>
-            <IllustrationItem src="/images/pepyte-screen-3.webp" caption="Nouvelle fonctionnalité de matching"/>
-          </div>
-        </div>
-
         <div className="case-section no-border" id="contexte">
           <p className="sec-label sec-label-plain">Contexte</p>
           <div className="sec-body">
@@ -73,7 +64,7 @@ export default function CasePepyte() {
             </ul>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
               <IllustrationItem src="/images/pepyte-audit-1.webp" caption="Analyse de l'existant"/>
-              <IllustrationItem src="/images/pepyte-recherche-1.webp" caption="Entretien individuel" bg="#111"/>
+              <IllustrationItem src="/images/pepyte-recherche-1.webp" caption="Entretien individuel"/>
             </div>
           </div>
         </div>
@@ -90,7 +81,7 @@ export default function CasePepyte() {
               <li><strong>Un menu de personnalisation</strong> : chaque recruteur affiche les champs utiles à son process</li>
             </ul>
             <div className="illustrations-grid-2" style={{marginTop:24}}>
-              <IllustrationItem src="/images/pepyte-formulaire-1.webp" caption="Nouveau formulaire candidat"/>
+              <IllustrationItem src="/images/pepyte-formulaire-1.webp" caption="Nouveau formulaire d'offre"/>
               <IllustrationItem src="/images/pepyte-formulaire-2.webp" caption="Menu de personnalisation"/>
             </div>
           </div>
@@ -107,7 +98,7 @@ export default function CasePepyte() {
               <li>Un seuil minimal de correspondance, défini avec les équipes</li>
             </ul>
             <div className="illustrations-grid-1" style={{marginTop:24}}>
-              <IllustrationItem src="/images/pepyte-atelier-1.webp" caption="Atelier d'identification et de hiérarchisation des critères" noZoom/>
+              <IllustrationItem src="/images/pepyte-atelier-1.webp" caption="Atelier d'identification et de hiérarchisation des critères"/>
             </div>
           </div>
         </div>
