@@ -66,7 +66,7 @@
 }
 
 /* Logos des outils dans les badges : petit fond blanc commun, lisible en clair comme en sombre */
-.ax-tool-logo{width:14px;height:14px;padding:1px;border-radius:4px;background:#fff;object-fit:contain;flex:none;display:block}
+.ax-tool-logo{width:16px;height:16px;padding:1px;border-radius:4px;background:#fff;object-fit:contain;flex:none;display:block}
 
 /* ── Identité « Glyphe » (2026-11-28) ── */
 .d-kicker{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--color-text-secondary);margin:0 0 18px}
@@ -105,47 +105,56 @@
 .d-match-steps li{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:var(--color-background-card);box-shadow:0 0 0 1px var(--color-border);font-size:14px;line-height:1.4}
 .d-match-steps span{flex:none;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:var(--color-text-primary);color:var(--color-background-body);font-weight:700;font-size:13px}
 @media (max-width:700px){.d-match-steps{grid-template-columns:1fr}}
-.d-proof{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:inherit;padding:8px;margin:-8px;border-radius:10px}
-.d-proof:hover{background:var(--color-background-muted)}
+/* ── Expertises (audit du 2026-12-24) ── */
+.d-skill-title{font-size:20px!important;line-height:1.25!important}
+/* Preuve : logo, entreprise, phrase. Cliquable → survol net et flèche rouge ; statique → aucun retour au survol */
+.d-proof{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:inherit;padding:10px;margin:-10px;border-radius:12px;transition:background-color .15s}
+.d-proof:hover{background:color-mix(in srgb,var(--color-text-primary) 5%,transparent)}
 .d-proof.is-static:hover{background:none}
 .d-proof:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .d-proof img{width:28px;height:28px;border-radius:7px;object-fit:contain;flex:none}
-.d-proof span{display:flex;flex-direction:column;gap:2px}
+:root[data-site-theme="dark"] .d-proof img.is-framed{box-shadow:0 0 0 1px var(--color-border)}
+.d-proof>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .d-proof b{font-size:15px;font-weight:600}
-.d-proof span{flex:1;min-width:0}
-.d-proof-arrow{font-size:18px!important;flex:none;align-self:center;color:var(--color-text-secondary);opacity:.5;transition:transform .15s,opacity .15s}
-.d-proof:hover .d-proof-arrow,.d-proof:focus-visible .d-proof-arrow{opacity:1;transform:translateX(2px)}
-.d-proof small{font-size:13px;line-height:1.4;color:var(--color-text-secondary)}
-/* Méthodologie IA : une carte pleine largeur, 4 étapes numérotées, les preuves en pied */
-.d-method{border:1px solid var(--color-border);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:24px}
-.d-method-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.d-proof small{font-size:14px;line-height:1.45;color:var(--color-text-secondary)}
+.d-proof small strong{font-weight:600;color:var(--color-text-primary)}
+.d-proof-arrow{font-size:18px!important;flex:none;align-self:center;color:var(--color-text-secondary);opacity:.6;transition:transform .15s,color .15s,opacity .15s}
+.d-proof:hover .d-proof-arrow,.d-proof:focus-visible .d-proof-arrow,.d-method-quote:hover .d-proof-arrow,.d-method-quote:focus-visible .d-proof-arrow{opacity:1;color:var(--red);transform:translateX(3px)}
+/* Méthodologie IA : une bande de 4 étapes, puis le témoignage sur une ligne */
+.d-method{border:1px solid var(--color-border);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:20px}
+.d-method-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
 .d-method-head p{margin:0;font-size:14px;color:var(--color-text-secondary)}
 .d-method-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.d-method-steps li{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--color-text-primary)}
+.d-method-steps li{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:2px solid var(--color-text-primary)}
 .d-method-steps li:first-child{border-top-color:var(--red)}
+.d-method-steps b{font-size:16px;font-weight:600;display:flex;align-items:baseline;gap:8px}
 .d-method-num{font-family:var(--font-display,'Bricolage Grotesque'),sans-serif;font-weight:800;font-size:13px;color:var(--color-text-secondary);letter-spacing:.04em}
-.d-method-steps b{font-size:16px;font-weight:600}
 .d-method-steps p{margin:0;font-size:14px;line-height:1.5;color:var(--color-text-secondary)}
-.d-method-proofs{display:flex;flex-wrap:wrap;gap:16px 40px;padding-top:20px;border-top:1px solid var(--color-border)}
-.d-method-proofs .d-proof{margin:-8px;max-width:360px}
+.d-method-quote{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:10px;margin:-10px;border-radius:12px;border-top:0;transition:background-color .15s}
+.d-method-quote:hover{background:color-mix(in srgb,var(--color-text-primary) 5%,transparent)}
+.d-method-quote:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.d-method-quote img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.d-method-quote>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;flex:1;min-width:0}
+.d-method-quote q{quotes:none;font-size:15px;font-weight:600}
+.d-method-quote small{font-size:14px;color:var(--color-text-secondary)}
 @media (max-width:900px){.d-method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.d-method{padding:20px}.d-method-steps{grid-template-columns:1fr;gap:16px}}
+@media (max-width:560px){.d-method{padding:20px}.d-method-steps{grid-template-columns:1fr;gap:14px}.d-method-steps li{padding-top:10px}}
+/* Outils et langues : une seule colonne d'intitulés */
 .d-exp-lines{margin:0;display:flex;flex-direction:column;border-top:1px solid var(--color-border)}
-.d-exp-lines>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--color-border)}
+.d-exp-lines>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--color-border)}
 .d-exp-lines dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary);padding-top:3px}
 .d-exp-lines dd{margin:0;font-size:14px;line-height:1.6;color:var(--color-text-primary)}
-.d-tools{display:flex;flex-wrap:wrap;gap:6px 14px}
-.d-tools span{display:inline-flex;align-items:center;gap:6px}
-.d-tool-groups{display:flex;flex-direction:column;gap:10px}
-.d-tool-group{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px}
-.d-tool-cat{color:var(--color-text-secondary)}
+.d-tools{display:flex;flex-wrap:wrap;gap:6px 16px}
+.d-tools span{display:inline-flex;align-items:center;gap:7px}
+@media (max-width:560px){.d-exp-lines>div{grid-template-columns:1fr;gap:6px}}
 .d-langs{display:flex;flex-wrap:wrap;gap:6px 24px}
 .d-langs>span{display:inline-flex;align-items:center;gap:8px}
 .d-langs small{font-size:inherit;color:var(--color-text-secondary)}
 /* Drapeaux : même boîte 3:2 pour les deux, liseré pour la bande blanche sur fond clair */
 .d-flag{width:21px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
-@media (max-width:560px){.d-tool-group{grid-template-columns:1fr;gap:4px}}
-@media (max-width:560px){.d-exp-lines>div{grid-template-columns:1fr;gap:4px}}
+/* Appel au contact en fin de section */
+.d-exp-cta{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.d-exp-cta p{margin:0;font-size:16px;font-weight:500;color:var(--color-text-primary)}
 
 /* Indication du dépôt d'offre (2026-11-29) : une ligne discrète, le carré rouge de l'identité */
 .d-drop-hint{margin:0;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary,var(--muted))}
