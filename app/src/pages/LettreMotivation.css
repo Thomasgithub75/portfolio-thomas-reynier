@@ -34,7 +34,7 @@
 .lm-edit:hover{background:var(--color-background-muted)}
 .lm-edit:focus{outline:none;background:var(--color-background-card);border-color:var(--color-text-primary)}
 .lm-edit--kpi{font-size:var(--text-md);font-weight:500;line-height:1.7;color:var(--color-text-primary)}
-.lm-edit--kpi:hover,.lm-edit--kpi:focus{background:color-mix(in srgb,var(--color-background-card) 60%,transparent)}
+.lm-edit--kpi:hover,.lm-edit--kpi:focus{background:var(--color-background-card)}
 .lm-print-body{display:none}
 
 @media (max-width:768px){

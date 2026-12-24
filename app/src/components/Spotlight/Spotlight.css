@@ -15,7 +15,7 @@
 .spot-ctx{margin:0;display:inline-flex;align-items:center;gap:var(--spacing-2);font:600 var(--text-xs)/1.4 var(--font-family-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
 .spot-ctx-sq{width:7px;height:7px;background:var(--color-brand)}
 .spot-box{flex:none;border:1px solid var(--color-border);border-radius:var(--radius-container);padding:var(--spacing-3-5) var(--spacing-3-5) var(--spacing-2-5);background:var(--color-background-card);box-shadow:var(--shadow-low)}
-.spot-box:focus-within{border-color:color-mix(in srgb,var(--color-text-primary) 35%,var(--color-border))}
+.spot-box:focus-within{border-color:var(--color-border-accent)}
 .spot-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3);margin-top:var(--spacing-2-5)}
 .spot-attach{display:inline-flex;align-items:center;gap:var(--spacing-1-5);padding:var(--spacing-1-5) var(--spacing-3);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:var(--text-md);color:var(--color-text-primary);cursor:pointer;white-space:nowrap}
 .spot-attach:hover{background:var(--color-background-muted)}

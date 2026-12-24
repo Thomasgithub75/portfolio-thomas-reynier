@@ -88,7 +88,7 @@
 .d-skill-title{font-size:var(--text-3xl)!important;line-height:1.25!important}
 /* Preuve : logo, entreprise, phrase. Cliquable → survol net et flèche rouge ; statique → aucun retour au survol */
 .d-proof{display:flex;align-items:flex-start;gap:var(--spacing-3);text-decoration:none;color:inherit;padding:var(--spacing-2-5);margin:-10px;border-radius:var(--radius-element);transition:background-color .15s}
-.d-proof:hover{background:color-mix(in srgb,var(--color-text-primary) 5%,transparent)}
+.d-proof:hover{background:var(--color-accent-muted)}
 .d-proof.is-static:hover{background:none}
 .d-proof:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 .d-proof img{width:28px;height:28px;border-radius:var(--radius-inner);object-fit:contain;flex:none}
@@ -110,7 +110,7 @@
 .d-method-num{font-family:var(--font-family-heading);font-weight:800;font-size:var(--text-md);color:var(--color-text-secondary);letter-spacing:.04em}
 .d-method-steps p{margin:0;font-size:var(--text-base);line-height:1.5;color:var(--color-text-secondary)}
 .d-method-quote{display:flex;align-items:center;gap:var(--spacing-3);text-decoration:none;color:inherit;padding:var(--spacing-2-5);margin:-10px;border-radius:var(--radius-element);border-top:0;transition:background-color .15s}
-.d-method-quote:hover{background:color-mix(in srgb,var(--color-text-primary) 5%,transparent)}
+.d-method-quote:hover{background:var(--color-accent-muted)}
 .d-method-quote:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 .d-method-quote img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
 .d-method-quote>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--spacing-0-5) var(--spacing-2-5);flex:1;min-width:0}
@@ -171,3 +171,40 @@
 .d-testi-case:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px;border-radius:var(--radius-inner)}
 .d-testi-more{margin:0;font-size:var(--text-base)}
 .d-testi-links a,.d-testi-more a{font-size:var(--text-base)!important}
+
+/* ── Contact : bloc de fin inversé (audit du 2026-12-24) ── */
+.d-contact{background:var(--color-background-inverted);color:var(--color-on-inverted);--c-fg:var(--color-on-inverted);--c-muted:var(--color-on-inverted-secondary);--c-line:var(--color-on-inverted-border)}
+.d-contact-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--spacing-12) var(--spacing-16);align-items:start;padding-block:var(--spacing-20)}
+.d-contact-head{display:flex;flex-direction:column;gap:var(--spacing-4)}
+.d-contact-label{margin:0;font-size:var(--text-md);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
+.d-contact-title{margin:0;font-family:var(--font-family-heading);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.03em;color:var(--c-fg)}
+.d-contact-status{margin:0;display:inline-flex;align-items:center;gap:var(--spacing-2-5);font-size:var(--text-lg);color:var(--c-fg)}
+.d-contact-dot{width:8px;height:8px;background:var(--color-brand);flex:none}
+.d-contact-me{display:flex;align-items:center;gap:var(--spacing-3);margin-top:var(--spacing-2)}
+.d-contact-me img{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.d-contact-me span{display:flex;flex-direction:column;gap:var(--spacing-0-5)}
+.d-contact-me b{font-size:var(--text-lg);font-weight:600;color:var(--c-fg)}
+.d-contact-me small{font-size:var(--text-md);color:var(--c-muted)}
+.d-contact-body{display:flex;flex-direction:column;gap:var(--spacing-3-5)}
+/* L'adresse en grand : tout le bloc copie */
+.d-contact-email{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:var(--spacing-2-5);width:100%;padding:var(--spacing-6) var(--spacing-7);border:1px solid var(--c-line);border-radius:var(--radius-container);transition:border-color .15s,background-color .15s}
+.d-contact-email:hover{border-color:var(--c-fg);background:var(--color-on-inverted-hover)}
+.d-contact-email:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+.d-contact-address{font-family:var(--font-family-heading);font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--c-fg);overflow-wrap:anywhere}
+.d-contact-hint{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--text-base);color:var(--c-muted)}
+.d-contact-hint svg{font-size:var(--text-xl)}
+.d-contact-mail{display:inline-flex;align-items:center;gap:var(--spacing-2);width:fit-content;font-size:var(--text-base);font-weight:500;color:var(--c-fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--c-line)}
+.d-contact-mail svg{font-size:var(--text-xl)}
+.d-contact-mail:hover{text-decoration-color:var(--c-fg)}
+.d-contact-mail:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px;border-radius:var(--radius-inner)}
+.d-contact-intents{list-style:none;margin:var(--spacing-2-5) 0 0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--c-line)}
+.d-contact-intents li{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3) var(--spacing-6);flex-wrap:wrap;padding:var(--spacing-4) 0;border-bottom:1px solid var(--c-line)}
+.d-contact-intents li>span{display:flex;flex-direction:column;gap:var(--spacing-0-5);min-width:0}
+.d-contact-intents b{font-size:var(--text-xl);font-weight:600;color:var(--c-fg)}
+.d-contact-intents small{font-size:var(--text-base);color:var(--c-muted)}
+.d-contact-btn{display:inline-flex;align-items:center;gap:var(--spacing-2);padding:var(--spacing-2-5) var(--spacing-4);border-radius:var(--radius-element);border:1px solid var(--c-fg);font-size:var(--text-base);font-weight:600;color:var(--c-fg);text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s}
+.d-contact-btn svg{font-size:var(--text-xl)}
+.d-contact-btn:hover{background:var(--c-fg);color:var(--color-background-inverted)}
+.d-contact-btn:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
+@media (max-width:900px){.d-contact-inner{grid-template-columns:1fr;padding-block:var(--spacing-16);gap:var(--spacing-8)}}
+@media (max-width:560px){.d-contact-email{padding:var(--spacing-5)}.d-contact-intents li{flex-direction:column;align-items:stretch}.d-contact-btn{justify-content:center}}

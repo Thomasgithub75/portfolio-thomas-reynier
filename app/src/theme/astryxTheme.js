@@ -63,6 +63,11 @@ export const portfolioTheme = defineTheme({
     // Bordures
     '--color-border': [brand.border, brand.borderDark],
     '--color-border-emphasized': ['#CFCFCF', '#3A3A3A'],
+    // Sur fond inversé (bloc Contact de l'accueil) : texte, texte secondaire, filets, survol
+    '--color-on-inverted': [brand.paper, brand.surfaceDark],
+    '--color-on-inverted-secondary': ['#FFFFFF9E', '#0A0A0A9E'],
+    '--color-on-inverted-border': ['#FFFFFF2E', '#0A0A0A2E'],
+    '--color-on-inverted-hover': ['#FFFFFF0F', '#0A0A0A0F'],
     // Contour d'encre adouci : la carte « Résultat » des études
     '--color-border-accent': ['#0A0A0A8C', '#FFFFFF8C'],
 

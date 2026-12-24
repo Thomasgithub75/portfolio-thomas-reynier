@@ -52,7 +52,7 @@ html.is-presenting .sec-body p,html.is-presenting .result-list li{font-size:var(
 html.is-presenting .ax-case-lead{font-size:var(--text-3xl)}
 .ax-present-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:var(--spacing-1-5);padding:var(--spacing-1-5);border:1px solid var(--color-border);border-radius:var(--radius-full);background:color-mix(in srgb,var(--color-background-card) 92%,transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow-overlay);font-size:var(--text-md);color:var(--color-text-secondary)}
 .ax-present-bar button{height:32px;min-width:32px;padding:0 var(--spacing-2-5);border:none;border-radius:var(--radius-full);background:transparent;color:var(--color-text-primary);font:inherit;cursor:pointer}
-.ax-present-bar button:hover{background:color-mix(in srgb,var(--color-text-primary) 8%,transparent)}
+.ax-present-bar button:hover{background:var(--color-accent-muted)}
 .ax-present-bar span{padding:0 var(--spacing-1-5);font-variant-numeric:tabular-nums}
 .ax-present-bar .ax-present-quit{color:var(--color-text-secondary)}
 
