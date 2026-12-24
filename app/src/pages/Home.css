@@ -139,6 +139,11 @@
 .d-tool-groups{display:flex;flex-direction:column;gap:10px}
 .d-tool-group{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px}
 .d-tool-cat{color:var(--color-text-secondary)}
+.d-langs{display:flex;flex-wrap:wrap;gap:6px 24px}
+.d-langs>span{display:inline-flex;align-items:center;gap:8px}
+.d-langs small{font-size:inherit;color:var(--color-text-secondary)}
+/* Drapeaux : même boîte 3:2 pour les deux, liseré pour la bande blanche sur fond clair */
+.d-flag{width:21px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
 @media (max-width:560px){.d-tool-group{grid-template-columns:1fr;gap:4px}}
 @media (max-width:560px){.d-exp-lines>div{grid-template-columns:1fr;gap:4px}}
 
