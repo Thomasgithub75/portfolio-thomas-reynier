@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import scores from './api/scores.js'
 
 const MOCK_LETTER = `Votre offre pour ce poste de **Product Designer IA** retient mon attention : les enjeux que vous décrivez autour de la structuration de l'expérience produit et de l'intégration de l'IA dans le process design correspondent exactement à ce que je pratique depuis plus de deux ans.
 
@@ -27,6 +28,18 @@ function mockApiPlugin() {
           domaine: 'acme.com',
           matched: ['ux-research', 'design-system', 'ai-usage', 'ux-flows', 'dev-collaboration', 'zero-to-one'],
         }));
+      });
+
+      // Classement du jeu : la vraie API (api/scores.js), avec un classement en mémoire tant qu'aucune base n'est reliée
+      server.middlewares.use('/api/scores', (req, res) => {
+        let body = '';
+        req.on('data', c => { body += c; });
+        req.on('end', () => {
+          try { req.body = JSON.parse(body); } catch { req.body = {}; }
+          res.status = code => { res.statusCode = code; return res; };
+          res.json = data => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(data)); };
+          scores(req, res);
+        });
       });
 
       // IA de l'accueil (api/ask-thomas.js) : réponse factice en local, sans clé API

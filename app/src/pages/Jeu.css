@@ -1,0 +1,40 @@
+/* Page du jeu 2048 (/jeu) */
+.jeu{padding-top:112px;padding-bottom:96px}
+.jeu-head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.jeu-answer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;min-height:44px;font-size:16px;color:var(--color-text-secondary)}
+.jeu-answer b{font-family:'Bricolage Grotesque','Instrument Sans',sans-serif;font-size:36px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--color-text-primary);font-variant-numeric:tabular-nums}
+.jeu-cols{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:56px;align-items:start}
+.jeu-cols>section{padding:0;min-width:0}
+.jeu-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;max-width:480px;margin-bottom:14px}
+.jeu-bar dl{display:flex;gap:24px;margin:0}
+.jeu-bar dt{white-space:nowrap;font-size:13px;color:var(--color-text-secondary)}
+.jeu-bar dd{margin:0;font-family:'Bricolage Grotesque','Instrument Sans',sans-serif;font-size:24px;font-weight:700;line-height:1.2;color:var(--color-text-primary);font-variant-numeric:tabular-nums}
+/* Le plateau tient entre l'en-tête et la barre de navigation flottante, quelle que soit la hauteur de l'écran */
+.jeu{--board:clamp(260px,calc(100svh - 416px),480px)}
+.jeu .g48,.jeu .jeu-bar{max-width:var(--board)}
+.jeu-help{max-width:480px;margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--color-text-secondary)}
+
+.jeu-rank{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-border)}
+.jeu-rank li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-border);font-size:15px;color:var(--color-text-primary)}
+.jeu-pos{color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.jeu-who{display:flex;flex-wrap:wrap;gap:0 8px;overflow-wrap:anywhere}
+.jeu-who b{font-weight:600}
+.jeu-who small{font-size:14px;color:var(--color-text-secondary)}
+.jeu-pts{font-weight:600;font-variant-numeric:tabular-nums}
+.jeu-form{padding-top:8px}
+.jeu-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.jeu-done{font-size:14px;color:var(--color-text-primary)}
+.jeu-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:36px;padding-top:20px;border-top:1px solid var(--color-border)}
+.jeu-contact p{margin:0;font-size:15px;font-weight:500;color:var(--color-text-primary)}
+
+@media (max-width:900px){.jeu-cols{grid-template-columns:minmax(0,1fr);gap:48px}}
+@media (max-width:560px){
+  .jeu{--board:clamp(260px,calc(100svh - 368px),480px);padding-top:76px}
+  .jeu .g48{margin-inline:auto}
+  .jeu .jeu-bar{max-width:none}
+  .jeu-head{gap:8px;margin-bottom:14px}
+  .jeu-bar{margin-bottom:10px}
+  .jeu-head h1{font-size:28px}
+  .jeu-answer{font-size:14px;gap:0 10px;min-height:34px}
+  .jeu-answer b{font-size:26px}
+}

@@ -26,6 +26,7 @@ import { SiteContext } from '../components/Spotlight/SiteContext';
 import { SUGGESTIONS } from '../components/Spotlight/suggestions';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import CheckRounded from '@mui/icons-material/CheckRounded';
+import { useScores, formatScore } from '../components/Game2048/scores';
 import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
@@ -63,6 +64,7 @@ export default function Home({ aiHero = false }) {
         {!aiHero && <Matching />}
         <Expertises />
         <Testimonials />
+        <GameTeaser />
         <Contact />
       </>
     </AstryxPage>
@@ -350,6 +352,27 @@ function Testimonials() {
           <Link href={CONTACT.linkedinRecommendations} isExternalLink isStandalone>Toutes mes recommandations sur LinkedIn</Link>
         </p>
       </VStack>
+    </section>
+  );
+}
+
+// ── Jeu 2048 ──────────────────────────────────────────────────────────────────
+
+function GameTeaser() {
+  // Le meilleur score du classement (/jeu) ; sans score en ligne, la question suffit à inviter à jouer
+  const { board } = useScores();
+  const leader = board.top[0];
+  return (
+    <section id="jeu" className="ax-container d-game">
+      <div>
+        <Heading level={2} type="display-3">Quel est le score du meilleur recruteur ?</Heading>
+        <p>
+          {leader
+            ? <><b>{formatScore(leader.score)} points</b>, par {leader.name}{leader.company && `, ${leader.company}`}. Faites mieux au 2048 du design system.</>
+            : 'Une partie de 2048, du token au design system.'}
+        </p>
+      </div>
+      <Button label="Jouer" variant="secondary" size="lg" href="/jeu" />
     </section>
   );
 }

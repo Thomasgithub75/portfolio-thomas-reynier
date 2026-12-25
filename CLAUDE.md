@@ -165,6 +165,13 @@
 - **Revenir en arrière :** l'ancienne page d'accueil MUI est dans `pages/HomeClassic.jsx` (visible sur `/ancienne-version` en local et sur les aperçus Vercel) ; le site complet d'avant Astryx est sauvegardé dans la branche `sauvegarde/avant-astryx`.
 - Les nouveaux composants maison s'ajoutent à `/design-system` et à `COMPONENTS.md` ; les composants Astryx sont documentés par `npx astryx component <Nom>`.
 
+## Jeu 2048 (`/jeu`)
+
+- 2048 aux couleurs du site : chaque fusion construit un élément de plus, du token (2) au design system (2048). Annoncé sur l'accueil, avant Contact.
+- **Classement :** `app/api/scores.js` + base Redis (Upstash) reliée dans Vercel (*Storage*). Sans base, le classement est masqué. Les aperçus Vercel ont un classement séparé.
+- **Le serveur rejoue la partie** (graine + coups) pour calculer le score : `engine.js` est partagé, toute modification des règles vaut pour les deux côtés.
+- **Ne jamais y mettre de faux scores.** Pour retirer un joueur : dans la console Upstash, `ZREM jeu2048:production:scores "prénom|entreprise"` et `HDEL jeu2048:production:joueurs "prénom|entreprise"` (en minuscules, sans accents).
+
 ## Notes pour Claude
 
 - Thomas est **Product Designer, non développeur** — prendre toutes les décisions techniques

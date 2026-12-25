@@ -36,6 +36,7 @@ Documentation d'un composant : `npx astryx component <Nom>` (dans `app/`).
 | AccessGate | `app/src/components/AccessGate/` | Écran de code des pages privées |
 | StreamingText | `app/src/components/StreamingText/` | Sous-titre du hero tapé comme une réponse de LLM |
 | Intro | `app/src/components/Intro/` | Écran d'arrivée « prompt → réponse » |
+| Game2048 | `app/src/components/Game2048/` | Plateau du jeu 2048 (`/jeu`) ; règles dans `engine.js` (partagé avec `api/scores.js`), classement dans `scores.js` |
 | Inspector | `app/src/components/Inspector/` | Mode inspection (composants + tokens) — non monté pour l'instant |
 
 ## Icônes

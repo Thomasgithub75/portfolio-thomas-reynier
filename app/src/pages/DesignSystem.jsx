@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
@@ -38,6 +38,8 @@ import AccessGate from '../components/AccessGate/AccessGate';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import StreamingText from '../components/StreamingText/StreamingText';
 import Intro from '../components/Intro/Intro';
+import Game2048 from '../components/Game2048/Game2048';
+import { newGame, move } from '../components/Game2048/engine';
 import { PROJECTS } from '../data/home';
 import './DesignSystem.css';
 
@@ -353,6 +355,8 @@ const STREAMING_TYPOS = [{ at: 9, text: 'n' }, { at: 21, text: 'Product' }];
 function HouseComponents() {
   const [replay, setReplay] = useState(0);
   const [intro, setIntro] = useState(false);
+  const [game, setGame] = useState(() => newGame(2048));
+  const onMove = useCallback(dir => setGame(g => move(g, dir)), []);
   return (
     <DocSection id="maison" label="Composants maison" title="Composants maison" subtitle="Ce qu'Astryx ne couvre pas : la signature visuelle du site.">
       <VStack gap={2}>
@@ -376,6 +380,12 @@ function HouseComponents() {
         <Text type="label" color="secondary">Intro — écran d'arrivée</Text>
         <HStack><Button label="Rejouer l'intro" variant="secondary" size="sm" icon={<AutoAwesomeOutlinedIcon sx={{ fontSize: 14 }} />} onClick={() => setIntro(true)} /></HStack>
         {intro && <Intro once={false} onDone={() => setIntro(false)} />}
+      </VStack>
+      <Divider />
+      <VStack gap={2}>
+        <Text type="label" color="secondary">Game2048 — plateau du jeu (/jeu)</Text>
+        <Game2048 game={game} onMove={onMove} />
+        <Text type="supporting">Du gris clair à l'encre à chaque fusion ; le carré rouge du logo n'apparaît qu'à 2048. Flèches, doigt ou boutons.</Text>
       </VStack>
       <Divider />
       <VStack gap={2}>

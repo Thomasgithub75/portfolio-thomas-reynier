@@ -17,6 +17,7 @@ const CaseNectar = lazy(() => import('./pages/CaseNectar'));
 const CasePortfolio = lazy(() => import('./pages/CasePortfolio'));
 const About = lazy(() => import('./pages/About'));
 const JobMatcher = lazy(() => import('./pages/JobMatcher'));
+const Jeu = lazy(() => import('./pages/Jeu'));
 const LettreMotivation = lazy(() => import('./pages/LettreMotivation'));
 const DesignSystem = lazy(() => import('./pages/DesignSystem'));
 // Astryx playground — local only
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/case/pepyte" element={<CasePepyte />} />
             <Route path="/case/pepyte-signature" element={<CasePepyteSignature />} />
             <Route path="/fonctionnalite-ia" element={<JobMatcher />} />
+            <Route path="/jeu" element={<Jeu />} />
             {/* Portfolio case study — local only */}
             <Route path="/case/portfolio" element={<Navigate to="/" replace />} />
             <Route path="/wip/portfolio" element={import.meta.env.DEV ? <CasePortfolio /> : <Navigate to="/" replace />} />
