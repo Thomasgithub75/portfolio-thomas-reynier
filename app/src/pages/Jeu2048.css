@@ -1,0 +1,18 @@
+/* Page « 2048 » : sur ordinateur, la grille à gauche dès le haut de l'écran, le titre et le classement à droite ;
+   sur téléphone, titre, grille, puis classement. Contact en fin de page. */
+.jeu2048-play{display:grid;grid-template-columns:minmax(0,var(--spacing-120)) minmax(0,1fr);grid-template-areas:"game intro" "game ranking";grid-template-rows:min-content 1fr;gap:var(--spacing-10) var(--spacing-12);align-items:start;padding-top:var(--spacing-28);padding-bottom:var(--spacing-16)}
+.jeu2048-intro{grid-area:intro}
+.jeu2048-game{grid-area:game}
+.jeu2048-ranking{grid-area:ranking}
+.jeu2048-lead{margin:0;max-width:var(--spacing-120);font-size:var(--text-xl);line-height:1.6;color:var(--color-text-secondary)}
+.jeu2048-target{display:flex;align-items:center;gap:var(--spacing-2);margin:0;font-size:var(--text-lg);color:var(--color-text-primary)}
+.jeu2048-target::before{content:"";flex:none;width:var(--spacing-2);height:var(--spacing-2);background:var(--color-brand)}
+.jeu2048-end{padding-block:var(--spacing-16);border-top:1px solid var(--color-border)}
+.jeu2048-link{display:inline-flex;align-items:center;gap:var(--spacing-1);font-size:var(--text-base);font-weight:600;color:var(--color-text-primary);text-decoration:none}
+.jeu2048-link svg{font-size:var(--text-xl);transition:transform .15s}
+.jeu2048-link:hover svg,.jeu2048-link:focus-visible svg{transform:translateX(var(--spacing-0-5))}
+.jeu2048-link:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:var(--spacing-0-5);border-radius:var(--radius-inner)}
+@media (max-width:900px){
+  .jeu2048-play{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "game" "ranking";grid-template-rows:auto;gap:var(--spacing-8);padding-top:var(--spacing-24)}
+  .jeu2048-game{justify-self:center;width:100%;max-width:var(--spacing-120)}
+}

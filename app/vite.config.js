@@ -88,6 +88,25 @@ function mockApiPlugin() {
   };
 }
 
+// Classement 2048 (api/game.js) : en local, la vraie fonction tourne, avec une mémoire à la place de la base
+function gameApiPlugin() {
+  return {
+    name: 'game-api',
+    configureServer(server) {
+      server.middlewares.use('/api/game', async (req, res) => {
+        let raw = '';
+        for await (const chunk of req) raw += chunk;
+        try { req.body = raw ? JSON.parse(raw) : {}; } catch { req.body = {}; }
+        req.url = req.originalUrl;
+        res.status = code => { res.statusCode = code; return res; };
+        res.json = data => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(data)); return res; };
+        const { default: handler } = await server.ssrLoadModule('/api/game.js');
+        await handler(req, res);
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), mockApiPlugin()],
+  plugins: [react(), mockApiPlugin(), gameApiPlugin()],
 })

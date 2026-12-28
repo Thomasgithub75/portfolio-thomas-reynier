@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Theme } from '@astryxdesign/core/theme';
+import { InternationalizationProvider } from '@astryxdesign/core/i18n';
+import frFR from '@astryxdesign/core/locales/fr-FR.generated.js';
 import Home from './pages/Home';
 import { isPreviewHost, showAbout } from './utils/env';
 import Intro from './components/Intro/Intro';
@@ -26,6 +28,7 @@ const About = lazy(() => import('./pages/About'));
 const JobMatcher = lazy(() => import('./pages/JobMatcher'));
 const LettreMotivation = lazy(() => import('./pages/LettreMotivation'));
 const DesignSystem = lazy(() => import('./pages/DesignSystem'));
+const Jeu2048 = lazy(() => import('./pages/Jeu2048'));
 // Astryx playground — local only
 const AstryxSandbox = lazy(() => import('./pages/AstryxSandbox'));
 // Ancienne page d'accueil (MUI), gardée pour revenir en arrière — en local et sur les aperçus Vercel seulement
@@ -39,6 +42,8 @@ export default function App() {
   return (
     // Un seul thème Astryx pour tout le site : ses tokens (astryxTheme.js) sont posés sur <html> et
     // servent aussi au CSS maison, à la Navbar et aux fenêtres ouvertes hors de la page (Spotlight, toasts).
+    // Textes intégrés aux composants Astryx (« Facultatif », boutons de fermeture…) en français
+    <InternationalizationProvider locale="fr-FR" messages={{ 'fr-FR': frFR }}>
     <Theme theme={portfolioTheme} mode={mode}>
     <BrowserRouter>
       <Intro />
@@ -64,6 +69,7 @@ export default function App() {
             <Route path="/wip/nectar" element={import.meta.env.DEV ? <CaseNectar /> : <Navigate to="/" replace />} />
             <Route path="/lettre-motivation" element={<LettreMotivation />} />
             <Route path="/design-system" element={<DesignSystem />} />
+            <Route path="/2048" element={<Jeu2048 />} />
             <Route path="/ancienne-version" element={isPreviewHost ? <HomeClassic /> : <Navigate to="/" replace />} />
             {/* Astryx design system playground — local only */}
             <Route path="/wip/astryx" element={import.meta.env.DEV ? <AstryxSandbox /> : <Navigate to="/" replace />} />
@@ -75,5 +81,6 @@ export default function App() {
       <SpeedInsights />
     </BrowserRouter>
     </Theme>
+    </InternationalizationProvider>
   );
 }

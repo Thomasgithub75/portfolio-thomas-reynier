@@ -34,6 +34,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import AstryxPage from '../layouts/AstryxPage';
+import { Tile2048 } from '../components/Game2048/Game2048';
 import AccessGate from '../components/AccessGate/AccessGate';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import StreamingText from '../components/StreamingText/StreamingText';
@@ -112,6 +113,7 @@ const COLOR_GROUPS = [
   { label: 'Marque', tokens: ['--color-brand', '--color-ink', '--color-paper', '--color-status-online'] },
   { label: 'Verre & voiles', tokens: ['--color-glass', '--color-glass-border', '--color-on-glass', '--color-on-glass-secondary', '--color-scrim', '--color-scrim-soft'] },
   { label: 'Catégories (badges)', tokens: ['--color-background-blue', '--color-background-purple', '--color-background-teal', '--color-background-orange'] },
+  { label: 'Jeu 2048', tokens: ['--color-game-tile-1', '--color-game-tile-4', '--color-game-tile-7', '--color-game-tile-10', '--color-game-tile-11', '--color-game-overlay'] },
 ];
 const RADII = ['--radius-inner', '--radius-element', '--radius-container', '--radius-page', '--radius-full'];
 const SPACING = ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-2-5', '--spacing-3', '--spacing-3-5', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8', '--spacing-10', '--spacing-12', '--spacing-14', '--spacing-16', '--spacing-20', '--spacing-24', '--spacing-30', '--spacing-36'];
@@ -423,6 +425,8 @@ function Content() {
 const STREAMING_DEMO = [{ text: 'UX' }, { text: ' · ', muted: true }, { text: 'Design System' }, { text: ' · ', muted: true }, { text: 'IA' }];
 const STREAMING_TYPOS = [{ at: 9, text: 'n' }, { at: 21, text: 'Product' }];
 
+const TILE_VALUES = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048];
+
 function HouseComponents() {
   const [replay, setReplay] = useState(0);
   const [intro, setIntro] = useState(false);
@@ -449,6 +453,14 @@ function HouseComponents() {
         <Text type="label" color="secondary">Intro — écran d'arrivée</Text>
         <HStack><Button label="Rejouer l'intro" variant="secondary" size="sm" icon={<AutoAwesomeOutlinedIcon sx={{ fontSize: 14 }} />} onClick={() => setIntro(true)} /></HStack>
         {intro && <Intro once={false} onDone={() => setIntro(false)} />}
+      </VStack>
+      <Divider />
+      <VStack gap={2}>
+        <Text type="label" color="secondary">Game2048 et Leaderboard2048 — jeu et classement (page /2048)</Text>
+        <HStack gap={2} wrap="wrap">
+          {TILE_VALUES.map(v => <div key={v} className="g2048-cell g2048-swatch"><Tile2048 value={v} /></div>)}
+        </HStack>
+        <Text type="supporting">Tuiles : tokens --color-game-tile-1 à 11, palette « Affiche » (jaune, orange, bleu, violet), puis l'encre pour 1024 et le rouge du logo pour 2048. Les tuiles glissent d'une case à l'autre. Le serveur rejoue chaque partie avant d'enregistrer le score (api/game.js).</Text>
       </VStack>
       <Divider />
       <VStack gap={2}>

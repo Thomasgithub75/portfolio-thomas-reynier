@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import HomeOutlined from '@mui/icons-material/HomeOutlined';
 import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined';
 import InsightsOutlined from '@mui/icons-material/InsightsOutlined';
+import SportsEsportsOutlined from '@mui/icons-material/SportsEsportsOutlined';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import WorkspacePremiumOutlined from '@mui/icons-material/WorkspacePremiumOutlined';
 import FormatQuoteOutlined from '@mui/icons-material/FormatQuoteOutlined';
@@ -80,7 +81,10 @@ export default function SiteSpotlight({ children }) {
       { id: 'exp', label: 'Expertises', icon: icon(WorkspacePremiumOutlined), run: () => go(`${home}#competences`) },
       { id: 'reco', label: 'Recommandations', icon: icon(FormatQuoteOutlined), run: () => go(`${home}#recommandations`) },
     ].filter(it => it && matches(it.label, q));
-    const tools = [{ id: 'match', label: "Matcher une offre d'emploi", icon: icon(InsightsOutlined), run: () => go('/fonctionnalite-ia') }].filter(it => matches(it.label, q));
+    const tools = [
+      { id: 'match', label: "Matcher une offre d'emploi", icon: icon(InsightsOutlined), run: () => go('/fonctionnalite-ia') },
+      { id: '2048', label: 'Jouer à 2048', icon: icon(SportsEsportsOutlined), run: () => go('/2048') },
+    ].filter(it => matches(it.label, q));
     const contact = [
       { id: 'mail', label: 'Me contacter par e-mail', icon: icon(MailOutlined), hint: 'Écrire', run: () => { window.location.href = CONTACT.mailto; } },
       { id: 'copy', label: "Copier l'adresse e-mail", icon: icon(ContentCopyOutlined), hint: 'Copier', run: () => copyText(CONTACT.email, 'Adresse copiée') },

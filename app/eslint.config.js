@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // Fonctions Vercel et code partagé avec elles : tournent sous Node
+  {
+    files: ['api/**/*.js', 'shared/**/*.js', 'vite.config.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
 ])

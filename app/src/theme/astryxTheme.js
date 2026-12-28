@@ -114,6 +114,26 @@ export const portfolioTheme = defineTheme({
     '--color-inspector': ['#0D99FF', '#0D99FF'],
     '--color-inspector-padding': ['#50C87838', '#50C87838'],
 
+    // Jeu 2048 (page /2048), palette « Affiche » choisie par Thomas le 2026-12-28 : aplats francs façon affiche
+    // Bauhaus (jaune, orange, bleu, violet), puis l'encre et le rouge du logo pour 1024 et 2048. La couleur reste dans la grille.
+    // Cases vides : --color-background-body sur un plateau --color-background-muted.
+    // Texte (Game2048.css) : --color-text-primary sur 1-2, --color-ink sur 3-5, --color-paper sur 6-8,
+    // --color-on-accent sur 9-10, --color-on-game-tile-11 sur 11. Contraste vérifié : 3:1 au moins (chiffres gras de 20 px et plus).
+    '--color-game-tile-1': ['#F1EEE7', '#2B2925'],
+    '--color-game-tile-2': ['#E5DFD2', '#3A372F'],
+    '--color-game-tile-3': ['#FFD23F', '#FFD23F'],
+    '--color-game-tile-4': ['#FFAA2B', '#FFAA2B'],
+    '--color-game-tile-5': ['#FF7A2F', '#FF7A2F'],
+    '--color-game-tile-6': ['#2E6BFF', '#2E6BFF'],
+    '--color-game-tile-7': ['#1E40C8', '#4A6BFF'],
+    '--color-game-tile-8': ['#7B4DFF', '#9B7BFF'],
+    '--color-game-tile-9': ['#3A2A8C', '#C9B8FF'],
+    '--color-game-tile-10': [brand.ink, brand.paper],
+    '--color-game-tile-11': [brand.red, brand.red],
+    '--color-on-game-tile-11': [brand.paper, brand.paper],
+    // Voile de fin de partie, posé sur la grille : presque opaque pour que les chiffres ne gênent pas la lecture
+    '--color-game-overlay': ['#FFFFFFF5', '#0A0A0AF5'],
+
     // Ombres
     '--shadow-soft': '0 2px 12px #00000014',
     '--shadow-raised': '0 12px 32px #0000000F',
@@ -132,6 +152,8 @@ export const portfolioTheme = defineTheme({
     '--spacing-28': '7rem',
     '--spacing-30': '7.5rem',
     '--spacing-36': '9rem',
+    '--spacing-80': '20rem',
+    '--spacing-120': '30rem',
 
     // Tailles de texte du CSS maison (hero, études de cas, barre, recherche…). Les composants
     // Astryx (Heading, Text) gardent leur propre échelle, réglée par typography.scale ci-dessus.
