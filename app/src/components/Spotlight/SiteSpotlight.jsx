@@ -104,6 +104,13 @@ export default function SiteSpotlight({ children }) {
     else askAI(q);
   }, [isB, navigate, askAI]);
 
+  // Offre déposée (PDF ou texte) : elle part au matching IA, qui l'analyse tout de suite (revue du 2026-12-28).
+  // La version B garde sa page de question.
+  const matchOffer = useCallback(text => {
+    if (isB) navigate('/proposition/question', { state: { q: text } });
+    else navigate('/fonctionnalite-ia', { state: { offre: text } });
+  }, [isB, navigate]);
+
   // Accueil de la fenêtre : suggestions selon la page, et 4 raccourcis en stickers (choisis par Thomas le 2026-12-23)
   const context = useMemo(() => spotContext(location.pathname), [location.pathname]);
   const stickers = useMemo(() => [
@@ -118,7 +125,7 @@ export default function SiteSpotlight({ children }) {
   return (
     <SiteContext.Provider value={value}>
       {children}
-      <DropOffer onOffer={askAnywhere} />
+      <DropOffer onOffer={matchOffer} />
       <AskSelection onAsk={askAnywhere} />
       {!isB && (
         <Spotlight

@@ -24,9 +24,10 @@ import { SUGGESTIONS } from '../components/Spotlight/suggestions';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import CheckRounded from '@mui/icons-material/CheckRounded';
 import { copyText } from '../components/Toast/toast';
+import { MATCHING_EXAMPLES, MATCHING_PREVIEW } from '../data/matching';
 import { trackEvent } from '../utils/analytics';
 import {
-  HERO_COMPANIES, PROJECTS, UPCOMING_PROJECT, MATCHING_STEPS,
+  HERO_COMPANIES, PROJECTS, UPCOMING_PROJECT,
   SKILL_PROJECTS, CORE_SKILLS, AI_METHOD, AI_METHOD_PROOF, TOOLS, TOOL_GROUPS, TESTIMONIALS, CONTACT,
 } from '../data/home';
 import './Home.css';
@@ -178,24 +179,36 @@ function Projects() {
 // ── Matching IA ───────────────────────────────────────────────────────────────
 
 function Matching() {
-  // Simplifié (2026-11-29) : une promesse claire, 3 étapes, un bouton ; plus d'aperçu factice ni de mention « Exclusif »
+  // Revue du 2026-12-28 : on montre un extrait de vrai résultat plutôt que 3 étapes, et un exemple se lance en un clic
   return (
     <Section variant="muted">
       <div id="fonctionnalite-ia" className="ax-container ax-section d-match">
-        <VStack gap={3}>
-          <p className="section-label">Matching IA</p>
-          <Heading level={2} type="display-3">Collez une offre : l'IA montre ce qui correspond<span className="d-sq" /></Heading>
-          <Text color="secondary">En quelques secondes, chaque exigence de l'offre face à une preuve tirée de mes études. Résultat à exporter en PDF.</Text>
+        <VStack gap={5}>
+          <VStack gap={3}>
+            <p className="section-label">Matching IA</p>
+            <Heading level={2} type="display-3">Collez une offre : l'IA montre ce qui correspond<span className="d-sq" /></Heading>
+            <Text color="secondary">En quelques secondes, chaque exigence de l'offre face à une preuve tirée de mes études, et ce qui manque. Résultat à exporter en PDF.</Text>
+          </VStack>
+          <HStack gap={2} vAlign="center" wrap="wrap">
+            <Button label="Tester avec votre offre" variant="primary" size="lg" href="/fonctionnalite-ia" icon={<AutoAwesomeOutlined sx={{ fontSize: 16 }} />} />
+            <RouterLink className="d-match-try" to="/fonctionnalite-ia" state={{ offre: MATCHING_EXAMPLES[0].text }}>
+              Essayer avec un exemple<ArrowForwardRounded aria-hidden="true" />
+            </RouterLink>
+          </HStack>
+          <p className="d-drop-hint"><span className="d-sq-sm" />Ou déposez l'offre en PDF n'importe où sur la page.</p>
         </VStack>
-        <ol className="d-match-steps">
-          {MATCHING_STEPS.map((step, i) => (
-            <li key={step}><span>{i + 1}</span>{step}</li>
-          ))}
-        </ol>
-        <HStack gap={4} vAlign="center" wrap="wrap">
-          <Button label="Tester le matching IA" variant="primary" size="lg" href="/fonctionnalite-ia" icon={<AutoAwesomeOutlined sx={{ fontSize: 16 }} />} />
-          <p className="d-drop-hint"><span className="d-sq-sm" />Ou glissez l'offre en PDF n'importe où sur la page.</p>
-        </HStack>
+        <figure className="d-match-preview" aria-label="Extrait d'un résultat">
+          <figcaption>Exemple · Offre de Design System Manager</figcaption>
+          <ol>
+            {MATCHING_PREVIEW.map(row => (
+              <li key={row.req}>
+                <p className="d-match-req">« {row.req} »</p>
+                <p className="d-match-proof"><img src={row.logo} alt="" /><span><b>{row.name}</b> · {row.proof}</span></p>
+              </li>
+            ))}
+          </ol>
+          <p className="d-match-gap">Et la liste de ce que l'offre demande que mon portfolio ne montre pas.</p>
+        </figure>
       </div>
     </Section>
   );

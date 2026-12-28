@@ -66,7 +66,7 @@ export default function DropOffer({ onOffer }) {
       <div className="d-drop-card">
         <span className="d-drop-sq" />
         <p className="d-drop-title">{reading ? 'Lecture de l’offre…' : 'Déposez l’offre pour la comparer'}</p>
-        <p className="d-drop-sub">{reading ? 'L’IA prépare la comparaison avec le profil de Thomas.' : 'PDF ou texte. Elle n’est pas enregistrée.'}</p>
+        <p className="d-drop-sub">{reading ? 'L’IA met chaque exigence face à une preuve tirée des études de Thomas.' : 'PDF ou texte. Elle n’est pas enregistrée.'}</p>
       </div>
     </div>
   );
