@@ -99,6 +99,16 @@ export const portfolioTheme = defineTheme({
     '--color-on-glass': [brand.paper, brand.paper],
     '--color-on-glass-secondary': ['#FFFFFFDB', '#FFFFFFDB'],
 
+    // Sur l'encre fixe : l'écran d'arrivée (Intro), sombre dans les deux modes
+    '--color-on-ink-secondary': ['#FFFFFF9E', '#FFFFFF9E'], // question tapée, touche Échap
+    '--color-on-ink-border': ['#FFFFFF29', '#FFFFFF29'], // filets du champ, des pastilles et du bouton Passer
+    '--color-on-ink-border-hover': ['#FFFFFF52', '#FFFFFF52'], // filet du bouton Passer au survol
+    '--color-on-ink-fill': ['#FFFFFF0A', '#FFFFFF0A'], // fond du champ et du bouton Passer
+    '--color-on-ink-fill-strong': ['#FFFFFF0F', '#FFFFFF0F'], // fond des pastilles
+    '--color-on-ink-hover': ['#FFFFFF1A', '#FFFFFF1A'], // trame de points, fond du bouton Passer au survol
+    '--color-on-ink-shimmer': ['#666666', '#666666'], // reflet de « Réflexion… » : bords
+    '--color-on-ink-shimmer-highlight': ['#EEEEEE', '#EEEEEE'], // reflet de « Réflexion… » : centre
+
     // Voiles posés sur la page : léger (recherche), plein (lightbox, dépôt d'offre)
     '--color-scrim-soft': ['#0A0A0A2E', '#00000080'],
     '--color-scrim': ['#0A0A0A6B', '#000000A8'],
@@ -106,12 +116,9 @@ export const portfolioTheme = defineTheme({
     // Pastille « À l'écoute »
     '--color-status-online': ['#22C55E', '#22C55E'],
 
-    // Accent IA de l'écran d'arrivée (Intro) : violet, hors identité « Glyphe » — à trancher par Thomas
-    '--color-ai': ['#8B5CF6', '#8B5CF6'],
-    '--color-ai-light': ['#C084FC', '#C084FC'],
-
     // Mode inspection (Inspector) : bleu de sélection façon Figma, distinct de l'encre et du rouge inspectés
     '--color-inspector': ['#0D99FF', '#0D99FF'],
+    '--color-inspector-strong': ['#0A72C4', '#0A72C4'], // fond du bouton Inspecter activé : texte blanc lisible (5:1)
     '--color-inspector-padding': ['#50C87838', '#50C87838'],
 
     // Jeu 2048 (page /2048), palette « Affiche » choisie par Thomas le 2026-12-28 : aplats francs façon affiche
@@ -139,13 +146,20 @@ export const portfolioTheme = defineTheme({
     '--shadow-raised': '0 12px 32px #0000000F',
     '--shadow-raised-hover': '0 14px 36px #00000014',
     '--shadow-overlay': '0 30px 80px #00000047',
+    '--shadow-card': '0 18px 40px #0000001F', // cartes des études dans le hero
+    '--shadow-card-hover': '0 24px 48px #0000002E',
+    '--shadow-preview': '0 12px 32px -18px #00000040', // extrait de résultat Matching IA (accueil)
     '--shadow-glass': 'inset 0 1px 0 #FFFFFF29, 0 12px 32px #00000038',
 
     // Espacements : la grille de 4 px d'Astryx (--spacing-0-5 à --spacing-12), complétée des pas
     // dont le site a besoin. Le nom suit la règle d'Astryx : n × 4 px (2-5 = 10 px, 36 = 144 px).
+    '--spacing-1-25': '0.3125rem', // 5 px : pastilles de l'écran d'arrivée
     '--spacing-2-5': '0.625rem',
     '--spacing-3-5': '0.875rem',
+    '--spacing-4-5': '1.125rem', // 18 px : bouton Passer de l'écran d'arrivée
+    '--spacing-5-5': '1.375rem', // 22 px : logos clients du hero
     '--spacing-14': '3.5rem',
+    '--spacing-15': '3.75rem', // 60 px : bas des résultats Matching IA
     '--spacing-16': '4rem',
     '--spacing-20': '5rem',
     '--spacing-24': '6rem',
@@ -173,10 +187,26 @@ export const portfolioTheme = defineTheme({
     '--text-display-1-size': 'clamp(36px,8vw,64px)',
     '--text-display-2-size': 'clamp(30px,4.6vw,50px)',
     '--text-display-3-size': 'clamp(24px,3.4vw,34px)',
+    // Autres tailles fluides du CSS maison
+    '--text-heading-fluid-size': 'clamp(24px,3.5vw,32px)', // H2 par défaut (reset)
+    '--text-contact-title-size': 'clamp(40px,5vw,64px)', // « Travaillons ensemble »
+    '--text-contact-address-size': 'clamp(22px,2.6vw,34px)', // adresse e-mail du bloc Contact
+    '--text-quote-mark-size': '100px', // guillemet décoratif des citations
+    '--text-hero-title-size': 'clamp(40px,4.6vw,60px)', // titre du hero de l'accueil
+    '--text-hero-title-mobile-size': '34px', // titre du hero de l'accueil sur téléphone
+    '--text-intro-name-size': 'clamp(2.6rem,11vw,4.75rem)', // nom sur l'écran d'arrivée
+    '--text-intro-prompt-size': 'clamp(0.85rem,3.2vw,1rem)', // question tapée sur l'écran d'arrivée
+    '--text-intro-answer-size': 'clamp(0.95rem,3.6vw,1.2rem)', // réponse sur l'écran d'arrivée
+    '--text-lead-size': '17px', // chapeau (hero, Matching IA), initiales du logo d'entreprise
+    '--text-times-size': '22px', // signe × entre l'offre et le candidat (Matching IA)
 
     // Coins : ceux du logo (22 % d'un carré) ramenés aux tailles des composants
+    '--radius-mark': '2px', // petites marques : drapeaux, carrés de marque, curseur, feuille de la lettre
+    '--radius-logo': '4px', // petits logos (16 à 18 px), contour de focus d'un lien texte
     '--radius-inner': '6px',
+    '--radius-icon-button': '8px', // bouton carré de 28 px (envoi du champ de l'écran d'arrivée)
     '--radius-element': '11px',
+    '--radius-card': '14px', // cartes des études dans le hero
     '--radius-container': '16px',
     '--radius-page': '28px',
   },

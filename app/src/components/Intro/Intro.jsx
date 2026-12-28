@@ -5,7 +5,7 @@
  * Séquence « prompt → réponse » :
  *   1. Le nom apparaît (flou → net)
  *   2. Un champ de chat apparaît et la question s'y tape, puis s'envoie
- *   3. « Réflexion… » avec un halo violet qui respire
+ *   3. « Réflexion… » avec un halo rouge qui respire
  *   4. La réponse s'écrit mot par mot (streaming), suivie des tags générés
  *   5. Fondu de sortie vers le site
  * Un clic n'importe où permet de passer l'intro.
@@ -17,13 +17,17 @@
  * Props :
  *   name      — texte principal (blanc)
  *   question  — question tapée dans le champ de chat
- *   answer    — réponse affichée en streaming (violet)
+ *   answer    — réponse affichée en streaming (reflet rouge)
  *   tags      — pastilles affichées sous la réponse
  *   once      — true : joué une seule fois par session de navigation
  *   onDone    — callback appelé quand l'intro a disparu
  *
- * Accessibilité : respecte prefers-reduced-motion (état final affiché directement),
- * aria-hidden car purement décoratif (le contenu est repris dans la page).
+ * Accessibilité : respecte prefers-reduced-motion (état final affiché directement). L'animation est
+ * décorative (aria-hidden) ; le bouton « Passer l'intro » reste accessible, et Échap passe aussi l'intro.
+ *
+ * Audit du 2026-12-24 : couleurs et polices du site (noir, blanc, rouge, Bricolage Grotesque),
+ * plus de violet ; un bouton « Passer l'intro » visible ; jouée seulement à l'arrivée sur l'accueil
+ * (un lien direct vers une étude, depuis LinkedIn par exemple, ouvre l'étude sans attendre).
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
@@ -47,6 +51,11 @@ function prefersReducedMotion() {
     && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
+// Jouée seulement à l'arrivée sur l'accueil
+function onHome() {
+  return typeof window !== 'undefined' && window.location.pathname === '/';
+}
+
 export default function Intro({
   name = 'Thomas Reynier',
   question = 'Que fait Thomas ?',
@@ -55,7 +64,7 @@ export default function Intro({
   once = true,
   onDone,
 }) {
-  const [visible, setVisible] = useState(() => !(once && alreadySeen()));
+  const [visible, setVisible] = useState(() => onHome() && !(once && alreadySeen()));
   const [leaving, setLeaving] = useState(false);
   const [prompt, setPrompt] = useState({ state: 'hidden', text: '' }); // hidden | on | sent | gone
   const [glow, setGlow] = useState(false);
@@ -133,6 +142,14 @@ export default function Intro({
     };
   }, [visible, once, question, wordCount, tagTotal]);
 
+  // Échap passe l'intro
+  useEffect(() => {
+    if (!visible) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setLeaving(true); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [visible]);
+
   // Sortie
   useEffect(() => {
     if (!leaving) return undefined;
@@ -153,15 +170,10 @@ export default function Intro({
   }[prompt.state];
 
   return (
-    <div
-      className={`intro${leaving ? ' is-leaving' : ''}`}
-      data-ds="Intro"
-      aria-hidden="true"
-      onClick={() => setLeaving(true)}
-    >
-      <div className={`intro-glow${glow ? ' is-on' : ''}`} />
-      <div className="intro-inner">
-        <p className="intro-name">{name}</p>
+    <div className={`intro${leaving ? ' is-leaving' : ''}`} data-ds="Intro" onClick={() => setLeaving(true)}>
+      <div className={`intro-glow${glow ? ' is-on' : ''}`} aria-hidden="true" />
+      <div className="intro-inner" aria-hidden="true">
+        <p className="intro-name">{name}<span className="intro-sq" /></p>
 
         <div className="intro-stage">
           <div className={`intro-prompt${promptClass}`}>
@@ -193,6 +205,13 @@ export default function Intro({
           )}
         </div>
       </div>
+      <button
+        type="button"
+        className="intro-skip"
+        onClick={(e) => { e.stopPropagation(); setLeaving(true); }}
+      >
+        Passer l’intro <kbd>Échap</kbd>
+      </button>
     </div>
   );
 }

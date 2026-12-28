@@ -1,10 +1,13 @@
+/* Intro aux couleurs et polices du site (audit du 2026-12-24) : noir, blanc, un seul accent rouge,
+   Bricolage Grotesque pour le nom, Instrument Sans pour le reste. Plus de violet. */
+
 /* ── Conteneur ─────────────────────────────────────────────────────────────── */
 .intro {
-  /* Écran toujours sombre, accent IA violet (tokens --color-ai du thème) */
   --intro-bg: var(--color-ink);
   --intro-fg: var(--color-paper);
-  --intro-violet-1: var(--color-ai);
-  --intro-violet-2: var(--color-ai-light);
+  --intro-muted: var(--color-on-ink-secondary);
+  --intro-line: var(--color-on-ink-border);
+  --intro-red: var(--color-brand);
   position: fixed; inset: 0; z-index: 9999;
   display: grid; place-items: center;
   background: var(--intro-bg); color: var(--intro-fg);
@@ -12,60 +15,75 @@
   cursor: pointer; overflow: hidden;
   transition: opacity 0.6s ease;
 }
+/* Trame de points, comme le fond du hero */
+.intro::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(var(--color-on-ink-hover) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, var(--color-ink) 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, var(--color-ink) 20%, transparent 75%);
+}
 .intro.is-leaving { opacity: 0; pointer-events: none; }
 
-.intro-inner { position: relative; z-index: 1; text-align: center; padding:0 var(--spacing-4); transition: transform 0.6s ease; }
-.intro.is-leaving .intro-inner { transform: scale(1.06); }
+.intro-inner { position: relative; z-index: 1; text-align: center; padding: 0 var(--spacing-4); transition: transform 0.6s ease; }
+.intro.is-leaving .intro-inner { transform: scale(1.04); }
 
 /* Le thème Astryx (page d'accueil) pose un reset :where(p) avec sa police et sa couleur de texte :
    l'intro garde explicitement les siennes. */
 .intro p { font-family: inherit; color: inherit; }
 
-/* ── Nom ───────────────────────────────────────────────────────────────────── */
-.intro-name {
-  margin:0;
-  font-size: clamp(2.6rem, 11vw, 4.5rem);
-  font-weight: 700; letter-spacing: -0.05em; line-height: 1;
+/* ── Nom, avec le carré rouge du logo ──────────────────────────────────────── */
+.intro .intro-name {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--text-intro-name-size);
+  font-weight: 800; letter-spacing: -0.035em; line-height: 1;
   white-space: nowrap;
-  opacity: 0; transform: scale(0.94); filter: blur(8px);
+  opacity: 0; transform: scale(0.96); filter: blur(8px);
   animation: intro-in 0.9s cubic-bezier(.2,.7,.2,1) 0.15s forwards;
 }
+.intro-sq {
+  display: inline-block; width: .16em; height: .16em; margin-left: .06em;
+  background: var(--intro-red); vertical-align: baseline;
+}
 
-/* ── Halo violet qui respire ───────────────────────────────────────────────── */
+/* ── Halo rouge très léger, comme l'ambiance du site ───────────────────────── */
 .intro-glow {
   position: absolute; left: 50%; top: 50%;
-  width: 520px; height: 520px; margin:-260px 0 0 -260px; border-radius:50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--intro-violet-1) 35%, transparent), transparent 65%);
+  width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--intro-red) 22%, transparent), transparent 65%);
   opacity: 0; transform: scale(0.6); pointer-events: none;
   transition: opacity 1s ease, transform 1.4s ease;
 }
-.intro-glow.is-on { opacity: 1; transform: scale(1); animation: intro-breathe 2.4s ease-in-out infinite; }
+.intro-glow.is-on { opacity: 1; transform: scale(1); animation: intro-breathe 2.6s ease-in-out infinite; }
 
 /* ── Zone sous le nom : prompt puis réponse ────────────────────────────────── */
-.intro-stage { position: relative; height: 96px; margin-top:var(--spacing-5); }
+.intro-stage { position: relative; height: 96px; margin-top: var(--spacing-6); }
 
+/* Le champ reprend la barre de recherche du site ; envoyé : liseré rouge, comme le focus des champs */
 .intro-prompt {
   /* Centrage dans `transform` (la propriété `translate` est supprimée à la minification) */
   position: absolute; left: 50%; top: 0;
   display: flex; align-items: center; gap:var(--spacing-2-5);
   min-width: min(330px, calc(100vw - 48px));
-  padding:var(--spacing-2-5) var(--spacing-2-5) var(--spacing-2-5) var(--spacing-4); border-radius:var(--radius-full);
-  border: 1px solid var(--color-glass-border); background: color-mix(in srgb, var(--color-paper) 5%, transparent);
-  font-size: clamp(0.85rem, 3.2vw, 1rem); color: var(--color-on-glass-secondary);
+  padding: var(--spacing-2-5) var(--spacing-2-5) var(--spacing-2-5) var(--spacing-4); border-radius: var(--radius-element);
+  border: 1px solid var(--intro-line); background: var(--color-on-ink-fill);
+  font-size: var(--text-intro-prompt-size); color: var(--intro-muted);
   opacity: 0; transform: translate(-50%, 8px);
   transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.3s, box-shadow 0.3s;
 }
 .intro-prompt.is-on { opacity: 1; transform: translate(-50%, 0); }
-.intro-prompt.is-sent { border-color: color-mix(in srgb, var(--intro-violet-1) 70%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--intro-violet-1) 15%, transparent); }
+.intro-prompt.is-sent { border-color: transparent; box-shadow: 0 0 0 2px var(--intro-red); }
 .intro-prompt.is-gone { opacity: 0; transform: translate(-50%, -6px); }
 .intro-prompt-text { flex: 1; text-align: left; white-space: nowrap; }
 .intro-send {
-  flex: none; width: 28px; height: 28px; border-radius:50%;
+  flex: none; width: 28px; height: 28px; border-radius: var(--radius-icon-button);
   display: grid; place-items: center;
-  background: var(--color-glass-hover); transition: background 0.3s;
+  background: var(--color-glass-hover); transition: background 0.3s, color 0.3s;
 }
-.intro-send svg { font-size:var(--text-xl); color: var(--color-paper); }
-.intro-prompt.is-sent .intro-send { background: var(--intro-violet-1); }
+.intro-send svg { font-size: var(--text-xl); color: var(--intro-fg); }
+.intro-prompt.is-sent .intro-send { background: var(--intro-fg); }
+.intro-prompt.is-sent .intro-send svg { color: var(--intro-bg); }
 
 .intro-answer {
   position: absolute; left: 0; right: 0; top: 10px;
@@ -74,61 +92,71 @@
 .intro-line {
   display: flex; align-items: center; justify-content: center;
   min-height: 1.5em; white-space: nowrap;
-  font-size: clamp(0.95rem, 3.6vw, 1.2rem); font-weight: 500;
+  font-size: var(--text-intro-answer-size); font-weight: 500; color: var(--intro-fg);
 }
 
-.intro-spark {
-  flex: none; margin-right:var(--spacing-2);
-  font-size:var(--text-2xl) !important; color: var(--intro-violet-2);
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--intro-violet-2) 80%, transparent));
-}
+.intro-spark { flex: none; margin-right: var(--spacing-2); font-size: var(--text-2xl) !important; color: var(--intro-fg); }
 .intro-spark.is-thinking { animation: intro-spark 1.2s ease-in-out infinite; }
 
 .intro-thinking {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--color-paper) 33%, var(--color-ink)) 0%, color-mix(in srgb, var(--color-paper) 86%, var(--color-ink)) 50%, color-mix(in srgb, var(--color-paper) 33%, var(--color-ink)) 100%); background-size: 200% 100%;
+  background: linear-gradient(90deg, var(--color-on-ink-shimmer) 0%, var(--color-on-ink-shimmer-highlight) 50%, var(--color-on-ink-shimmer) 100%); background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   animation: intro-shimmer 1.4s linear infinite;
 }
 
-/* Mots en streaming, en dégradé violet */
+/* Mots en streaming, en blanc */
 .intro-tok {
-  display: inline-block; white-space: pre;
-  color: var(--intro-violet-1);
-  background: linear-gradient(90deg, var(--intro-violet-1), var(--intro-violet-2), var(--intro-violet-1));
-  background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  display: inline-block; white-space: pre; color: var(--intro-fg);
   opacity: 0; transform: translateY(4px); filter: blur(6px);
-  animation: intro-tok 0.35s ease forwards, intro-shimmer 2.5s linear infinite;
+  animation: intro-tok 0.35s ease forwards;
 }
 
+/* Curseur : le carré rouge du logo */
 .intro-caret {
-  display: inline-block; width: 9px; height: 1.05em; margin-left:var(--spacing-0-5); vertical-align: -0.15em;
-  border-radius:2px; background: var(--intro-violet-2);
-  box-shadow: 0 0 12px var(--intro-violet-1);
+  display: inline-block; width: 0.5em; height: 0.5em; margin-left: var(--spacing-1); vertical-align: baseline;
+  background: var(--intro-red);
   animation: intro-blink 0.9s steps(1) infinite;
 }
 .intro-caret.is-solid { animation: none; }
 
-/* Tags générés */
-.intro-tags { display: flex; gap:var(--spacing-2); justify-content: center; min-height: 28px; }
+/* Tags générés : les pastilles neutres du site */
+.intro-tags { display: flex; gap: var(--spacing-2); justify-content: center; min-height: 28px; }
 .intro-tag {
-  font-size:var(--text-md); font-weight: 500; color: color-mix(in srgb, var(--color-ai-light) 30%, var(--color-paper));
-  padding:var(--spacing-1) var(--spacing-3); border-radius:var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--intro-violet-2) 45%, transparent);
-  background: color-mix(in srgb, var(--intro-violet-1) 12%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--intro-violet-1) 25%, transparent);
-  opacity: 0; transform: translateY(6px) scale(0.9); filter: blur(4px);
+  font-size: var(--text-md); font-weight: 500; color: var(--intro-fg);
+  padding: var(--spacing-1-25) var(--spacing-3); border-radius: var(--radius-full);
+  border: 1px solid var(--intro-line); background: var(--color-on-ink-fill-strong);
+  opacity: 0; transform: translateY(6px) scale(0.94); filter: blur(4px);
   animation: intro-tag 0.45s cubic-bezier(.2,.7,.2,1) forwards;
 }
 
+/* ── Bouton « Passer l'intro » : visible dès le début, en bas ──────────────── */
+.intro-skip {
+  position: absolute; left: 50%; bottom: max(var(--spacing-8), env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 2;
+  display: inline-flex; align-items: center; gap: var(--spacing-2-5);
+  padding: var(--spacing-2-5) var(--spacing-3-5) var(--spacing-2-5) var(--spacing-4-5); border-radius: var(--radius-element);
+  border: 1px solid var(--intro-line); background: var(--color-on-ink-fill);
+  font: 600 var(--text-base)/1 var(--font-family-body); color: var(--intro-fg);
+  cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  opacity: 0; animation: intro-fade 0.4s ease 0.4s forwards;
+}
+.intro-skip:hover { background: var(--color-on-ink-hover); border-color: var(--color-on-ink-border-hover); }
+.intro-skip:focus-visible { outline: 2px solid var(--intro-red); outline-offset: 3px; }
+.intro-skip kbd {
+  font: 500 var(--text-xs)/1 var(--font-family-body); color: var(--intro-muted);
+  padding: var(--spacing-1) var(--spacing-1-5); border-radius: var(--radius-inner); border: 1px solid var(--intro-line);
+}
+@media (hover: none) { .intro-skip kbd { display: none; } }
+
 /* ── Keyframes ─────────────────────────────────────────────────────────────── */
 @keyframes intro-in      { to { opacity: 1; transform: scale(1); filter: blur(0); } }
-@keyframes intro-breathe { 50% { transform: scale(1.12); opacity: 0.7; } }
+@keyframes intro-breathe { 50% { transform: scale(1.1); opacity: 0.7; } }
 @keyframes intro-shimmer { to { background-position: -200% 0; } }
 @keyframes intro-spark   { 50% { transform: rotate(20deg) scale(0.8); opacity: 0.6; } }
-@keyframes intro-tok     { to { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 0 12px color-mix(in srgb, var(--color-ai) 55%, transparent)); } }
+@keyframes intro-tok     { to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes intro-blink   { 50% { opacity: 0; } }
 @keyframes intro-tag     { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes intro-fade    { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .intro, .intro * { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }

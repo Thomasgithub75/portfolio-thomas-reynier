@@ -8,17 +8,11 @@ export const HERO_SEGMENTS = [
 // Deux corrections : une faute de frappe dans « Design », puis « Product » effacé au profit de « IA »
 export const HERO_TYPOS = [{ at: 9, text: 'n' }, { at: 21, text: 'Product' }];
 
-// Trois preuves concrètes, une par expertise (audit du 2026-11-28 : les anciens points répétaient « jusqu'à la livraison »)
-export const HERO_POINTS = [
-  { label: 'Design Systems', desc: 'refonte multi-marques chez Etam, Undiz et Maison 123' },
-  { label: 'Parcours & interfaces', desc: 'entretiens utilisateurs, parcours SaaS et e-commerce' },
-  { label: 'Intelligence artificielle', desc: '20+ skills Claude, du benchmark à la recette design' },
-];
-
-export const HERO_STATS = [
-  { num: '4', label: "ans d'expérience" }, // source : travail/chiffres-cles.md
-  { num: '+10', label: 'produits SaaS, e‑commerce & retail' },
-  { num: '3', label: "entreprises accompagnées vers l'IA" },
+// Entreprises affichées dans le hero (remplacent les 3 puces et les 3 chiffres, audit du 2026-12-24)
+export const HERO_COMPANIES = [
+  { name: 'Etam', logo: '/images/logo-etam-square.svg' },
+  { name: 'Weborama', logo: '/images/logo-weborama.svg' },
+  { name: 'Pepyte', logo: '/images/logo-pepyte.svg' },
 ];
 
 // Ordre : du plus récent au plus ancien.
@@ -60,12 +54,6 @@ export const MATCHING_PREVIEW = [
   { logo: '/images/logo-pepyte.svg', label: 'Recherche utilisateur', w: 170 },
   { logo: '/images/logo-weborama.svg', label: 'Design System', w: 140 },
   { logo: '/images/logo-nectar.svg', label: "Utilisation de l'IA", w: 110 },
-];
-
-export const MATCHING_STEPS = [
-  "Collez votre offre d'emploi",
-  "L'IA identifie nos points de matching",
-  'Exportez le résultat en PDF.',
 ];
 
 const PEPYTE = { logo: '/images/logo-pepyte.svg', name: 'Pepyte', url: '/case/pepyte' };

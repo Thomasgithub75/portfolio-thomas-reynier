@@ -30,19 +30,26 @@ const CLASS_NAMES = {
   'stats-row': 'Étude / chiffres',
   'case-section': 'Étude / section',
   'toc': 'Sommaire',
+  'home-hero': 'Hero',
+  'd-contact': 'Contact',
+  'ax-about-cta': 'Contact',
+  'ax-case-facts': 'CaseHeader / fiche',
+  'lm-page': 'Lettre',
 };
 
 const TAG_NAMES = {
   H1: 'Titre / H1', H2: 'Titre / H2', H3: 'Titre / H3', H4: 'Titre / H4',
-  P: 'Texte', SPAN: 'Texte', STRONG: 'Texte / gras', LI: 'Élément de liste',
+  P: 'Texte', SPAN: 'Texte', STRONG: 'Texte / gras', B: 'Texte / gras', EM: 'Texte / italique', I: 'Texte / italique',
+  DT: 'Libellé', DD: 'Texte', DL: 'Liste de faits', SMALL: 'Texte / petit', LI: 'Élément de liste', CODE: 'Code', DIV: 'Bloc',
+  TABLE: 'Tableau', TH: 'Tableau / en-tête', TD: 'Tableau / cellule', MAIN: 'Page',
   IMG: 'Image', svg: 'Icône', A: 'Lien', BUTTON: 'Bouton', INPUT: 'Champ',
   TEXTAREA: 'Zone de texte', SECTION: 'Section', LABEL: 'Libellé',
 };
 
 // Quand plusieurs tokens ont la même valeur, on choisit selon le rôle de la couleur
 const ROLE_HINTS = {
-  text: ['--color-text-', '--color-on-', '--color-icon-', '--color-brand', '--color-ai'],
-  fill: ['--color-background-', '--color-accent', '--color-glass', '--color-brand', '--color-paper', '--color-ink', '--color-status-', '--color-ai', '--color-text-'],
+  text: ['--color-text-', '--color-on-', '--color-icon-', '--color-brand'],
+  fill: ['--color-background-', '--color-accent', '--color-glass', '--color-brand', '--color-paper', '--color-ink', '--color-status-', '--color-text-'],
   border: ['--color-border', '--color-glass-border', '--color-text-', '--color-brand'],
 };
 // Alias d'Astryx sans intérêt ici (pastilles colorées ramenées au gris, coloration syntaxique…)
@@ -50,6 +57,7 @@ const DEMOTED = /-(blue|purple|teal|orange|cyan|pink|yellow|green|red|gray)$|syn
 const TOKEN_PREFIX = /^--(color|radius|spacing|text|shadow|font-family|font-size)-/;
 
 const MAX_DEPTH = 3;
+const INHERIT_DEPTH = 12; // remontée pour les propriétés héritées (couleur et police du texte)
 const UI = '[data-inspector-ui]';
 const PANEL_WIDTH = 320;
 const SAFE_TOP = 84;     // sous la barre du haut
@@ -234,6 +242,9 @@ function nameFor(el) {
     if (cls) return { node, name: CLASS_NAMES[cls], source: 'Maison' };
     node = node.parentElement;
   }
+  // Lignes d'un bloc de code : plus profondes que MAX_DEPTH dans le composant
+  const code = el.closest('.astryx-code-block');
+  if (code) return { node: el, name: 'CodeBlock / code', source: 'Astryx' };
   return { node: el, name: TAG_NAMES[el.tagName] || el.tagName.toLowerCase(), source: 'HTML' };
 }
 
@@ -263,6 +274,15 @@ function describe(leaf) {
   // Valeur du token là où il est déclaré (certains, comme la coloration syntaxique, sont posés sur le composant)
   const at = (target, t) => getComputedStyle(target).getPropertyValue(t).trim() || `var(${t})`;
   const written = (target, kind, prop, value) => authoredTokens(target, kind).find(t => tk.resolve(prop, at(target, t)) === value);
+  // Couleur et police s'héritent : sans règle sur l'élément, on remonte au parent qui les déclare
+  // (ex. le texte d'un CodeBlock hérite de --color-syntax-variable posé sur <code>)
+  const inherited = (kind, prop, value) => {
+    for (let n = el, d = 0; n && n !== document.documentElement && d <= INHERIT_DEPTH; n = n.parentElement, d++) {
+      const t = written(n, kind, prop, value);
+      if (t) return t;
+    }
+    return null;
+  };
   const color = (value, role, target = node) => ({
     value,
     token: written(target, role, 'color', value) || pickColor(tk.colors.get(value), role),
@@ -273,10 +293,13 @@ function describe(leaf) {
   if (hasText) {
     const family = firstFamily(text.fontFamily);
     const lh = text.lineHeight === 'normal' ? 'auto' : px(text.lineHeight);
-    const familyToken = authoredTokens(el, 'family').find(t => firstFamily(tk.resolve('fontFamily', at(el, t)) || '') === family);
+    let familyToken = null;
+    for (let n = el, d = 0; n && n !== document.documentElement && d <= INHERIT_DEPTH && !familyToken; n = n.parentElement, d++) {
+      familyToken = authoredTokens(n, 'family').find(t => firstFamily(tk.resolve('fontFamily', at(n, t)) || '') === family);
+    }
     rows.push({ label: 'Police', text: `${family} · ${text.fontWeight}`, token: familyToken || tk.families.get(family)?.[0] });
-    rows.push({ label: 'Taille', text: `${px(text.fontSize)} / ${lh}`, token: written(el, 'size', 'fontSize', text.fontSize) || pickSize(tk.sizes.get(text.fontSize), inAstryx) });
-    rows.push({ label: 'Texte', swatch: color(text.color, 'text', el) });
+    rows.push({ label: 'Taille', text: `${px(text.fontSize)} / ${lh}`, token: inherited('size', 'fontSize', text.fontSize) || pickSize(tk.sizes.get(text.fontSize), inAstryx) });
+    rows.push({ label: 'Texte', swatch: { value: text.color, token: inherited('text', 'color', text.color) || pickColor(tk.colors.get(text.color), 'text') } });
   }
 
   if (box.backgroundImage.includes('gradient') && isTransparent(box.backgroundColor)) {
@@ -361,11 +384,17 @@ export default function Inspector() {
     };
     const schedule = fn => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fn); };
 
+    let pointer = null;
     const onMove = e => {
+      pointer = { x: e.clientX, y: e.clientY };
       if (pinnedRef.current) return;
       schedule(() => inspect(document.elementFromPoint(e.clientX, e.clientY)));
     };
-    const onScroll = () => schedule(() => lastLeaf.current?.isConnected && setInfo(describe(lastLeaf.current)));
+    // Après un défilement : l'élément passé sous le curseur, ou la fiche épinglée remise à jour
+    const onScroll = () => schedule(() => {
+      if (!pinnedRef.current && pointer) inspect(document.elementFromPoint(pointer.x, pointer.y));
+      else if (lastLeaf.current?.isConnected) setInfo(describe(lastLeaf.current));
+    });
     const onClick = e => {
       if (e.target.closest(UI) || e.target.closest('[data-inspector-toggle]')) return;
       e.preventDefault();
@@ -374,14 +403,24 @@ export default function Inspector() {
       setPinned(pinnedRef.current);
       if (!pinnedRef.current) inspect(document.elementFromPoint(e.clientX, e.clientY));
     };
-    const onKey = e => { if (e.key === 'Escape') setInspecting(false); };
+    // Échap ferme d'abord la fenêtre ouverte (recherche, image agrandie), puis l'inspection.
+    // Écoute en phase de capture : la fenêtre est encore là quand on vérifie.
+    const onKey = e => {
+      if (e.key !== 'Escape' || document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      setInspecting(false);
+    };
+    // Mêmes conditions que le bouton (Navbar.css) : fenêtre étroite ou écran tactile → on sort du mode
+    const desktopOnly = window.matchMedia('(hover:none), (max-width:900px)');
+    const onMedia = () => { if (desktopOnly.matches) setInspecting(false); };
+    onMedia();
     // Le mode clair/sombre change les valeurs : on relit les tokens
     const onTheme = new MutationObserver(() => { clearTokens(); onScroll(); });
     onTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-site-theme'] });
 
     document.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('click', onClick, true);
-    document.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    desktopOnly.addEventListener('change', onMedia);
     window.addEventListener('scroll', onScroll, { passive: true });
     // Les tailles fluides (--text-display-*) dépendent de la largeur : on relit les tokens
     const onResize = () => { clearTokens(); onScroll(); };
@@ -394,7 +433,8 @@ export default function Inspector() {
       document.documentElement.classList.remove('is-inspecting');
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('click', onClick, true);
-      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
+      desktopOnly.removeEventListener('change', onMedia);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       pinnedRef.current = false;
@@ -407,9 +447,9 @@ export default function Inspector() {
   if (!active) return null;
 
   return createPortal(
-    <div data-inspector-ui className="inspector" aria-live="polite">
+    <div data-inspector-ui className="inspector">
       {info && <Overlay info={info} pinned={pinned} />}
-      <div className="inspector-hint">
+      <div className="inspector-hint" aria-live="polite">
         <span className="inspector-hint-dot" />
         {pinned
           ? 'Élément épinglé · clic pour relâcher'

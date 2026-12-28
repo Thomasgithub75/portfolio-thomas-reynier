@@ -5,5 +5,5 @@
   box-shadow:var(--shadow-glass);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
 .d-toast:empty{display:none}
 .d-toast.is-on{opacity:1;transform:translate(-50%,0)}
-.d-toast::before{content:'';display:inline-block;width:8px;height:8px;margin-right:var(--spacing-2-5);border-radius:2px;background:var(--color-brand);vertical-align:1px}
+.d-toast::before{content:'';display:inline-block;width:8px;height:8px;margin-right:var(--spacing-2-5);border-radius:var(--radius-mark);background:var(--color-brand);vertical-align:1px}
 @media (prefers-reduced-motion:reduce){.d-toast{transition:none}}

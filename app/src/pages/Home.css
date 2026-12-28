@@ -79,11 +79,6 @@
 @media (max-width:640px){.c-ai{margin:var(--spacing-1) 0 var(--spacing-6)}.c-ai-trigger kbd{display:none}}
 
 /* ── Simplification (2026-11-29) ── */
-.d-match{display:flex;flex-direction:column;gap:var(--spacing-6);max-width:760px}
-.d-match-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-3)}
-.d-match-steps li{display:flex;align-items:center;gap:var(--spacing-2-5);padding:var(--spacing-3-5) var(--spacing-4);border-radius:var(--radius-element);background:var(--color-background-card);box-shadow:0 0 0 1px var(--color-border);font-size:var(--text-base);line-height:1.4}
-.d-match-steps span{flex:none;width:26px;height:26px;border-radius:var(--radius-inner);display:inline-flex;align-items:center;justify-content:center;background:var(--color-text-primary);color:var(--color-background-body);font-weight:700;font-size:var(--text-md)}
-@media (max-width:700px){.d-match-steps{grid-template-columns:1fr}}
 /* ── Expertises (audit du 2026-12-24) ── */
 .d-skill-title{font-size:var(--text-3xl)!important;line-height:1.25!important}
 /* Preuve : logo, entreprise, phrase. Cliquable → survol net et flèche rouge ; statique → aucun retour au survol */
@@ -130,14 +125,14 @@
 .d-langs>span{display:inline-flex;align-items:center;gap:var(--spacing-2)}
 .d-langs small{font-size:inherit;color:var(--color-text-secondary)}
 /* Drapeaux : même boîte 3:2 pour les deux, liseré pour la bande blanche sur fond clair */
-.d-flag{width:21px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
+.d-flag{width:21px;height:14px;object-fit:cover;border-radius:var(--radius-mark);box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
 /* Appel au contact en fin de section */
 .d-exp-cta{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3) var(--spacing-6);flex-wrap:wrap}
 .d-exp-cta p{margin:0;font-size:var(--text-xl);font-weight:500;color:var(--color-text-primary)}
 
 /* Indication du dépôt d'offre (2026-11-29) : une ligne discrète, le carré rouge de l'identité */
 .d-drop-hint{margin:0;display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--text-md);color:var(--color-text-secondary)}
-.d-sq-sm{width:6px;height:6px;border-radius:1.5px;background:var(--color-brand);flex:none}
+.d-sq-sm{width:6px;height:6px;border-radius:var(--radius-mark);background:var(--color-brand);flex:none}
 @media (hover:none){.d-drop-hint{display:none}} /* pas de glisser-déposer sur téléphone */
 
 /* ── Projets : mission Etam en cours, en bandeau sous les études (audit du 2026-12-24) ── */
@@ -177,7 +172,7 @@
 .d-contact-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--spacing-12) var(--spacing-16);align-items:start;padding-block:var(--spacing-20)}
 .d-contact-head{display:flex;flex-direction:column;gap:var(--spacing-4)}
 .d-contact-label{margin:0;font-size:var(--text-md);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
-.d-contact-title{margin:0;font-family:var(--font-family-heading);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.03em;color:var(--c-fg)}
+.d-contact-title{margin:0;font-family:var(--font-family-heading);font-weight:800;font-size:var(--text-contact-title-size);line-height:1.02;letter-spacing:-.03em;color:var(--c-fg)}
 .d-contact-status{margin:0;display:inline-flex;align-items:center;gap:var(--spacing-2-5);font-size:var(--text-lg);color:var(--c-fg)}
 .d-contact-dot{width:8px;height:8px;background:var(--color-brand);flex:none}
 .d-contact-me{display:flex;align-items:center;gap:var(--spacing-3);margin-top:var(--spacing-2)}
@@ -190,13 +185,13 @@
 .d-contact-email{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:var(--spacing-2-5);width:100%;padding:var(--spacing-6) var(--spacing-7);border:1px solid var(--c-line);border-radius:var(--radius-container);transition:border-color .15s,background-color .15s}
 .d-contact-email:hover{border-color:var(--c-fg);background:var(--color-on-inverted-hover)}
 .d-contact-email:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
-.d-contact-address{font-family:var(--font-family-heading);font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--c-fg);overflow-wrap:anywhere}
+.d-contact-address{font-family:var(--font-family-heading);font-weight:700;font-size:var(--text-contact-address-size);line-height:1.15;letter-spacing:-.02em;color:var(--c-fg);overflow-wrap:anywhere}
 .d-contact-hint{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--text-base);color:var(--c-muted)}
 .d-contact-hint svg{font-size:var(--text-xl)}
 .d-contact-mail{display:inline-flex;align-items:center;gap:var(--spacing-2);width:fit-content;font-size:var(--text-base);font-weight:500;color:var(--c-fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--c-line)}
 .d-contact-mail svg{font-size:var(--text-xl)}
 .d-contact-mail:hover{text-decoration-color:var(--c-fg)}
-.d-contact-mail:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px;border-radius:var(--radius-inner)}
+.d-contact-mail:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:2px;border-radius:var(--radius-logo)}
 .d-contact-intents{list-style:none;margin:var(--spacing-2-5) 0 0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--c-line)}
 .d-contact-intents li{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3) var(--spacing-6);flex-wrap:wrap;padding:var(--spacing-4) 0;border-bottom:1px solid var(--c-line)}
 .d-contact-intents li>span{display:flex;flex-direction:column;gap:var(--spacing-0-5);min-width:0}
@@ -204,7 +199,59 @@
 .d-contact-intents small{font-size:var(--text-base);color:var(--c-muted)}
 .d-contact-btn{display:inline-flex;align-items:center;gap:var(--spacing-2);padding:var(--spacing-2-5) var(--spacing-4);border-radius:var(--radius-element);border:1px solid var(--c-fg);font-size:var(--text-base);font-weight:600;color:var(--c-fg);text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s}
 .d-contact-btn svg{font-size:var(--text-xl)}
-.d-contact-btn:hover{background:var(--c-fg);color:var(--color-background-inverted)}
-.d-contact-btn:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
+.d-contact-btn:hover{background:var(--c-fg);color:var(--color-text-primary)}
+.d-contact-btn:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:2px}
 @media (max-width:900px){.d-contact-inner{grid-template-columns:1fr;padding-block:var(--spacing-16);gap:var(--spacing-8)}}
 @media (max-width:560px){.d-contact-email{padding:var(--spacing-5)}.d-contact-intents li{flex-direction:column;align-items:stretch}.d-contact-btn{justify-content:center}}
+
+/* ── Hero (audit du 2026-12-24) : plus compact, le titre sur toute la largeur, le travail à droite ── */
+section.home-hero.d-ambiance{padding:var(--spacing-28) 0 var(--spacing-14)}
+.home-hero .ax-hero-title{margin-bottom:var(--spacing-8)}
+.home-hero .ax-hero-title h1{font-size:var(--text-hero-title-size)!important;line-height:1.02!important;text-wrap:balance;max-width:1040px}
+.home-hero .home-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-14);align-items:start}
+.d-hero-now{margin:0 0 var(--spacing-5);font-size:var(--text-lead-size);line-height:1.6;color:var(--color-text-secondary);max-width:520px}
+.d-hero-now b{font-weight:600;color:var(--color-text-primary)}
+.d-hero-logos{list-style:none;margin:0 0 var(--spacing-7);padding:0;display:flex;flex-wrap:wrap;gap:var(--spacing-2-5) var(--spacing-5-5)}
+.d-hero-logos li{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--text-base);font-weight:600;color:var(--color-text-primary)}
+.d-hero-logos img{width:24px;height:24px;border-radius:var(--radius-inner);object-fit:contain}
+:root[data-site-theme="dark"] .d-hero-logos img[src*="etam"]{box-shadow:0 0 0 1px var(--color-border)}
+/* Les deux études, en cartes décalées et cliquables */
+.home-hero .home-hero-image.d-hero-work{position:relative;max-width:none;width:100%;justify-self:end;height:300px;margin-top:calc(-1 * var(--spacing-2))}
+.d-hero-shot{position:absolute;width:66%;border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--color-border);background:var(--color-background-body);box-shadow:var(--shadow-card);text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.d-hero-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.d-hero-shot-1{top:0;right:0;z-index:1;transform:rotate(1.5deg)}
+.d-hero-shot-2{bottom:0;left:0;transform:rotate(-2deg)}
+.d-hero-shot:hover,.d-hero-shot:focus-visible{z-index:2;transform:rotate(0) translateY(-6px);box-shadow:var(--shadow-card-hover)}
+.d-hero-shot:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:3px}
+.d-hero-shot-cap{display:flex;align-items:center;gap:var(--spacing-2);padding:var(--spacing-2-5) var(--spacing-3);font-size:var(--text-md);color:var(--color-text-secondary);background:var(--color-background-body);border-top:1px solid var(--color-border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-hero-shot-cap img{width:18px!important;height:18px;aspect-ratio:auto!important;object-fit:contain;flex:none}
+.d-hero-shot-cap b{font-weight:600;color:var(--color-text-primary);margin-right:auto}
+.d-hero-shot-cap svg{font-size:var(--text-xl);color:var(--color-text-primary);transition:transform .15s}
+.d-hero-shot:hover .d-hero-shot-cap svg{transform:translateX(3px);color:var(--color-brand)}
+@media (prefers-reduced-motion:reduce){.d-hero-shot{transition:none}}
+@media (max-width:900px){.home-hero .home-hero-grid{grid-template-columns:1fr}.home-hero .home-hero-image.d-hero-work{display:none}}
+/* Téléphone : le hero ne prend plus tout l'écran, les projets suivent juste après */
+@media (max-width:640px){
+  section.home-hero.d-ambiance{min-height:0;display:block;padding:var(--spacing-24) 0 var(--spacing-8)}
+  .home-hero .ax-hero-title{margin-bottom:var(--spacing-5)}
+  .home-hero .ax-hero-title h1{font-size:var(--text-hero-title-mobile-size)!important}
+  .home-hero .hero-ctas{order:0;margin:0}
+}
+
+/* ── Matching IA (revue du 2026-12-28) : texte et boutons à gauche, extrait de vrai résultat à droite ── */
+.d-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-14);align-items:center}
+.d-match .d-drop-hint{margin-top:calc(-1 * var(--spacing-2))}
+.d-match-try{display:inline-flex;align-items:center;gap:var(--spacing-1);padding:var(--spacing-2-5) var(--spacing-2);font-size:var(--text-lg);font-weight:500;color:var(--color-text-primary);text-decoration:none}
+.d-match-try svg{font-size:var(--text-2xl);transition:transform .15s,color .15s}
+.d-match-try:hover svg,.d-match-try:focus-visible svg{transform:translateX(3px);color:var(--color-brand)}
+.d-match-try:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:2px;border-radius:var(--radius-inner)}
+.d-match-preview{margin:0;padding:var(--spacing-5);border-radius:var(--radius-container);background:var(--color-background-body);box-shadow:0 0 0 1px var(--color-border),var(--shadow-preview)}
+.d-match-preview figcaption{font-size:var(--text-sm);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:var(--spacing-3)}
+.d-match-preview ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.d-match-preview li{display:flex;flex-direction:column;gap:var(--spacing-1-5);padding:var(--spacing-3) 0;border-top:1px solid var(--color-border)}
+.d-match-req{margin:0;font-size:var(--text-lg);font-weight:600;line-height:1.4;color:var(--color-text-primary)}
+.d-match-proof{margin:0;display:flex;align-items:flex-start;gap:var(--spacing-2);font-size:var(--text-md);line-height:1.5;color:var(--color-text-secondary)}
+.d-match-proof img{width:16px;height:16px;border-radius:var(--radius-logo);flex:none;margin-top:var(--spacing-0-5);box-shadow:0 0 0 1px var(--color-border)}
+.d-match-proof b{font-weight:600;color:var(--color-text-primary)}
+.d-match-gap{margin:0;padding-top:var(--spacing-3);border-top:1px dashed var(--color-border);font-size:var(--text-md);color:var(--color-text-secondary)}
+@media (max-width:900px){.d-match{grid-template-columns:1fr;gap:var(--spacing-8)}}
