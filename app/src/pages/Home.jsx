@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Card } from '@astryxdesign/core/Card';
@@ -10,8 +11,6 @@ import { Link } from '@astryxdesign/core/Link';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
-import RouteOutlined from '@mui/icons-material/RouteOutlined';
-import LayersOutlined from '@mui/icons-material/LayersOutlined';
 import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined';
 import GridViewOutlined from '@mui/icons-material/GridViewOutlined';
 import MailOutlined from '@mui/icons-material/MailOutlined';
@@ -20,8 +19,6 @@ import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import AstryxPage from '../layouts/AstryxPage';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
-import { Glyph } from '../components/Logo/Logo';
-import CountUp from '../components/CountUp/CountUp';
 import { SiteContext } from '../components/Spotlight/SiteContext';
 import { SUGGESTIONS } from '../components/Spotlight/suggestions';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
@@ -29,7 +26,7 @@ import CheckRounded from '@mui/icons-material/CheckRounded';
 import { copyText } from '../components/Toast/toast';
 import { trackEvent } from '../utils/analytics';
 import {
-  HERO_POINTS, HERO_STATS, PROJECTS, UPCOMING_PROJECT, MATCHING_STEPS,
+  HERO_COMPANIES, PROJECTS, UPCOMING_PROJECT, MATCHING_STEPS,
   SKILL_PROJECTS, CORE_SKILLS, AI_METHOD, AI_METHOD_PROOF, TOOLS, TOOL_GROUPS, TESTIMONIALS, CONTACT,
 } from '../data/home';
 import './Home.css';
@@ -40,7 +37,6 @@ import './Home.css';
 // L'ancienne version MUI est gardée dans pages/HomeClassic.jsx.
 
 // Même ordre que HERO_POINTS (data/home.js) : Design Systems, Parcours & interfaces, IA
-const POINT_ICONS = [LayersOutlined, RouteOutlined, AutoAwesomeOutlined];
 
 function scrollTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -79,18 +75,15 @@ function Hero({ aiHero }) {
     <section id="hero" className="home-hero ax-hero-bg d-ambiance">
       {/* ax-container (et non container) : le haut de page s'aligne sur les sections du dessous */}
       <div className="ax-container">
+        {/* Le nom, puis le titre sur toute la largeur (2 lignes) ; dessous : « En ce moment », entreprises, boutons et les études */}
+        <p className="d-kicker"><span className="d-kicker-sq" />Thomas Reynier · Product Designer · Paris · Freelance &amp; CDI</p>
+        <div className="ax-hero-title">
+          <Heading level={1} type="display-1">
+            Des design systems multimarques, et les outils IA qui les font vivre<span className="d-sq" />
+          </Heading>
+        </div>
         <div className="home-hero-grid">
           <div className="hero-copy">
-            {/* Identité « Glyphe » : un carré rouge en puce, le titre en Bricolage Grotesque, le glyphe à droite */}
-            <p className="d-kicker"><span className="d-kicker-sq" />Product Designer · Paris · Freelance &amp; CDI</p>
-            <div className="ax-hero-title">
-              <Heading level={1} type="display-1">
-                Design systems, parcours et outils IA<span className="d-sq" />
-              </Heading>
-            </div>
-            <p className="ax-hero-intro">
-              Je conçois des produits clairs, les design systems qui les gardent cohérents, et des outils IA qui aident les équipes.
-            </p>
             {/* Version C : l'action principale, juste sous le titre */}
             {aiHero && (
               <div className="c-ai">
@@ -105,33 +98,13 @@ function Hero({ aiHero }) {
                 <p className="d-drop-hint"><span className="d-sq-sm" />Vous avez l'offre en PDF ? Glissez-la n'importe où sur la page.</p>
               </div>
             )}
-            <div className="hero-points">
-              {HERO_POINTS.map((point, i) => {
-                const PointIcon = POINT_ICONS[i];
-                return (
-                  <div key={point.label} className="hero-point">
-                    <div className="hero-point-icon"><PointIcon sx={{ fontSize: 18 }} /></div>
-                    <p className="hero-point-text">
-                      <Text weight="medium">{point.label}</Text> <Text color="secondary">— {point.desc}</Text>
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="hero-stats">
-              {HERO_STATS.map(stat => {
-                const hasPlus = stat.num.startsWith('+');
-                return (
-                  <div key={stat.label} className="hero-stat">
-                    <span className="hero-stat-num">
-                      {hasPlus && <Text type="inherit" color="primary">+</Text>}
-                      <Text type="inherit" color="accent"><CountUp value={hasPlus ? stat.num.slice(1) : stat.num} /></Text>
-                    </span>
-                    <Text type="supporting" display="block">{stat.label}</Text>
-                  </div>
-                );
-              })}
-            </div>
+            {/* « En ce moment » et les entreprises, à la place des 3 puces et des 3 chiffres (audit du 2026-12-24) */}
+            <p className="d-hero-now"><b>En ce moment :</b> Design System Manager du groupe Etam (Etam, Undiz, Maison 123). Avant : 4 ans de product design, du SaaS B2B au retail.</p>
+            <ul className="d-hero-logos" aria-label="Entreprises">
+              {HERO_COMPANIES.map(c => (
+                <li key={c.name}><img src={c.logo} alt="" />{c.name}</li>
+              ))}
+            </ul>
             <div className={`hero-ctas${aiHero ? ' is-c' : ''}`}>
               <Button label="Voir mes projets" variant="primary" size="lg" icon={<GridViewOutlined sx={{ fontSize: 16 }} />} onClick={() => scrollTo('projets')} />
               {/* Le matching dès le hero : c'est l'atout du site (audit du 2026-11-28) ; LinkedIn reste dans Contact */}
@@ -144,8 +117,14 @@ function Hero({ aiHero }) {
               />
             </div>
           </div>
-          <div className="home-hero-image d-hero-glyph" aria-hidden="true">
-            <Glyph draw />
+          {/* Le travail à la place du glyphe décoratif : les deux études, cliquables */}
+          <div className="home-hero-image d-hero-work">
+            {PROJECTS.map((p, i) => (
+              <RouterLink key={p.name} to={p.href} className={`d-hero-shot d-hero-shot-${i + 1}`} onClick={() => trackEvent.caseStudyOpen?.(p.name)}>
+                <img src={p.thumb} alt="" />
+                <span className="d-hero-shot-cap"><img src={p.logo} alt="" /><b>{p.name}</b>Lire l’étude<ArrowForwardRounded aria-hidden="true" /></span>
+              </RouterLink>
+            ))}
           </div>
         </div>
       </div>
