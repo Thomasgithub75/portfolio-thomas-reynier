@@ -221,6 +221,10 @@ export const portfolioTheme = defineTheme({
     badge: {
       base: { borderRadius: '6px' },
     },
+    // Segment du SegmentedControl (classement du jeu 2048) : Astryx calcule 11 − 4 = 7 px, hors échelle ; on prend --radius-inner
+    'segmented-control-item': {
+      base: { borderRadius: 'var(--radius-inner)' },
+    },
     heading: {
       'type:display-1': { fontSize: 'var(--text-display-1-size)', fontWeight: '800', lineHeight: '0.98', letterSpacing: '-0.035em' },
       'type:display-2': { fontSize: 'var(--text-display-2-size)', fontWeight: '800', lineHeight: '1.02', letterSpacing: '-0.03em' },

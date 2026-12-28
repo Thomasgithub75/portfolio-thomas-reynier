@@ -32,6 +32,8 @@ const CLASS_NAMES = {
   'toc': 'Sommaire',
   'home-hero': 'Hero',
   'd-contact': 'Contact',
+  'jeu2048-end': 'Contact',
+  'jeu2048-target': '2048 / record à battre',
   'ax-about-cta': 'Contact',
   'ax-case-facts': 'CaseHeader / fiche',
   'lm-page': 'Lettre',

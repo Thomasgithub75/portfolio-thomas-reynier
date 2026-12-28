@@ -66,7 +66,7 @@
 .g2048-row-head span:nth-child(n+3){text-align:right}
 .g2048-rank{font-weight:600;color:var(--color-text-secondary)}
 .g2048-row.is-podium .g2048-rank{color:var(--color-text-primary)}
-.g2048-row-head + .g2048-row .g2048-rank{color:var(--red)}
+.g2048-row-head + .g2048-row .g2048-rank{color:var(--color-brand)}
 .g2048-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .g2048-name .is-anonymous,.g2048-company{font-weight:400;color:var(--color-text-secondary)}
 .g2048-name em{font-style:normal;font-weight:400;color:var(--color-text-secondary)}
