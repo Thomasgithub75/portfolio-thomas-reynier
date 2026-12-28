@@ -229,3 +229,37 @@
 .d-contact-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (max-width:900px){.d-contact-inner{grid-template-columns:1fr;padding-block:64px;gap:32px}}
 @media (max-width:560px){.d-contact-email{padding:20px}.d-contact-intents li{flex-direction:column;align-items:stretch}.d-contact-btn{justify-content:center}}
+
+/* ── Hero (audit du 2026-12-24) : plus compact, le titre sur toute la largeur, le travail à droite ── */
+section.home-hero.d-ambiance{padding:112px 0 56px}
+.home-hero .ax-hero-title{margin-bottom:32px}
+.home-hero .ax-hero-title h1{font-size:clamp(40px,4.6vw,60px)!important;line-height:1.02!important;text-wrap:balance;max-width:1040px}
+.home-hero .home-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.d-hero-now{margin:0 0 20px;font-size:17px;line-height:1.6;color:var(--color-text-secondary);max-width:520px}
+.d-hero-now b{font-weight:600;color:var(--color-text-primary)}
+.d-hero-logos{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.d-hero-logos li{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.d-hero-logos img{width:24px;height:24px;border-radius:6px;object-fit:contain}
+:root[data-site-theme="dark"] .d-hero-logos img[src*="etam"]{box-shadow:0 0 0 1px var(--color-border)}
+/* Les deux études, en cartes décalées et cliquables */
+.home-hero .home-hero-image.d-hero-work{position:relative;max-width:none;width:100%;justify-self:end;height:300px;margin-top:-8px}
+.d-hero-shot{position:absolute;width:66%;border-radius:14px;overflow:hidden;border:1px solid var(--color-border);background:var(--color-background-body);box-shadow:0 18px 40px rgba(0,0,0,.12);text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.d-hero-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.d-hero-shot-1{top:0;right:0;z-index:1;transform:rotate(1.5deg)}
+.d-hero-shot-2{bottom:0;left:0;transform:rotate(-2deg)}
+.d-hero-shot:hover,.d-hero-shot:focus-visible{z-index:2;transform:rotate(0) translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.18)}
+.d-hero-shot:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.d-hero-shot-cap{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;color:var(--color-text-secondary);background:var(--color-background-body);border-top:1px solid var(--color-border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-hero-shot-cap img{width:18px!important;height:18px;aspect-ratio:auto!important;object-fit:contain;flex:none}
+.d-hero-shot-cap b{font-weight:600;color:var(--color-text-primary);margin-right:auto}
+.d-hero-shot-cap svg{font-size:16px;color:var(--color-text-primary);transition:transform .15s}
+.d-hero-shot:hover .d-hero-shot-cap svg{transform:translateX(3px);color:var(--red)}
+@media (prefers-reduced-motion:reduce){.d-hero-shot{transition:none}}
+@media (max-width:900px){.home-hero .home-hero-grid{grid-template-columns:1fr}.home-hero .home-hero-image.d-hero-work{display:none}}
+/* Téléphone : le hero ne prend plus tout l'écran, les projets suivent juste après */
+@media (max-width:640px){
+  section.home-hero.d-ambiance{min-height:0;display:block;padding:96px 0 32px}
+  .home-hero .ax-hero-title{margin-bottom:20px}
+  .home-hero .ax-hero-title h1{font-size:34px!important}
+  .home-hero .hero-ctas{order:0;margin:0}
+}
