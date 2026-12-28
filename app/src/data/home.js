@@ -56,12 +56,6 @@ export const MATCHING_PREVIEW = [
   { logo: '/images/logo-nectar.svg', label: "Utilisation de l'IA", w: 110 },
 ];
 
-export const MATCHING_STEPS = [
-  "Collez votre offre d'emploi",
-  "L'IA identifie nos points de matching",
-  'Exportez le résultat en PDF.',
-];
-
 const PEPYTE = { logo: '/images/logo-pepyte.svg', name: 'Pepyte', url: '/case/pepyte' };
 const WEBORAMA = { logo: '/images/logo-weborama.svg', name: 'Weborama', url: '/case/weborama' };
 // Etam : pas d'étude publique, donc aucun lien. Uniquement les faits du CV public.
