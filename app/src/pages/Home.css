@@ -130,14 +130,14 @@
 .d-langs>span{display:inline-flex;align-items:center;gap:var(--spacing-2)}
 .d-langs small{font-size:inherit;color:var(--color-text-secondary)}
 /* Drapeaux : même boîte 3:2 pour les deux, liseré pour la bande blanche sur fond clair */
-.d-flag{width:21px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
+.d-flag{width:21px;height:14px;object-fit:cover;border-radius:var(--radius-mark);box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
 /* Appel au contact en fin de section */
 .d-exp-cta{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3) var(--spacing-6);flex-wrap:wrap}
 .d-exp-cta p{margin:0;font-size:var(--text-xl);font-weight:500;color:var(--color-text-primary)}
 
 /* Indication du dépôt d'offre (2026-11-29) : une ligne discrète, le carré rouge de l'identité */
 .d-drop-hint{margin:0;display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--text-md);color:var(--color-text-secondary)}
-.d-sq-sm{width:6px;height:6px;border-radius:1.5px;background:var(--color-brand);flex:none}
+.d-sq-sm{width:6px;height:6px;border-radius:var(--radius-mark);background:var(--color-brand);flex:none}
 @media (hover:none){.d-drop-hint{display:none}} /* pas de glisser-déposer sur téléphone */
 
 /* ── Projets : mission Etam en cours, en bandeau sous les études (audit du 2026-12-24) ── */
@@ -177,7 +177,7 @@
 .d-contact-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--spacing-12) var(--spacing-16);align-items:start;padding-block:var(--spacing-20)}
 .d-contact-head{display:flex;flex-direction:column;gap:var(--spacing-4)}
 .d-contact-label{margin:0;font-size:var(--text-md);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
-.d-contact-title{margin:0;font-family:var(--font-family-heading);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.03em;color:var(--c-fg)}
+.d-contact-title{margin:0;font-family:var(--font-family-heading);font-weight:800;font-size:var(--text-contact-title-size);line-height:1.02;letter-spacing:-.03em;color:var(--c-fg)}
 .d-contact-status{margin:0;display:inline-flex;align-items:center;gap:var(--spacing-2-5);font-size:var(--text-lg);color:var(--c-fg)}
 .d-contact-dot{width:8px;height:8px;background:var(--color-brand);flex:none}
 .d-contact-me{display:flex;align-items:center;gap:var(--spacing-3);margin-top:var(--spacing-2)}
@@ -190,7 +190,7 @@
 .d-contact-email{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:var(--spacing-2-5);width:100%;padding:var(--spacing-6) var(--spacing-7);border:1px solid var(--c-line);border-radius:var(--radius-container);transition:border-color .15s,background-color .15s}
 .d-contact-email:hover{border-color:var(--c-fg);background:var(--color-on-inverted-hover)}
 .d-contact-email:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
-.d-contact-address{font-family:var(--font-family-heading);font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--c-fg);overflow-wrap:anywhere}
+.d-contact-address{font-family:var(--font-family-heading);font-weight:700;font-size:var(--text-contact-address-size);line-height:1.15;letter-spacing:-.02em;color:var(--c-fg);overflow-wrap:anywhere}
 .d-contact-hint{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--text-base);color:var(--c-muted)}
 .d-contact-hint svg{font-size:var(--text-xl)}
 .d-contact-mail{display:inline-flex;align-items:center;gap:var(--spacing-2);width:fit-content;font-size:var(--text-base);font-weight:500;color:var(--c-fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--c-line)}

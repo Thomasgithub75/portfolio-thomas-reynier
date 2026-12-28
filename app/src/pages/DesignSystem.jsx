@@ -113,7 +113,7 @@ const COLOR_GROUPS = [
   { label: 'Verre & voiles', tokens: ['--color-glass', '--color-glass-border', '--color-on-glass', '--color-on-glass-secondary', '--color-scrim', '--color-scrim-soft'] },
   { label: 'Catégories (badges)', tokens: ['--color-background-blue', '--color-background-purple', '--color-background-teal', '--color-background-orange'] },
 ];
-const RADII = ['--radius-inner', '--radius-element', '--radius-container', '--radius-page', '--radius-full'];
+const RADII = ['--radius-mark', '--radius-inner', '--radius-element', '--radius-container', '--radius-page', '--radius-full'];
 const SPACING = ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-2-5', '--spacing-3', '--spacing-3-5', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8', '--spacing-10', '--spacing-12', '--spacing-14', '--spacing-16', '--spacing-20', '--spacing-24', '--spacing-30', '--spacing-36'];
 const TEXT_SIZES = ['--text-2xs', '--text-xs', '--text-sm', '--text-md', '--text-base', '--text-lg', '--text-xl', '--text-2xl', '--text-3xl', '--text-4xl', '--text-5xl', '--text-6xl'];
 const SHADOWS = ['--shadow-soft', '--shadow-raised', '--shadow-raised-hover', '--shadow-overlay', '--shadow-glass'];
@@ -203,6 +203,7 @@ function Typography() {
         items={[
           'Titres : Heading avec un level (structure du document) et un type display-1/2/3 pour la taille.',
           'Les tailles display sont fluides : tokens --text-display-1-size à 3, réglés dans theme/astryxTheme.js.',
+          'Autres tailles fluides du CSS maison : --text-heading-fluid-size (H2 par défaut), --text-contact-title-size et --text-contact-address-size (bloc Contact).',
           'Texte : Text avec un type sémantique (body, large, label, supporting) plutôt que des tailles à la main.',
           'CSS maison (hero, études de cas, barres) : l\'échelle --text-* ci-dessus. Une taille hors échelle s\'ajoute au thème, pas à la page.',
         ]}
@@ -285,7 +286,7 @@ function Radii() {
           </VStack>
         ))}
       </HStack>
-      <Usage items={['Les coins reprennent ceux du logo (22 % du carré), ramenés à la taille des composants.', 'inner (6 px) : badges, kbd, petites pastilles. element (11 px) : boutons, champs, vignettes.', 'container (16 px) : cartes. page (28 px) : grands panneaux. full : pilules, avatars.']} />
+      <Usage items={['Les coins reprennent ceux du logo (22 % du carré), ramenés à la taille des composants.', 'mark (2 px) : petites marques (drapeaux, carrés de marque, curseur de frappe, feuille de la lettre).', 'inner (6 px) : badges, kbd, petites pastilles. element (11 px) : boutons, champs, vignettes.', 'container (16 px) : cartes. page (28 px) : grands panneaux. full : pilules, avatars.']} />
     </DocSection>
   );
 }

@@ -106,12 +106,9 @@ export const portfolioTheme = defineTheme({
     // Pastille « À l'écoute »
     '--color-status-online': ['#22C55E', '#22C55E'],
 
-    // Accent IA de l'écran d'arrivée (Intro) : violet, hors identité « Glyphe » — à trancher par Thomas
-    '--color-ai': ['#8B5CF6', '#8B5CF6'],
-    '--color-ai-light': ['#C084FC', '#C084FC'],
-
     // Mode inspection (Inspector) : bleu de sélection façon Figma, distinct de l'encre et du rouge inspectés
     '--color-inspector': ['#0D99FF', '#0D99FF'],
+    '--color-inspector-strong': ['#0A72C4', '#0A72C4'], // fond du bouton Inspecter activé : texte blanc lisible (5:1)
     '--color-inspector-padding': ['#50C87838', '#50C87838'],
 
     // Ombres
@@ -151,8 +148,14 @@ export const portfolioTheme = defineTheme({
     '--text-display-1-size': 'clamp(36px,8vw,64px)',
     '--text-display-2-size': 'clamp(30px,4.6vw,50px)',
     '--text-display-3-size': 'clamp(24px,3.4vw,34px)',
+    // Autres tailles fluides du CSS maison
+    '--text-heading-fluid-size': 'clamp(24px,3.5vw,32px)', // H2 par défaut (reset)
+    '--text-contact-title-size': 'clamp(40px,5vw,64px)', // « Travaillons ensemble »
+    '--text-contact-address-size': 'clamp(22px,2.6vw,34px)', // adresse e-mail du bloc Contact
+    '--text-quote-mark-size': '100px', // guillemet décoratif des citations
 
     // Coins : ceux du logo (22 % d'un carré) ramenés aux tailles des composants
+    '--radius-mark': '2px', // petites marques : drapeaux, carrés de marque, curseur, feuille de la lettre
     '--radius-inner': '6px',
     '--radius-element': '11px',
     '--radius-container': '16px',

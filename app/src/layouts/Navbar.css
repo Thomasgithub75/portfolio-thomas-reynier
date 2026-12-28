@@ -45,6 +45,6 @@
 .d-top-search kbd{font:500 var(--text-xs)/1 inherit;padding:var(--spacing-0-5) var(--spacing-1-5);border-radius:var(--radius-inner);border:1px solid var(--color-border);background:var(--color-background-muted)}
 @media (max-width:640px){.d-top-search span,.d-top-search kbd{display:none}.d-top-search{padding:0 var(--spacing-2)}}
 /* Bouton Inspecter : ordinateur seulement ; actif = bleu de sélection de l'Inspector */
-.d-top-inspect[aria-pressed="true"]{background:var(--color-inspector);border-color:var(--color-inspector);color:var(--color-paper)}
-.d-top-inspect[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--color-inspector) 88%,var(--color-ink))}
+.d-top-inspect[aria-pressed="true"]{background:var(--color-inspector-strong);border-color:var(--color-inspector-strong);color:var(--color-paper)}
+.d-top-inspect[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--color-inspector-strong) 88%,var(--color-ink))}
 @media (hover:none),(max-width:900px){.d-top-inspect{display:none}}

@@ -12,7 +12,7 @@
 .ax-about-timeline p{margin:var(--spacing-0-5) 0 0;font-size:var(--text-base);line-height:1.55;color:var(--color-text-secondary)}
 .ax-about-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-10);align-items:start}
 .ax-about-quote{margin:0;font-size:var(--text-2xl);line-height:1.5;font-weight:500;color:var(--color-text-primary)}
-.ax-about-flag{width:18px;height:12px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--color-border);display:block}
+.ax-about-flag{width:18px;height:12px;object-fit:cover;border-radius:var(--radius-mark);box-shadow:0 0 0 1px var(--color-border);display:block}
 .ax-about-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
 @media (max-width:860px){
   .ax-about-hero{grid-template-columns:1fr;gap:var(--spacing-7);padding-top:var(--spacing-28)}
@@ -50,6 +50,6 @@
 .ax-about-langs{display:flex;flex-wrap:wrap;gap:var(--spacing-1-5) var(--spacing-6);font-size:var(--text-lg);color:var(--color-text-primary)}
 .ax-about-langs>span{display:inline-flex;align-items:center;gap:var(--spacing-2)}
 .ax-about-langs small{font-size:inherit;color:var(--color-text-secondary)}
-.ax-about .d-flag{width:21px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
+.ax-about .d-flag{width:21px;height:14px;object-fit:cover;border-radius:var(--radius-mark);box-shadow:0 0 0 1px var(--color-border);flex:none;display:block}
 /* Contact en fin de page */
 .ax-about-cta{padding-block:var(--spacing-16);border-top:1px solid var(--color-border);text-align:center}

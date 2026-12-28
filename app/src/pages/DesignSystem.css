@@ -13,6 +13,6 @@
 .ds-streaming-demo{font-size:var(--text-3xl);font-weight:600;color:var(--color-text-accent)}
 .ds-scale-name{display:inline-block;width:180px;flex:none}
 .ds-text-sample{font-family:var(--font-family-body);color:var(--color-text-primary);line-height:1.2}
-.ds-spacing-bar{display:block;height:var(--spacing-3);background:var(--color-brand);border-radius:2px}
+.ds-spacing-bar{display:block;height:var(--spacing-3);background:var(--color-brand);border-radius:var(--radius-mark)}
 .ds-shadow{display:block;height:80px;border-radius:var(--radius-container);background:var(--color-background-card);border:1px solid var(--color-border)}
 .ds-shadow.is-glass{background:var(--color-glass);border-color:var(--color-glass-border)}

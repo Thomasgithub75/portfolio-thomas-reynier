@@ -4,7 +4,7 @@
 .streaming-text-seg.is-muted,.streaming-text-typed .is-muted{color:var(--color-text-secondary)}
 .streaming-text-typed{white-space:pre}
 /* End caret: blinks a few times after the last segment, then fades out */
-.streaming-text-caret{display:inline-block;width:2px;height:1em;margin-left:var(--spacing-0-5);vertical-align:-0.12em;background:currentColor;border-radius:1px;opacity:0;transition:opacity .25s ease}
+.streaming-text-caret{display:inline-block;width:2px;height:1em;margin-left:var(--spacing-0-5);vertical-align:-0.12em;background:currentColor;border-radius:var(--radius-mark);opacity:0;transition:opacity .25s ease}
 .streaming-text-caret.is-typing{opacity:1;transition:none}
 .streaming-text-caret.is-on{opacity:1;animation:streaming-text-blink .6s steps(1) infinite}
 @keyframes streaming-text-blink{50%{opacity:0}}

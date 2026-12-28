@@ -63,7 +63,7 @@
 /* Point : la teinte vive (valeur sombre du token) dans les deux modes */
 .psig-level-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;color-scheme:dark;background:var(--tone-border)}
 .psig-level-label{font-weight:700;color:var(--tone-text);font-size:var(--text-base)}
-.psig-level-range{color:var(--color-text-secondary);font-size:var(--text-base);margin-left:auto}
+.psig-level-range{color:var(--color-text-primary);font-size:var(--text-base);margin-left:auto}
 
 .sec-body .psig-note{margin-top:var(--spacing-4);color:var(--color-text-secondary);font-size:var(--text-base)}
 

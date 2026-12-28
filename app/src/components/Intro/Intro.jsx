@@ -5,7 +5,7 @@
  * Séquence « prompt → réponse » :
  *   1. Le nom apparaît (flou → net)
  *   2. Un champ de chat apparaît et la question s'y tape, puis s'envoie
- *   3. « Réflexion… » avec un halo violet qui respire
+ *   3. « Réflexion… » avec un halo rouge qui respire
  *   4. La réponse s'écrit mot par mot (streaming), suivie des tags générés
  *   5. Fondu de sortie vers le site
  * Un clic n'importe où permet de passer l'intro.
@@ -17,7 +17,7 @@
  * Props :
  *   name      — texte principal (blanc)
  *   question  — question tapée dans le champ de chat
- *   answer    — réponse affichée en streaming (violet)
+ *   answer    — réponse affichée en streaming (reflet rouge)
  *   tags      — pastilles affichées sous la réponse
  *   once      — true : joué une seule fois par session de navigation
  *   onDone    — callback appelé quand l'intro a disparu
