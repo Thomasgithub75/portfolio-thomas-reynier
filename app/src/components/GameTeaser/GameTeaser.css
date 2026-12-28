@@ -1,0 +1,13 @@
+/* Ligne « Une pause ? » de l'accueil : toute la bande est un lien */
+.game-teaser-wrap{padding-bottom:var(--spacing-20)}
+.game-teaser{display:flex;align-items:center;gap:var(--spacing-4) var(--spacing-5);padding:var(--spacing-4) var(--spacing-6);border:1px solid var(--color-border);border-radius:var(--radius-container);color:var(--color-text-primary);text-decoration:none;transition:border-color .15s}
+.game-teaser:hover{border-color:var(--color-text-primary)}
+.game-teaser:focus-visible{outline:2px solid var(--focus-outline-color);outline-offset:var(--spacing-0-5)}
+.game-teaser-text{flex:1;min-width:0;font-size:var(--text-lg);line-height:1.5;color:var(--color-text-secondary)}
+.game-teaser-text b{font-weight:600;color:var(--color-text-primary)}
+.game-teaser-cta{display:inline-flex;align-items:center;gap:var(--spacing-1);flex:none;font-size:var(--text-base);font-weight:600}
+.game-teaser-cta svg{font-size:var(--text-xl);transition:transform .15s}
+.game-teaser:hover .game-teaser-cta svg,.game-teaser:focus-visible .game-teaser-cta svg{transform:translateX(var(--spacing-0-5))}
+@media (max-width:900px){.game-teaser-wrap{padding-bottom:var(--spacing-16)}}
+@media (max-width:640px){.game-teaser{flex-direction:column;align-items:flex-start;padding:var(--spacing-5)}}
+@media (prefers-reduced-motion:reduce){.game-teaser-cta svg{transition:none}}

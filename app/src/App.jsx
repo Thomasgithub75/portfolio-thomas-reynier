@@ -28,6 +28,7 @@ const About = lazy(() => import('./pages/About'));
 const JobMatcher = lazy(() => import('./pages/JobMatcher'));
 const LettreMotivation = lazy(() => import('./pages/LettreMotivation'));
 const DesignSystem = lazy(() => import('./pages/DesignSystem'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const Jeu2048 = lazy(() => import('./pages/Jeu2048'));
 // Astryx playground — local only
 const AstryxSandbox = lazy(() => import('./pages/AstryxSandbox'));
@@ -73,6 +74,7 @@ export default function App() {
             <Route path="/ancienne-version" element={isPreviewHost ? <HomeClassic /> : <Navigate to="/" replace />} />
             {/* Astryx design system playground — local only */}
             <Route path="/wip/astryx" element={import.meta.env.DEV ? <AstryxSandbox /> : <Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </SiteSpotlight>

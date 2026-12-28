@@ -34,7 +34,9 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import AstryxPage from '../layouts/AstryxPage';
-import { Tile2048 } from '../components/Game2048/Game2048';
+import { Tile2048 } from '../components/Game2048/Tile2048';
+import '../components/Game2048/Game2048.css';
+import GameTeaser from '../components/GameTeaser/GameTeaser';
 import AccessGate from '../components/AccessGate/AccessGate';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import StreamingText from '../components/StreamingText/StreamingText';
@@ -462,6 +464,12 @@ function HouseComponents() {
           {TILE_VALUES.map(v => <div key={v} className="g2048-cell g2048-swatch"><Tile2048 value={v} /></div>)}
         </HStack>
         <Text type="supporting">Tuiles : tokens --color-game-tile-1 à 11, palette « Affiche » (jaune, orange, bleu, violet), puis l'encre pour 1024 et le rouge du logo pour 2048. Les tuiles glissent d'une case à l'autre. Le serveur rejoue chaque partie avant d'enregistrer le score (api/game.js).</Text>
+      </VStack>
+      <Divider />
+      <VStack gap={2}>
+        <Text type="label" color="secondary">GameTeaser — invitation au jeu (accueil, avant le contact)</Text>
+        <GameTeaser />
+        <Text type="supporting">Toute la bande est un lien. Affiche le record de Thomas s'il existe, sinon une simple invitation. Les tuiles viennent de TileRow, aussi utilisé par la page introuvable.</Text>
       </VStack>
       <Divider />
       <VStack gap={2}>

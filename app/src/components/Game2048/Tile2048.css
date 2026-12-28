@@ -1,0 +1,26 @@
+/* Tuile du jeu 2048, aussi utilisée hors du jeu (accueil, page introuvable, design system) */
+/* Palette « Affiche » (tokens --color-game-tile-*) ; couleur du texte choisie pour le contraste de chaque tuile */
+.g2048-tile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-element);font-family:var(--font-family-heading);font-weight:800;font-size:var(--text-5xl);letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--color-text-primary);background:var(--color-game-tile-1)}
+.g2048-tile.is-md{font-size:var(--text-4xl)}
+.g2048-tile.is-sm{font-size:var(--text-3xl)}
+.g2048-tile.is-xs{font-size:var(--text-2xl)}
+.g2048-tile[data-level="2"]{background:var(--color-game-tile-2)}
+.g2048-tile[data-level="3"]{background:var(--color-game-tile-3);color:var(--color-ink)}
+.g2048-tile[data-level="4"]{background:var(--color-game-tile-4);color:var(--color-ink)}
+.g2048-tile[data-level="5"]{background:var(--color-game-tile-5);color:var(--color-ink)}
+.g2048-tile[data-level="6"]{background:var(--color-game-tile-6);color:var(--color-paper)}
+.g2048-tile[data-level="7"]{background:var(--color-game-tile-7);color:var(--color-paper)}
+.g2048-tile[data-level="8"]{background:var(--color-game-tile-8);color:var(--color-paper)}
+.g2048-tile[data-level="9"]{background:var(--color-game-tile-9);color:var(--color-on-accent)}
+.g2048-tile[data-level="10"]{background:var(--color-game-tile-10);color:var(--color-on-accent)}
+.g2048-tile[data-level="11"]{background:var(--color-game-tile-11);color:var(--color-on-game-tile-11);box-shadow:var(--shadow-raised)}
+
+/* Petite rangée de tuiles décorative : accueil et page introuvable */
+.g2048-mini{display:flex;flex:none;gap:var(--spacing-1)}
+.g2048-mini>span{position:relative;width:var(--spacing-10);height:var(--spacing-10);border-radius:var(--radius-inner);background:var(--color-background-muted)}
+.g2048-mini .g2048-tile{border-radius:var(--radius-inner);box-shadow:none;font-size:var(--text-2xl)}
+.g2048-mini .g2048-tile.is-md{font-size:var(--text-xl)}
+.g2048-mini .g2048-tile.is-sm{font-size:var(--text-base)}
+.g2048-mini.is-lg{gap:var(--spacing-2)}
+.g2048-mini.is-lg>span{width:var(--spacing-20);height:var(--spacing-20);border-radius:var(--radius-element)}
+.g2048-mini.is-lg .g2048-tile{border-radius:var(--radius-element);font-size:var(--text-6xl)}

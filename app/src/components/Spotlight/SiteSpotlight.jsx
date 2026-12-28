@@ -22,6 +22,7 @@ import { SUGGESTIONS } from './suggestions';
 import { spotContext } from './context';
 import { CONTACT, PROJECTS } from '../../data/home';
 import { showAbout } from '../../utils/env';
+import { trackEvent } from '../../utils/analytics';
 
 // Recherche centrale du site (versions A et C), ouverte par ⌘K, « Rechercher » et le champ d'accueil de C.
 // L'IA répond dans la fenêtre même. La version B (/proposition) garde sa propre recherche.
@@ -83,7 +84,7 @@ export default function SiteSpotlight({ children }) {
     ].filter(it => it && matches(it.label, q));
     const tools = [
       { id: 'match', label: "Matcher une offre d'emploi", icon: icon(InsightsOutlined), run: () => go('/fonctionnalite-ia') },
-      { id: '2048', label: 'Jouer à 2048', icon: icon(SportsEsportsOutlined), run: () => go('/2048') },
+      { id: '2048', label: 'Jouer à 2048', icon: icon(SportsEsportsOutlined), run: () => { trackEvent.gameOpen('search'); go('/2048'); } },
     ].filter(it => matches(it.label, q));
     const contact = [
       { id: 'mail', label: 'Me contacter par e-mail', icon: icon(MailOutlined), hint: 'Écrire', run: () => { window.location.href = CONTACT.mailto; } },

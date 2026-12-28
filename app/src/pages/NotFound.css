@@ -1,0 +1,3 @@
+/* Page introuvable */
+.not-found{padding-top:var(--spacing-36);padding-bottom:var(--spacing-24)}
+@media (max-width:900px){.not-found{padding-top:var(--spacing-28);padding-bottom:var(--spacing-16)}}

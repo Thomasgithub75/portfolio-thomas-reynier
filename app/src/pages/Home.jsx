@@ -19,6 +19,7 @@ import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import AstryxPage from '../layouts/AstryxPage';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
+import GameTeaser from '../components/GameTeaser/GameTeaser';
 import { SiteContext } from '../components/Spotlight/SiteContext';
 import { SUGGESTIONS } from '../components/Spotlight/suggestions';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
@@ -60,6 +61,7 @@ export default function Home({ aiHero = false }) {
         {!aiHero && <Matching />}
         <Expertises />
         <Testimonials />
+        <GameTeaser />
         <Contact />
       </>
     </AstryxPage>

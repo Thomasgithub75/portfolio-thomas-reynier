@@ -25,22 +25,6 @@
 .g2048-slot{position:absolute;top:0;left:0;z-index:1;width:calc((100% - 3 * var(--g2048-gap)) / 4);height:calc((100% - 3 * var(--g2048-gap)) / 4);transform:translate(calc(var(--g2048-col) * (100% + var(--g2048-gap))),calc(var(--g2048-row) * (100% + var(--g2048-gap))));transition:transform var(--g2048-slide) ease-in-out}
 .g2048-slot.is-gone{z-index:0}
 
-/* Palette « Affiche » (tokens --color-game-tile-*) ; couleur du texte choisie pour le contraste de chaque tuile */
-.g2048-tile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-element);font-family:var(--font-family-heading);font-weight:800;font-size:var(--text-5xl);letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--color-text-primary);background:var(--color-game-tile-1)}
-.g2048-tile.is-md{font-size:var(--text-4xl)}
-.g2048-tile.is-sm{font-size:var(--text-3xl)}
-.g2048-tile.is-xs{font-size:var(--text-2xl)}
-.g2048-tile[data-level="2"]{background:var(--color-game-tile-2)}
-.g2048-tile[data-level="3"]{background:var(--color-game-tile-3);color:var(--color-ink)}
-.g2048-tile[data-level="4"]{background:var(--color-game-tile-4);color:var(--color-ink)}
-.g2048-tile[data-level="5"]{background:var(--color-game-tile-5);color:var(--color-ink)}
-.g2048-tile[data-level="6"]{background:var(--color-game-tile-6);color:var(--color-paper)}
-.g2048-tile[data-level="7"]{background:var(--color-game-tile-7);color:var(--color-paper)}
-.g2048-tile[data-level="8"]{background:var(--color-game-tile-8);color:var(--color-paper)}
-.g2048-tile[data-level="9"]{background:var(--color-game-tile-9);color:var(--color-on-accent)}
-.g2048-tile[data-level="10"]{background:var(--color-game-tile-10);color:var(--color-on-accent)}
-.g2048-tile[data-level="11"]{background:var(--color-game-tile-11);color:var(--color-on-game-tile-11);box-shadow:var(--shadow-raised)}
-
 /* Apparition et fusion, une fois le glissement fini (coupées si le visiteur réduit les animations) */
 @keyframes g2048-pop{from{transform:scale(.4);opacity:0}}
 @keyframes g2048-merge{from{transform:scale(.7);opacity:0}60%{transform:scale(1.12);opacity:1}}

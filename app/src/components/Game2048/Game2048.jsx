@@ -7,9 +7,12 @@ import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import RefreshRounded from '@mui/icons-material/RefreshRounded';
 import FlagOutlined from '@mui/icons-material/FlagOutlined';
+import GroupAddOutlined from '@mui/icons-material/GroupAddOutlined';
 import EmojiEventsOutlined from '@mui/icons-material/EmojiEventsOutlined';
 import { maxTile } from '../../../shared/game2048';
 import useGame2048 from './useGame2048';
+import { Tile2048 } from './Tile2048';
+import { shareChallenge } from './challenge';
 import { formatScore, ordinal } from './format';
 import useMediaQuery from '../../hooks/useMediaQuery';
 import './Game2048.css';
@@ -18,9 +21,6 @@ const FINISH_LABEL = 'Terminer la partie et enregistrer le score';
 
 const KEY_DIRS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', w: 'U', s: 'D', a: 'L', d: 'R', z: 'U', q: 'L' };
 const SWIPE_MIN = 24; // px parcourus avant qu'un glissé compte comme un coup
-
-const level = v => Math.min(11, Math.log2(v));
-const sizeClass = v => (v >= 10000 ? 'is-xs' : v >= 1000 ? 'is-sm' : v >= 100 ? 'is-md' : '');
 
 // Tuiles à l'écran : chacune garde son identifiant d'un coup à l'autre, pour glisser de sa case de départ
 // à sa case d'arrivée. Deux tuiles qui fusionnent glissent l'une sur l'autre (is-gone), puis la tuile
@@ -60,17 +60,7 @@ function useSlidingTiles(game) {
   return state.tiles;
 }
 
-// Tuile seule, aussi utilisée par la page /design-system
-export function Tile2048({ value, fresh, merged }) {
-  if (!value) return null;
-  return (
-    <span className={`g2048-tile ${sizeClass(value)}${fresh ? ' is-new' : ''}${merged ? ' is-merged' : ''}`} data-level={level(value)}>
-      {value}
-    </span>
-  );
-}
-
-function Result({ result }) {
+function Result({ result, challenge }) {
   const { you, total, best, previous, score, owner } = result;
   if (!you) return null;
   const players = `${total} joueur${total > 1 ? 's' : ''}`;
@@ -80,12 +70,13 @@ function Result({ result }) {
       {best
         ? <Text>Score enregistré : vous êtes <strong>{ordinal(you.rank)}</strong> sur {players}.</Text>
         : <Text>Votre record reste {formatScore(previous)} (cette partie : {formatScore(score)}). Vous êtes {ordinal(you.rank)} sur {players}.</Text>}
+      {challenge && score > challenge && <Text><strong>Défi relevé : {formatScore(challenge)} points battus.</strong></Text>}
       {beatOwner && <Text><strong>Vous avez battu mon record.</strong></Text>}
     </VStack>
   );
 }
 
-export default function Game2048({ onSubmitted }) {
+export default function Game2048({ onSubmitted, challenge }) {
   const { game, phase, best, who, setWho, submit, ranked, play, start, keepGoing, finish, send } = useGame2048({ onSubmitted });
   const [confirmRestart, setConfirmRestart] = useState(false);
   const narrow = useMediaQuery('(max-width: 560px)');
@@ -241,9 +232,15 @@ export default function Game2048({ onSubmitted }) {
               {phase === 'over' && !ranked && (
                 <Text color="secondary">Classement indisponible pour cette partie : le score n’a pas pu être vérifié.</Text>
               )}
-              {phase === 'saved' && submit.result && <Result result={submit.result} />}
+              {phase === 'saved' && submit.result && <Result result={submit.result} challenge={challenge} />}
 
-              <Button label="Rejouer" variant={phase === 'saved' ? 'primary' : 'ghost'} icon={<RefreshRounded sx={{ fontSize: 16 }} />} onClick={restart} />
+              <HStack gap={2} wrap="wrap" hAlign="center">
+                {/* Pas à côté du formulaire : une seule chose à faire à la fois */}
+                {phase === 'saved' && submit.result?.you && (
+                  <Button label="Défier un collègue" variant="primary" icon={<GroupAddOutlined sx={{ fontSize: 16 }} />} onClick={() => shareChallenge(submit.result.you.score)} />
+                )}
+                <Button label="Rejouer" variant={phase === 'saved' ? 'secondary' : 'ghost'} icon={<RefreshRounded sx={{ fontSize: 16 }} />} onClick={restart} />
+              </HStack>
             </VStack>
           </div>
         )}

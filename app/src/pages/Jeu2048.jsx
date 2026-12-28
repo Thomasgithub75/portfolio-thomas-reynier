@@ -10,6 +10,7 @@ import AstryxPage from '../layouts/AstryxPage';
 import Game2048 from '../components/Game2048/Game2048';
 import Leaderboard2048 from '../components/Game2048/Leaderboard2048';
 import { fetchBoard, rememberOwnerKey } from '../components/Game2048/useGame2048';
+import { readChallenge } from '../components/Game2048/challenge';
 import { formatScore } from '../components/Game2048/format';
 import usePageMeta from '../hooks/usePageMeta';
 import { CONTACT } from '../data/home';
@@ -27,9 +28,12 @@ export default function Jeu2048() {
   );
   const [board, setBoard] = useState(undefined);
   const owner = board?.owner;
+  // Arrivée par le lien d'un collègue (/2048?defi=<score>) : son score remplace le record de Thomas comme objectif
+  const [challenge] = useState(readChallenge);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (readChallenge()) trackEvent.gameOpen('challenge');
     rememberOwnerKey();
     let alive = true;
     const load = () => fetchBoard().then(data => { if (alive) setBoard(data); });
@@ -55,14 +59,19 @@ export default function Jeu2048() {
                 Faites glisser les tuiles. Deux tuiles identiques fusionnent. Visez 2048, puis la tête du classement.
               </p>
               {/* Le meilleur score de Thomas, joué sur le site (api/game.js, GAME_OWNER_KEY) ; rien tant qu'il n'a pas joué */}
-              {owner && !owner.you && (
+              {challenge && (
+                <p className="jeu2048-target">
+                  <span>On vous défie : <strong>{formatScore(challenge)} points</strong> à battre.</span>
+                </p>
+              )}
+              {!challenge && owner && !owner.you && (
                 <p className="jeu2048-target">
                   <span>À battre : mon record, <strong>{formatScore(owner.score)} points</strong>.</span>
                 </p>
               )}
             </VStack>
           </div>
-          <div className="jeu2048-game"><Game2048 onSubmitted={onSubmitted} /></div>
+          <div className="jeu2048-game"><Game2048 onSubmitted={onSubmitted} challenge={challenge} /></div>
           <div className="jeu2048-ranking"><Leaderboard2048 data={board} /></div>
         </section>
 

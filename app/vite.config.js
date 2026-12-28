@@ -1,3 +1,5 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -107,6 +109,38 @@ function gameApiPlugin() {
   };
 }
 
+// Aperçu de /2048 quand on partage le lien (LinkedIn, Slack, messageries) : ces robots ne lancent pas React et ne lisent
+// que le HTML. Au build, on écrit dist/2048.html : la même page qu'index.html, avec ses propres balises de partage.
+// vercel.json envoie /2048 vers ce fichier. Titre et description de l'accueil restent : usePageMeta s'en sert de base.
+const GAME_META = {
+  'og:url': 'https://thomas-reynier.fr/2048',
+  'og:title': 'Une partie de 2048 ?',
+  'og:description': 'Jouez sur le portfolio de Thomas Reynier, et faites entrer votre entreprise au classement.',
+  'og:image': 'https://thomas-reynier.fr/og-2048.jpg',
+  'og:image:alt': 'Grille du jeu 2048 aux couleurs du portfolio de Thomas Reynier',
+  'twitter:title': 'Une partie de 2048 ?',
+  'twitter:description': 'Jouez sur le portfolio de Thomas Reynier, et faites entrer votre entreprise au classement.',
+  'twitter:image': 'https://thomas-reynier.fr/og-2048.jpg',
+};
+
+function gameSharePlugin() {
+  let outDir;
+  return {
+    name: 'game-share',
+    apply: 'build',
+    configResolved(config) { outDir = resolve(config.root, config.build.outDir); },
+    closeBundle() {
+      let html = readFileSync(resolve(outDir, 'index.html'), 'utf8');
+      for (const [key, value] of Object.entries(GAME_META)) {
+        const tag = new RegExp(`(<meta (?:property|name)="${key}" content=")[^"]*"`);
+        if (!tag.test(html)) throw new Error(`Balise ${key} absente d'index.html`);
+        html = html.replace(tag, `$1${value}"`);
+      }
+      writeFileSync(resolve(outDir, '2048.html'), html);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), mockApiPlugin(), gameApiPlugin()],
+  plugins: [react(), mockApiPlugin(), gameApiPlugin(), gameSharePlugin()],
 })
