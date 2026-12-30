@@ -43,6 +43,8 @@ Documentation d'un composant : `npx astryx component <Nom>` (dans `app/`).
 | Game2048 | `app/src/components/Game2048/Game2048.jsx` | Jeu 2048 de la page `/2048` : grille aux couleurs « Affiche » (tokens `--color-game-tile-*`), tuiles qui glissent, clavier et glissé du doigt, fin de partie avec prénom et entreprise facultatifs. Logique dans `app/shared/game2048.js`, partagée avec l'API. « Défier un collègue » (`challenge.js`) partage `/2048?defi=<score>` ; l'aperçu de ce lien (LinkedIn, Slack) vient de `2048.html`, écrit au build par `vite.config.js` |
 | Leaderboard2048 | `app/src/components/Game2048/Leaderboard2048.jsx` | Classement en deux vues (SegmentedControl) : les 10 meilleurs joueurs ou les 10 meilleures entreprises, puis la ligne du visiteur s'il est plus loin. Le joueur de Thomas porte la mention « (l'auteur) » |
 | Logo, Toast, Spotlight, AskSelection, DropOffer | `app/src/components/` | Logo et glyphe, message « Copié », recherche ⌘K, bulle de sélection, dépôt d'offre |
+| AskAnswer, CountUp | `app/src/components/` | Réponse de l'IA avec ses sources ; chiffres clés qui défilent une fois à l'écran |
+| Ambiance (`.d-ambiance`) | `app/src/styles/global.css` | Grille de points + halo rouge (hero, études, contact, en-tête du design system) |
 
 ## Icônes
 

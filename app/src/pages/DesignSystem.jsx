@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Blockquote } from '@astryxdesign/core/Blockquote';
@@ -33,6 +33,9 @@ import GridViewOutlinedIcon from '@mui/icons-material/GridViewOutlined';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
+import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import AstryxPage from '../layouts/AstryxPage';
 import { Tile2048 } from '../components/Game2048/Tile2048';
 import '../components/Game2048/Game2048.css';
@@ -41,11 +44,15 @@ import AccessGate from '../components/AccessGate/AccessGate';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import StreamingText from '../components/StreamingText/StreamingText';
 import Intro from '../components/Intro/Intro';
-import { PROJECTS } from '../data/home';
+import Logo from '../components/Logo/Logo';
+import { SiteContext } from '../components/Spotlight/SiteContext';
+import { showToast } from '../components/Toast/toast';
+import { PROJECTS, UPCOMING_PROJECT } from '../data/home';
 import './DesignSystem.css';
 
 // Documentation du design system du site : Astryx (thème « portfolio », theme/astryxTheme.js)
-// + les composants maison. Page privée.
+// + les composants maison. Page privée pour l'instant (mot de passe) ; refonte du 2026-12-23 pour la rendre lisible
+// par un recruteur : intro et chiffres, identité tirée du logo, composants récents, usage avec l'IA.
 
 const PASSWORD = import.meta.env.VITE_DS_PASSWORD || 'thomas2026';
 
@@ -68,7 +75,7 @@ export default function DesignSystem() {
 
 // ── Structure de la page ─────────────────────────────────────────────────────
 
-function DocSection({ id, label = 'Composant', title, subtitle, children }) {
+function DocSection({ id, label = 'Composant Astryx', title, subtitle, children }) {
   return (
     <section id={id} className="ds-section">
       <VStack gap={4}>
@@ -155,7 +162,7 @@ const ALL_COLOR_TOKENS = COLOR_GROUPS.flatMap(g => g.tokens);
 function Colors() {
   const values = useTokenValues(ALL_COLOR_TOKENS);
   return (
-    <DocSection id="couleurs" label="Fondations" title="Couleurs" subtitle="Tokens du thème « portfolio », aux couleurs du site. Chaque token a une valeur claire et une valeur sombre : bascule le mode pour les voir changer.">
+    <DocSection id="couleurs" label="Fondations" title="Couleurs" subtitle="Chaque token a une valeur claire et une valeur sombre : bascule le mode (en haut à droite) pour les voir changer.">
       {COLOR_GROUPS.map(group => (
         <VStack key={group.label} gap={2}>
           <Text type="label" color="secondary">{group.label}</Text>
@@ -295,6 +302,132 @@ function Radii() {
   );
 }
 
+// ── Astryx : la base du site ────────────────────────────────────────────────
+
+const ASTRYX_URL = 'https://github.com/meta/astryx';
+const ASTRYX_LAYERS = [
+  ['Ce que je reprends', "26 composants Astryx : boutons, champs, cartes, badges, typographie, mise en page. L'accessibilité et le mode sombre viennent avec."],
+  ["Ce que j'adapte", 'Un thème « portfolio » : 67 tokens de couleur en paires clair / sombre, les espacements, les tailles de texte, mes deux polices, les boutons et les coins du logo.'],
+  ["Ce que j'ajoute", "21 composants maison pour ce qu'Astryx ne couvre pas : la recherche ⌘K, les cartes projet, l'intro, l'inspecteur, le jeu 2048…"],
+];
+
+// Figma ↔ Astryx : la méthode, décrite sans projet client (2026-12-23)
+const FIGMA_MAP = [
+  ['Variable', 'text/primary · modes Light et Dark', 'Token', '--color-text-primary : [clair, sombre]'],
+  ['Style de texte', 'Titre · display-2', 'Composant', '<Heading type="display-2">'],
+  ['Composant', 'Button · Primary · Large', 'Composant', '<Button variant="primary" size="lg">'],
+];
+
+function FigmaLink() {
+  return (
+    <VStack gap={3}>
+      <VStack gap={1}>
+        <Heading level={3}>Figma et Astryx : une seule source</Heading>
+        <Text color="secondary">La bibliothèque Figma reprend les mêmes tokens, les mêmes styles de texte et les mêmes composants que le code Astryx, avec les mêmes noms. Ce qui est dessiné correspond exactement à ce qui est construit.</Text>
+      </VStack>
+      <div className="ds-map" role="table" aria-label="Correspondance entre Figma et Astryx">
+        <div className="ds-map-row is-head" role="row"><span role="columnheader">Dans Figma</span><span aria-hidden="true" /><span role="columnheader">Dans le code (Astryx)</span></div>
+        {FIGMA_MAP.map(([fk, fv, ck, cv]) => (
+          <div key={fv} className="ds-map-row" role="row">
+            <span role="cell"><Text type="supporting"><span className="ds-map-src">Figma · </span>{fk}</Text><code>{fv}</code></span>
+            <span className="ds-map-arrow" aria-hidden="true">↔</span>
+            <span role="cell"><Text type="supporting"><span className="ds-map-src">Code · </span>{ck}</Text><code>{cv}</code></span>
+          </div>
+        ))}
+      </div>
+      <Usage
+        items={[
+          'Chaque couleur est une variable Figma avec un mode clair et un mode sombre, comme le token Astryx correspondant : on bascule un écran en sombre en un clic.',
+          "Jamais de valeur tapée à la main, jamais de composant détaché : une couleur qui change, change partout, dans Figma et dans le code.",
+          "Il manque un composant ? On l'assemble d'abord avec ceux qui existent ; sinon il est créé dans Figma et dans le code en même temps.",
+          'Résultat : la recette design compare deux versions qui parlent la même langue, et l\'IA passe de la maquette au code sans traduire.',
+        ]}
+      />
+    </VStack>
+  );
+}
+
+function AstryxBase() {
+  return (
+    <DocSection id="astryx" label="La base" title="Construit sur Astryx" subtitle="Astryx est le design system open source de Meta (licence MIT) : des composants React accessibles, entièrement personnalisables, et pensés pour être utilisés par des agents IA.">
+      <Grid columns={{ minWidth: 240, max: 3 }} gap={3}>
+        {ASTRYX_LAYERS.map(([title, text], i) => (
+          <Card key={title} padding={5} variant={i === 1 ? 'default' : 'muted'}>
+            <VStack gap={2}>
+              <p className="section-label">{String(i + 1).padStart(2, '0')}</p>
+              <Text weight="semibold">{title}</Text>
+              <Text type="supporting">{text}</Text>
+            </VStack>
+          </Card>
+        ))}
+      </Grid>
+      <Usage
+        items={[
+          "Pourquoi Astryx : un design system lisible par l'IA. Sa documentation s'écrit dans les consignes de Claude Code, qui réutilise les bons composants au lieu d'en inventer.",
+          'Le thème part du thème neutre d\'Astryx et ne change que ce qui fait l\'identité du site : on garde les mises à jour d\'Astryx sans rien casser.',
+          "Une règle simple : un composant Astryx d'abord ; un composant maison seulement si Astryx ne le couvre pas, et il est alors documenté sur cette page.",
+        ]}
+        code={`import { defineTheme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral';
+
+export const portfolioTheme = defineTheme({
+  name: 'portfolio',
+  extends: neutralTheme,            // la base Astryx
+  typography: { heading: { family: 'Bricolage Grotesque' }, body: { family: 'Instrument Sans' } },
+  tokens: { '--color-accent': [brand.ink, brand.paper] /* [clair, sombre] */ },
+});`}
+      />
+      <HStack><Link href={ASTRYX_URL} isExternalLink isStandalone>Astryx sur GitHub</Link></HStack>
+      <Divider />
+      <FigmaLink />
+    </DocSection>
+  );
+}
+
+// ── Identité ─────────────────────────────────────────────────────────────────
+
+function Identity() {
+  return (
+    <DocSection id="identite" label="Fondations" title="Identité : tout part du logo" subtitle="Le glyphe et son carré rouge donnent les règles de tout le site.">
+      <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
+        <Card padding={6}>
+          <VStack gap={3}>
+            <HStack gap={3} vAlign="end"><Logo size={64} /><Logo size={40} /><Logo size={24} /></HStack>
+            <Text weight="semibold">Le logo</Text>
+            <Text type="supporting">Un glyphe et un carré rouge, dans un carré aux coins arrondis à 22 %. Ces coins se retrouvent sur tout ce qui se clique.</Text>
+          </VStack>
+        </Card>
+        <Card padding={6}>
+          <VStack gap={3}>
+            <HStack gap={3} vAlign="center" wrap="wrap">
+              <Heading level={3} type="display-3">Titre<span className="d-sq" /></Heading>
+              <Button label="Voir mes projets" variant="primary" size="sm" />
+              <span className="spot-pill ds-pill-static"><span className="spot-pill-sq" />Ton parcours</span>
+            </HStack>
+            <Text weight="semibold">Le carré rouge</Text>
+            <Text type="supporting">Le seul rouge du site : il termine les titres, marque le bouton principal et la page active, et signale ce qui part à l'IA.</Text>
+          </VStack>
+        </Card>
+        <Card padding={6}>
+          <VStack gap={3}>
+            <div className="ds-modes" aria-hidden="true"><span className="is-light">Aa</span><span className="is-dark">Aa</span></div>
+            <Text weight="semibold">Noir et blanc francs</Text>
+            <Text type="supporting">En clair, l'encre noire sur fond blanc ; en sombre, l'inverse. La couleur reste rare : le carré rouge, les badges, les tuiles du jeu.</Text>
+          </VStack>
+        </Card>
+        <Card padding={6}>
+          <VStack gap={3}>
+            <div className="ds-amb d-ambiance" aria-hidden="true"><Logo size={40} /></div>
+            <Text weight="semibold">Points et halo</Text>
+            <Text type="supporting">La grille de points et le halo rouge du haut de l'accueil, repris sur les études, le contact et la recherche.</Text>
+          </VStack>
+        </Card>
+      </Grid>
+      <Usage items={["Le rouge ne sert qu'au carré : jamais pour un texte ou un fond.", 'Une seule surface translucide, le verre sombre : barre flottante, message, bulle de sélection.', 'La hiérarchie passe par la typographie et les contrastes, pas par la couleur.']} />
+    </DocSection>
+  );
+}
+
 // ── Composants Astryx ────────────────────────────────────────────────────────
 
 function Buttons() {
@@ -335,14 +468,14 @@ function Buttons() {
 function Badges() {
   return (
     <DocSection id="badge" title="Badge" subtitle="Rôles, tags projet, catégories d'outils. Toujours en lecture seule.">
-      <Demo label="Tags projet (blue)">
+      <Demo label="Tags projet">
         {['UX Research', 'Design System', 'Design IA'].map(t => <Badge key={t} label={t} variant="blue" />)}
       </Demo>
       <Demo label="Rôles">
-        <Badge label="UX Research & Design" variant="purple" />
-        <Badge label="Design System Lead" variant="teal" />
+        <Badge label="Design System Manager" variant="teal" />
+        <Badge label="Product Designer" variant="purple" />
         <Badge label="Founding Designer IA" variant="orange" />
-        <Badge label="En entretien" icon={<LockOutlinedIcon sx={{ fontSize: 12 }} />} />
+        <Badge label="Présentée en entretien" icon={<LockOutlinedIcon sx={{ fontSize: 12 }} />} />
       </Demo>
       <Demo label="Outils — Design · Dev · PM">
         <Badge label="Figma" variant="purple" />
@@ -429,16 +562,37 @@ const STREAMING_DEMO = [{ text: 'UX' }, { text: ' · ', muted: true }, { text: '
 const STREAMING_TYPOS = [{ at: 9, text: 'n' }, { at: 21, text: 'Product' }];
 
 const TILE_VALUES = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048];
+const STICKERS_DEMO = [
+  { label: 'Matcher une offre', tag: 'IA', icon: <InsightsOutlinedIcon sx={{ fontSize: 24 }} /> },
+  { label: 'LinkedIn', icon: <LinkedInIcon sx={{ fontSize: 24 }} /> },
+  { label: 'Mon CV', icon: <FileDownloadOutlinedIcon sx={{ fontSize: 24 }} /> },
+  { label: 'Design system', tag: 'Bientôt', soon: true, icon: <WidgetsOutlinedIcon sx={{ fontSize: 24 }} /> },
+];
 
 function HouseComponents() {
+  const { openSpotlight } = useContext(SiteContext);
   const [replay, setReplay] = useState(0);
   const [intro, setIntro] = useState(false);
   return (
     <DocSection id="maison" label="Composants maison" title="Composants maison" subtitle="Ce qu'Astryx ne couvre pas : la signature visuelle du site.">
       <VStack gap={2}>
-        <Text type="label" color="secondary">ProjectCard — carte d'étude de cas</Text>
-        <Grid columns={{ minWidth: 260, max: 2 }} gap={4}><ProjectCard project={PROJECTS[1]} /></Grid>
-        <Text type="supporting">Carte entière cliquable · survol : bordure accent, ombre, montée de 4px, zoom de l'illustration, flèche qui glisse.</Text>
+        <Text type="label" color="secondary">ProjectCard — carte d'étude de cas, et sa variante « Bientôt »</Text>
+        <Grid columns={{ minWidth: 260, max: 2 }} gap={4}><ProjectCard project={PROJECTS[1]} /><ProjectCard project={UPCOMING_PROJECT} soon /></Grid>
+        <Text type="supporting">Carte entière cliquable · survol : bordure accent, ombre, montée de 4px, zoom de l'illustration, flèche qui glisse. Variante soon : grisée, sans lien, « Bientôt disponible ».</Text>
+      </VStack>
+      <Divider />
+      <VStack gap={2}>
+        <Text type="label" color="secondary">Recherche (⌘K) — champ, pastilles et stickers</Text>
+        <Text type="supporting">S'ouvre partout avec ⌘K. Les pastilles changent selon la page ; les stickers sont des raccourcis, avec un badge IA ou « Bientôt ».</Text>
+        <div className="spot-stickers ds-stickers" aria-hidden="true">
+          {STICKERS_DEMO.map((st, i) => (
+            <div key={st.label} className={`spot-sticker${st.soon ? ' is-soon' : ''}`}>
+              <span className={`spot-stk spot-stk-${i % 4}`}>{st.icon}{st.tag && <span className={`spot-stk-tag${st.soon ? ' is-soon' : ''}`}>{st.tag}</span>}</span>
+              <span className="spot-stk-label">{st.label}</span>
+            </div>
+          ))}
+        </div>
+        <HStack><Button label="Ouvrir la recherche" variant="secondary" size="sm" icon={<SearchOutlinedIcon sx={{ fontSize: 14 }} />} onClick={openSpotlight} /></HStack>
       </VStack>
       <Divider />
       <VStack gap={2}>
@@ -448,8 +602,11 @@ function HouseComponents() {
       </VStack>
       <Divider />
       <VStack gap={2}>
-        <Text type="label" color="secondary">Pastille « À l'écoute »</Text>
-        <HStack><div className="ax-status-pill ds-pill"><span className="ax-status-dot" aria-hidden="true" />À l'écoute</div></HStack>
+        <Text type="label" color="secondary">Pastille « À l'écoute » et message (Toast)</Text>
+        <HStack gap={3} vAlign="center" wrap="wrap">
+          <div className="ax-status-pill ds-pill"><span className="ax-status-dot" aria-hidden="true" />À l'écoute</div>
+          <Button label="Afficher un message" variant="secondary" size="sm" onClick={() => showToast('Adresse copiée')} />
+        </HStack>
       </VStack>
       <Divider />
       <VStack gap={2}>
@@ -478,6 +635,9 @@ function HouseComponents() {
           <li><Text><b>Navbar</b> — barre du haut (recherche, Inspecter, clair/sombre) et barre flottante en verre (layouts/Navbar.jsx).</Text></li>
           <li><Text><b>Inspector</b> — bouton Inspecter de la barre du haut, sur ordinateur : au survol, le nom du composant et le token de chaque valeur, lus dans les règles CSS qui s'appliquent (components/Inspector).</Text></li>
           <li><Text><b>AccessGate</b> — écran de code des pages privées, en composants Astryx (components/AccessGate).</Text></li>
+          <li><Text><b>DropOffer</b> — une offre d'emploi glissée n'importe où sur la page part à l'IA.</Text></li>
+          <li><Text><b>AskSelection</b> — un passage sélectionné propose « Demander à l'IA ».</Text></li>
+          <li><Text><b>CountUp</b> — les chiffres clés défilent une fois à l'écran.</Text></li>
           <li><Text><b>Styles éditoriaux des études de cas</b> — sections, étapes, citations, illustrations (classes case-* de global.css).</Text></li>
         </ul>
       </VStack>
@@ -512,6 +672,33 @@ function Icons() {
   );
 }
 
+// ── Méthode : le design system et l'IA ──────────────────────────────────────
+
+const AI_STEPS = [
+  ['Des règles écrites', "Un fichier de consignes fixe les interdits : jamais de couleur en dur, une seule bibliothèque d'icônes, chaque nouveau composant documenté sur cette page."],
+  ['Un index des composants', "La liste des composants et de leur rôle est lue avant toute création : l'IA réutilise au lieu de dupliquer."],
+  ["La doc d'Astryx, écrite pour l'IA", "Astryx fournit sa documentation aux agents : Claude Code consulte la fiche de chaque composant en une commande, au lieu de deviner."],
+  ['Vérifier avant de publier', 'Chaque changement est contrôlé sur la version de production, en clair, en sombre et sur mobile, avant la mise en ligne.'],
+];
+
+function WithAI() {
+  return (
+    <DocSection id="ia" label="Méthode" title="Un design system que l'IA respecte" subtitle="Le site est construit avec Claude Code. Pour que l'IA produise des écrans conformes, le design system est écrit pour être lu, pas seulement regardé.">
+      <Grid columns={{ minWidth: 220, max: 4 }} gap={3}>
+        {AI_STEPS.map(([title, text], i) => (
+          <Card key={title} padding={5}>
+            <VStack gap={2}>
+              <p className="section-label">Étape {i + 1}</p>
+              <Text weight="semibold">{title}</Text>
+              <Text type="supporting">{text}</Text>
+            </VStack>
+          </Card>
+        ))}
+      </Grid>
+    </DocSection>
+  );
+}
+
 function Patterns() {
   return (
     <DocSection id="patterns" label="Architecture" title="Patterns de pages">
@@ -539,18 +726,25 @@ export default function NouvellePage() {
   );
 }
 
-const NAV = [['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['espacements', 'Espacements'], ['rayons', 'Rayons'], ['ombres', 'Ombres'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['patterns', 'Patterns']];
+const FIGURES = [['67', 'tokens de couleur, en clair et en sombre'], ['26', 'composants Astryx utilisés'], ['21', 'composants maison'], ['1', "seule bibliothèque d'icônes"]];
+
+const NAV = [['astryx', 'Astryx et Figma'], ['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['espacements', 'Espacements'], ['rayons', 'Rayons'], ['ombres', 'Ombres'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
 
 function DesignSystemContent() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <AstryxPage>
-      <div className="ds-header">
+      <div className="ds-header d-ambiance d-ambiance-case">
         <div className="ax-container">
           <VStack gap={3}>
-            <p className="section-label">Design System</p>
-            <Heading level={1} type="display-2">Astryx · thème « portfolio »</Heading>
-            <Text type="large" color="secondary">Les tokens et composants utilisés sur ce site, et les règles pour s'en servir.</Text>
+            <p className="section-label">Design system</p>
+            <Heading level={1} type="display-2">Le design system de ce site<span className="d-sq" /></Heading>
+            <Text type="large" color="secondary">Ce portfolio est construit comme un produit, sur Astryx, le design system open source de Meta : une identité tirée du logo, un thème Astryx à mes couleurs, des composants maison, et des règles écrites pour que l'IA les respecte.</Text>
+            <div className="ds-figures">
+              {FIGURES.map(([n, label]) => (
+                <div key={label} className="ds-figure"><span className="ds-figure-n">{n}</span><Text type="supporting">{label}</Text></div>
+              ))}
+            </div>
             <HStack gap={1} wrap="wrap">
               {NAV.map(([id, label]) => (
                 <Button key={id} label={label} variant="ghost" size="sm" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })} />
@@ -560,6 +754,8 @@ function DesignSystemContent() {
         </div>
       </div>
       <div className="ax-container ds-body">
+        <AstryxBase />
+        <Identity />
         <Colors />
         <Typography />
         <Spacing />
@@ -572,6 +768,7 @@ function DesignSystemContent() {
         <Fields />
         <Content />
         <HouseComponents />
+        <WithAI />
         <Patterns />
       </div>
     </AstryxPage>
