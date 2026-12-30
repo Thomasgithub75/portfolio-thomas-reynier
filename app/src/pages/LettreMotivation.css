@@ -8,6 +8,9 @@
 .lm-status.is-generating{color:var(--color-text-accent)}
 .lm-status.is-done{color:var(--color-success)}
 .lm-status.is-error{color:var(--color-error)}
+/* Ton : 4 boutons en 2 × 2, sinon les libellés sont rognés dans le panneau de 340 px */
+.lm-tons>*{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-1)}
+.lm-tons .astryx-toggle-button{width:100%}
 .lm-panel{padding:var(--spacing-5);background:var(--color-background-muted)}
 .lm-empty{min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-2-5);color:var(--color-text-secondary)}
 .lm-error{text-align:center;padding:var(--spacing-10);color:var(--color-error);font-size:var(--text-md)}

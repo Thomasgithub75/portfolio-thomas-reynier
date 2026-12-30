@@ -272,9 +272,11 @@ function LettreApp() {
               <Divider />
               <VStack gap={2}>
                 <Text type="label" color="secondary">Ton</Text>
-                <ToggleButtonGroup label="Ton de la lettre" value={ton} onChange={v => v && setTon(v)} size="sm">
-                  {TONS.map(t => <ToggleButton key={t.id} value={t.id} label={t.label} />)}
-                </ToggleButtonGroup>
+                <div className="lm-tons">
+                  <ToggleButtonGroup label="Ton de la lettre" value={ton} onChange={v => v && setTon(v)} size="sm">
+                    {TONS.map(t => <ToggleButton key={t.id} value={t.id} label={t.label} />)}
+                  </ToggleButtonGroup>
+                </div>
               </VStack>
               {status === 'generating' ? (
                 <Button label="Arrêter" variant="secondary" width="100%" icon={<StopIcon sx={{ fontSize: 16 }} />} onClick={handleStop} />
