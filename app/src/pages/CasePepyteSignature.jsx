@@ -19,7 +19,7 @@ const TOC = [
 function CaseGate({ onUnlock }) {
   return (
     <AccessGate
-      bgImage="/images/pepyte-sig-apres.jpg"
+      bgImage="/images/pepyte-sig-apres.webp"
       eyebrow={<HStack gap={2} vAlign="center"><img src="/images/logo-pepyte.svg" alt="Pepyte" className="psig-gate-logo" /><Text type="supporting">Mon nouveau process IA</Text></HStack>}
       title="Étude de cas protégée"
       description="Cette étude de cas est présentée uniquement lors d'un entretien en direct. Entrez le code pour y accéder."
@@ -64,8 +64,8 @@ export default function CasePepyteSignature() {
             <p>Le dashboard est leur outil de pilotage quotidien. C'est là que commence chaque journée : quelle offre ouvrir en premier, où mettre l'énergie, quoi relancer. La feature que j'ai conçue touche directement à cette décision.</p>
 
             <div className="illustrations-grid-2">
-              <IllustrationItem src="/images/pepyte-sig-avant.jpg" caption="Avant : nombre de candidats + priorité symbolique"/>
-              <IllustrationItem src="/images/pepyte-sig-apres.jpg" caption="Après : priorité calculée automatiquement + % de signer"/>
+              <IllustrationItem src="/images/pepyte-sig-avant.webp" caption="Avant : nombre de candidats + priorité symbolique"/>
+              <IllustrationItem src="/images/pepyte-sig-apres.webp" caption="Après : priorité calculée automatiquement + % de signer"/>
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function CasePepyteSignature() {
             <p><strong>Résultat :</strong> des recruteurs qui passaient du temps sur des offres "pleines" pendant qu'une offre avec deux candidats en proposition attendait un débrief urgent. La vraie question n'était pas <em>combien de candidats</em> : c'était <em>quelle chance de signer</em>.</p>
 
             <div className="illustrations-grid">
-              <IllustrationItem src="/images/pepyte-sig-avant.jpg" caption="L'état initial : nombre de candidats + flèches de priorité symboliques"/>
+              <IllustrationItem src="/images/pepyte-sig-avant.webp" caption="L'état initial : nombre de candidats + flèches de priorité symboliques"/>
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function CasePepyteSignature() {
             </div>
 
             <div className="illustrations-grid">
-              <IllustrationItem src="/images/pepyte-claude-vscode.jpg" caption="Claude dans VS Code, conversation + prototype HTML généré en direct"/>
+              <IllustrationItem src="/images/pepyte-claude-vscode.webp" caption="Claude dans VS Code, conversation + prototype HTML généré en direct"/>
             </div>
 
             <div className="psig-protos">
@@ -186,9 +186,9 @@ export default function CasePepyteSignature() {
             </div>
 
             <div className="illustrations-grid">
-              <IllustrationItem src="/images/pepyte-sig-proto1.jpg" caption="Prototype 1 : l'existant reconstitué"/>
-              <IllustrationItem src="/images/pepyte-sig-proto2.jpg" caption="Prototype 2 : barre pipeline"/>
-              <IllustrationItem src="/images/pepyte-sig-proto3.jpg" caption="Prototype 3 : chips d'actions"/>
+              <IllustrationItem src="/images/pepyte-sig-proto1.webp" caption="Prototype 1 : l'existant reconstitué"/>
+              <IllustrationItem src="/images/pepyte-sig-proto2.webp" caption="Prototype 2 : barre pipeline"/>
+              <IllustrationItem src="/images/pepyte-sig-proto3.webp" caption="Prototype 3 : chips d'actions"/>
             </div>
           </div>
         </div>
@@ -208,8 +208,8 @@ export default function CasePepyteSignature() {
             </div>
 
             <div className="illustrations-grid-2">
-              <IllustrationItem src="/images/pepyte-sig-proto4.jpg" caption="Prototype 4 : direction validée"/>
-              <IllustrationItem src="/images/pepyte-sig-final.jpg" caption="Finalisation dans Figma"/>
+              <IllustrationItem src="/images/pepyte-sig-proto4.webp" caption="Prototype 4 : direction validée"/>
+              <IllustrationItem src="/images/pepyte-sig-final.webp" caption="Finalisation dans Figma"/>
             </div>
           </div>
         </div>
@@ -324,7 +324,7 @@ export default function CasePepyteSignature() {
             </div>
 
             <div className="illustrations-grid">
-              <IllustrationItem src="/images/pepyte-sig-decisions.jpg" caption="Arbitrages 02, 03 et 05 : plafond 90 %, logique inversée, wording métier"/>
+              <IllustrationItem src="/images/pepyte-sig-decisions.webp" caption="Arbitrages 02, 03 et 05 : plafond 90 %, logique inversée, wording métier"/>
             </div>
           </div>
         </div>
@@ -336,8 +336,8 @@ export default function CasePepyteSignature() {
             <p>Après mise en production, les retours sont clairs : les recruteurs ouvrent leur dashboard et savent immédiatement où aller. La question "par où je commence ?" a quasiment disparu des échanges d'équipe. Le tri automatique est naturellement adopté — l'ordre du tableau correspond à l'ordre des actions à mener.</p>
 
             <div className="illustrations-grid-2">
-              <IllustrationItem src="/images/pepyte-sig-avant.jpg" caption="Avant : nombre de candidats + priorité symbolique"/>
-              <IllustrationItem src="/images/pepyte-sig-apres.jpg" caption="Après : priorité calculée automatiquement + % de signer"/>
+              <IllustrationItem src="/images/pepyte-sig-avant.webp" caption="Avant : nombre de candidats + priorité symbolique"/>
+              <IllustrationItem src="/images/pepyte-sig-apres.webp" caption="Après : priorité calculée automatiquement + % de signer"/>
             </div>
           </div>
         </div>

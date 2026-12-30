@@ -62,7 +62,7 @@ export default function About() {
       <div className="ax-about">
         <section className="ax-container ax-about-hero">
           <div className="ax-about-photo">
-            <img src="/images/profile-cutout.png" alt="Thomas Reynier" />
+            <img src="/images/profile-cutout.webp" alt="Thomas Reynier" />
           </div>
           <VStack gap={4}>
             <p className="section-label">À propos</p>

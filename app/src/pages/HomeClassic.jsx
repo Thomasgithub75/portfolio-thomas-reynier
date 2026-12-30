@@ -193,7 +193,7 @@ export default function Home() {
               {/* Phones: small avatar + availability next to the eyebrow, so the big photo doesn't push the content below the fold */}
               <div className="hero-eyebrow-row">
                 <div className="hero-avatar-mobile" aria-hidden="true">
-                  <img src="/images/profile-cutout.png" alt="" />
+                  <img src="/images/profile-cutout.webp" alt="" />
                 </div>
                 <div>
                   <p style={{display:'flex',alignItems:'center',gap:10,fontSize:12,fontWeight:600,letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--color-text-primary)'}}>
@@ -255,7 +255,7 @@ export default function Home() {
             </div>
             <div className="home-hero-image">
               <div style={{width:'100%',aspectRatio:'1/1',borderRadius:'50%',overflow:'hidden',background:'var(--color-background-muted)',boxShadow:'0 0 0 4px var(--color-background-body),0 0 0 6px var(--color-text-primary),0 10px 40px rgba(79,70,229,0.12)'}}>
-                <img src="/images/profile-cutout.png" alt="Thomas Reynier" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center top'}}/>
+                <img src="/images/profile-cutout.webp" alt="Thomas Reynier" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center top'}}/>
               </div>
               <div style={{position:'absolute',bottom:24,right:-4,background:'var(--color-background-card)',border:'1px solid var(--color-border)',borderRadius:20,padding:'6px 14px',display:'flex',alignItems:'center',gap:7,fontSize:13,fontWeight:500,color:'var(--color-text-primary)',boxShadow:'0 2px 12px rgba(0,0,0,0.08)',whiteSpace:'nowrap'}}>
                 <span style={{position:'relative',width:10,height:10,flexShrink:0,display:'inline-flex',alignItems:'center',justifyContent:'center'}}>
@@ -671,7 +671,7 @@ function LockedCaseCard() {
         {/* Blurred thumbnail */}
         <div style={{ width:'100%', height:200, background:'var(--color-background-muted)', borderBottom:'1px solid var(--color-border)', overflow:'hidden', flexShrink:0, position:'relative' }}>
           <img loading="lazy"
-            src="/images/pepyte-sig-apres.jpg"
+            src="/images/pepyte-sig-apres.webp"
             alt=""
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top left', filter: 'blur(10px) brightness(.55)', transform: 'scale(1.08)', display: 'block' }}
           />
