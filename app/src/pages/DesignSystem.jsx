@@ -322,11 +322,11 @@ function FigmaLink() {
   return (
     <VStack gap={3}>
       <VStack gap={1}>
-        <Heading level={3}>Figma et Astryx : une seule source</Heading>
-        <Text color="secondary">La bibliothèque Figma reprend les mêmes tokens, les mêmes styles de texte et les mêmes composants que le code Astryx, avec les mêmes noms. Ce qui est dessiné correspond exactement à ce qui est construit.</Text>
+        <Heading level={3}>Figma et code : ma méthode</Heading>
+        <Text color="secondary">Dans chaque design system que je construis, Figma et le code partagent les mêmes tokens, styles de texte et composants, avec les mêmes noms. Ce qui est dessiné correspond à ce qui est construit.</Text>
       </VStack>
-      <div className="ds-map" role="table" aria-label="Correspondance entre Figma et Astryx">
-        <div className="ds-map-row is-head" role="row"><span role="columnheader">Dans Figma</span><span aria-hidden="true" /><span role="columnheader">Dans le code (Astryx)</span></div>
+      <div className="ds-map" role="table" aria-label="Exemple de correspondance entre Figma et le code">
+        <div className="ds-map-row is-head" role="row"><span role="columnheader">Dans Figma</span><span aria-hidden="true" /><span role="columnheader">Dans le code (ici Astryx)</span></div>
         {FIGMA_MAP.map(([fk, fv, ck, cv]) => (
           <div key={fv} className="ds-map-row" role="row">
             <span role="cell"><Text type="supporting"><span className="ds-map-src">Figma · </span>{fk}</Text><code>{fv}</code></span>
@@ -337,9 +337,9 @@ function FigmaLink() {
       </div>
       <Usage
         items={[
-          'Chaque couleur est une variable Figma à deux modes, clair et sombre, comme le token Astryx correspondant. Un écran passe en sombre en un clic.',
+          'Chaque couleur est une variable Figma à deux modes, clair et sombre, comme le token du code. Un écran passe en sombre en un clic.',
           "Jamais de valeur tapée à la main, jamais de composant détaché : une couleur qui change, change partout, dans Figma et dans le code.",
-          "Il manque un composant ? On l'assemble d'abord avec ceux qui existent ; sinon il est créé dans Figma et dans le code en même temps.",
+          "Il manque un composant ? Je l'assemble d'abord avec ceux qui existent ; sinon je le crée dans Figma et dans le code en même temps.",
           'Résultat : la recette design compare deux versions qui parlent la même langue, et l\'IA passe de la maquette au code sans traduire.',
         ]}
       />
@@ -728,7 +728,7 @@ export default function NouvellePage() {
 
 const FIGURES = [['67', 'tokens de couleur, en clair et en sombre'], ['26', 'composants Astryx utilisés'], ['21', 'composants maison'], ['1', "seule bibliothèque d'icônes"]];
 
-const NAV = [['astryx', 'Astryx et Figma'], ['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['espacements', 'Espacements'], ['rayons', 'Rayons'], ['ombres', 'Ombres'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
+const NAV = [['astryx', 'Astryx, méthode Figma'], ['identite', 'Identité'], ['couleurs', 'Couleurs'], ['typographie', 'Typographie'], ['espacements', 'Espacements'], ['rayons', 'Rayons'], ['ombres', 'Ombres'], ['icones', 'Icônes'], ['button', 'Button'], ['badge', 'Badge'], ['selection', 'Sélection'], ['champs', 'Champs'], ['contenu', 'Contenu'], ['maison', 'Maison'], ['ia', 'Avec l\'IA'], ['patterns', 'Patterns']];
 
 function DesignSystemContent() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
