@@ -307,7 +307,7 @@ function Radii() {
 const ASTRYX_URL = 'https://github.com/meta/astryx';
 const ASTRYX_LAYERS = [
   ['Ce que je reprends', "26 composants Astryx : boutons, champs, cartes, badges, typographie, mise en page. L'accessibilité et le mode sombre viennent avec."],
-  ["Ce que j'adapte", 'Un thème « portfolio » : 67 tokens de couleur en paires clair / sombre, les espacements, les tailles de texte, mes deux polices, les boutons et les coins du logo.'],
+  ["Ce que j'adapte", 'Un thème « portfolio » : 67 tokens de couleur en paires clair / sombre, les espacements et les tailles de texte. Il fixe aussi mes deux polices, les boutons et les coins du logo.'],
   ["Ce que j'ajoute", "21 composants maison pour ce qu'Astryx ne couvre pas : la recherche ⌘K, les cartes projet, l'intro, l'inspecteur, le jeu 2048…"],
 ];
 
@@ -337,7 +337,7 @@ function FigmaLink() {
       </div>
       <Usage
         items={[
-          'Chaque couleur est une variable Figma avec un mode clair et un mode sombre, comme le token Astryx correspondant : on bascule un écran en sombre en un clic.',
+          'Chaque couleur est une variable Figma à deux modes, clair et sombre, comme le token Astryx correspondant. Un écran passe en sombre en un clic.',
           "Jamais de valeur tapée à la main, jamais de composant détaché : une couleur qui change, change partout, dans Figma et dans le code.",
           "Il manque un composant ? On l'assemble d'abord avec ceux qui existent ; sinon il est créé dans Figma et dans le code en même temps.",
           'Résultat : la recette design compare deux versions qui parlent la même langue, et l\'IA passe de la maquette au code sans traduire.',
@@ -349,7 +349,7 @@ function FigmaLink() {
 
 function AstryxBase() {
   return (
-    <DocSection id="astryx" label="La base" title="Construit sur Astryx" subtitle="Astryx est le design system open source de Meta (licence MIT) : des composants React accessibles, entièrement personnalisables, et pensés pour être utilisés par des agents IA.">
+    <DocSection id="astryx" label="La base" title="Construit sur Astryx" subtitle="Astryx est le design system open source de Meta (licence MIT) : des composants React accessibles, personnalisables et pensés pour les agents IA.">
       <Grid columns={{ minWidth: 240, max: 3 }} gap={3}>
         {ASTRYX_LAYERS.map(([title, text], i) => (
           <Card key={title} padding={5} variant={i === 1 ? 'default' : 'muted'}>
@@ -578,7 +578,7 @@ function HouseComponents() {
       <VStack gap={2}>
         <Text type="label" color="secondary">ProjectCard — carte d'étude de cas, et sa variante « Bientôt »</Text>
         <Grid columns={{ minWidth: 260, max: 2 }} gap={4}><ProjectCard project={PROJECTS[1]} /><ProjectCard project={UPCOMING_PROJECT} soon /></Grid>
-        <Text type="supporting">Carte entière cliquable · survol : bordure accent, ombre, montée de 4px, zoom de l'illustration, flèche qui glisse. Variante soon : grisée, sans lien, « Bientôt disponible ».</Text>
+        <Text type="supporting">Carte entière cliquable · survol : bordure accent, ombre, montée de 4 px, zoom de l'illustration, flèche qui glisse. Variante soon : grisée, sans lien, « Bientôt disponible ».</Text>
       </VStack>
       <Divider />
       <VStack gap={2}>
@@ -739,7 +739,7 @@ function DesignSystemContent() {
           <VStack gap={3}>
             <p className="section-label">Design system</p>
             <Heading level={1} type="display-2">Le design system de ce site<span className="d-sq" /></Heading>
-            <Text type="large" color="secondary">Ce portfolio est construit comme un produit, sur Astryx, le design system open source de Meta : une identité tirée du logo, un thème Astryx à mes couleurs, des composants maison, et des règles écrites pour que l'IA les respecte.</Text>
+            <Text type="large" color="secondary">Ce portfolio est construit comme un produit, sur Astryx, le design system open source de Meta. On y trouve une identité tirée du logo, un thème à mes couleurs, des composants maison et des règles écrites pour que l'IA les respecte.</Text>
             <div className="ds-figures">
               {FIGURES.map(([n, label]) => (
                 <div key={label} className="ds-figure"><span className="ds-figure-n">{n}</span><Text type="supporting">{label}</Text></div>
